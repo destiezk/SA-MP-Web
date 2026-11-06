@@ -110,3 +110,10 @@ C none (impossible — see §7); D none needed (already served — see §7).
 ## 8. SHA256SUMS
 
 See [SHA256SUMS.txt](SHA256SUMS.txt).
+
+## Note (2026-11-06)
+
+The staged raw DFF/TXD files and the `*.zip` packages under `staged/pkg-a-held-weapons` and `staged/pkg-b-tuning` were deleted: they are extracts of the player's
+GTA files (not committed to git), the packages were applied on 2026-10-30 ([asset-apply-2026-10-30](../asset-apply-2026-10-30/README.md)), and the importer reads `gta3.img` in place.
+Consequently `SHA256SUMS.txt` can no longer be checked against `staged/`, and `asset-apply-2026-10-30/scripts/verify-applied-manifest.py` (which compares applied archives with `staged/`) cannot be re-run.
+`inventory.json`, `manifest-addendum.json`, `stage.py` and `summary.json` remain.

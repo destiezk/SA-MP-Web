@@ -52,7 +52,7 @@ Attempt 8 passed the bounded initial-placement gate on the v5 local fixture: bot
 
 ### Player input rules (unit scope)
 
-The local-player `CTrain::ProcessControl` branch VA `[0x6f879b,0x6f8871)` comprises 214 raw bytes, SHA-256 `de00999cd1f508b878b7db484eec0ccb694f32a0b6bfd7919a6708dcd9de9997`, preserved in [evidence](evidence/player-pad-6f879b-6f8871.bin). After direction-sign conversion, |speed| below the f32 0.001 constant sets gas to accelerate minus brake and brake to zero; positive speed sets gas=accelerate and brake=brake; negative speed sets gas=−brake and brake=accelerate. `trainPlayerForces` isolates this rule and leaves native pad inputs, vehicle authority, steering and physics unconnected; 12/12 targeted train-track/dynamics tests and opensa tsc passed. The branch is not a browser-accepted driving implementation.
+The local-player `CTrain::ProcessControl` branch VA `0x6f879b,0x6f8871)` comprises 214 raw bytes, SHA-256 `de00999cd1f508b878b7db484eec0ccb694f32a0b6bfd7919a6708dcd9de9997`, preserved in [evidence. After direction-sign conversion, |speed| below the f32 0.001 constant sets gas to accelerate minus brake and brake to zero; positive speed sets gas=accelerate and brake=brake; negative speed sets gas=−brake and brake=accelerate. `trainPlayerForces` isolates this rule and leaves native pad inputs, vehicle authority, steering and physics unconnected; 12/12 targeted train-track/dynamics tests and opensa tsc passed. The branch is not a browser-accepted driving implementation.
 
 ### Standalone rail body and Rapier step order (2026-11-04)
 
@@ -120,3 +120,5 @@ by passenger, passenger 211 received by driver, and no 200/209 from the
 passenger. These checks are not evidence until run. The gate never injects a
 sync packet; its browser contexts, SHA snapshots, power assertions and teardown
 are recorded independently.
+
+Raw byte ranges (`evidence/*.bin`) of this dossier were removed on 2026-11-06 (they are cut from `gta_sa.exe`/`samp.dll`, which stay local). To re-check a digest, read the VA range named in the file name from the executable (`raw offset = VA - 0x400C00` in `.text`) and compare its SHA-256 with the value in the tables above.

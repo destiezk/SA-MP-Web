@@ -213,7 +213,7 @@ Goal: the passenger moving-coast gate must still pass on the current client (aft
 | 34 | FAIL | same, fire->observed 580 ms |
 | 35 | FAIL | same, fire->observed 564 ms |
 | 36 | FAIL | same, fire->observed 621 ms; driver frames in the shot interval show NO hitch (35/70 ms cadence), so not a GPU stall |
-| [37](attempt-37/proof.json) | **PASS** (`completed:true`, exit 0) | see below |
+| [37](attempt-37/proof-summary.json) | **PASS** (`completed:true`, exit 0) | see below |
 
 Attempts 32-36 failed on timing guards, no client defect is established. During 32-36 the host was heavily loaded by unrelated work (load average up to ~32 on 10 cores: an Xcode `clang` and a Python translator of another project, Vivaldi); attempt 37 started at load ~6 (the saved [load.txt](attempt-37/load.txt), it rose to ~23 at the end, partly the gate itself). Earlier passes had fire->observed 73-574 ms. A systematic first-shot latency regression from the 2026-11-05 gunfire fx change is a hypothesis that was **not** confirmed or refuted (the driver frame timeline of attempt 36 contradicts a shared GPU stall; passenger-page frames were not recorded).
 
@@ -231,3 +231,5 @@ no code changed between them; `--mute-audio` is still absent from this verifier 
 - Both are timing/geometry guards of the same kind as attempts 19-21 and 32-36; no assertion was relaxed. They do **not** show a client regression and do **not**
   show its absence: the only PASS since the wave-3 client changes remains attempt 37 (load about 6). Large sample arrays were removed from `attempt-38`/`attempt-39`
   (`proof-summary.json` keeps the counts); screenshots, oracle logs and hashes are kept.
+
+Note (2026-11-06): the 127 MB `attempt-37/proof.json` was replaced by `attempt-37/proof-summary.json` (same fields, large sample arrays omitted, counts kept): `completed:true`, phases `moving-native-veto-1` and `moving-accepted-ped-1` both completed, no failure, 919 source files hashed before and after. Screenshots and logs are kept.
