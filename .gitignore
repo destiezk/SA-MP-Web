@@ -1,0 +1,59 @@
+# Repository layout: two sibling code bases, opensa-main/ (engine + web app, AGPL-3.0-only) and samp-web/ (SA-MP client,
+# gateway, harnesses and docs). Everything else in this working directory is local-only and never committed.
+# See samp-web/docs/DISTRIBUTION.md.
+
+# --- Game data and proprietary binaries: never commit -------------------------------------------------------------
+/GTA San Andreas/
+*.exe
+*.dll
+*.asi
+# Built / extracted game archives and the originals they are built from (opensa-main/.gitignore also lists these)
+/opensa-main/static/
+/opensa-main/game-src/
+/opensa-main/tests/original/
+# Game-derived extracts that appear inside docs dossiers
+/samp-web/docs/**/*.dff
+/samp-web/docs/**/*.txd
+/samp-web/docs/**/*.zip
+/samp-web/docs/**/*.img
+/samp-web/docs/**/*.ifp
+/samp-web/docs/**/*.col
+# Raw byte ranges cut out of gta_sa.exe / samp.dll (their digests are recorded in samp-web/docs/NATIVE_EVIDENCE.md)
+/samp-web/docs/**/*.bin
+
+# --- Reference source trees (read-only analysis aids with their own licenses) ---------------------------------------
+/gta-reversed-master/
+/SA-MP-main/
+/reference-samp-source/
+/open.mp-master/
+/revcdos-main/
+
+# --- Local open.mp server: only the derby fixture source/binary and the config are kept ----------------------------
+/omp-server/*
+!/omp-server/config.json
+!/omp-server/gamemodes/
+/omp-server/gamemodes/*
+!/omp-server/gamemodes/derby.pwn
+!/omp-server/gamemodes/derby.amx
+
+# --- Heavy gate run output (screenshots stay out; verdicts and numbers are in the dossier READMEs) -----------------
+/samp-web/docs/**/attempt-*/proof.json
+/samp-web/docs/**/source-at-start/
+/samp-web/docs/**/source-at-start.tar.gz
+
+# --- Build output, dependencies, caches, editor/OS files -------------------------------------------------------------
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.nx/
+.vite/
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
+!/samp-web/docs/**/*.log
+.claude/
+.zcodeignore

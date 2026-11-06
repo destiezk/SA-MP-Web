@@ -1,0 +1,34 @@
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  6f6320:      	movl	0x14(%ecx), %eax
+  6f6323:      	subl	$0x30, %esp
+  6f6326:      	testl	%eax, %eax
+  6f6328:      	leal	0x30(%eax), %edx
+  6f632b:      	jne	0x6f6367 <.text+0x2f5367>
+  6f632d:      	leal	0x4(%ecx), %edx
+  6f6330:      	leal	0x4(%ecx), %eax
+  6f6333:      	flds	0x8(%edx)
+  6f6336:      	pushl	$0x0
+  6f6338:      	fadds	0x858628
+  6f633e:      	pushl	$0x0
+  6f6340:      	pushl	$0x0
+  6f6342:      	pushl	$0x0
+  6f6344:      	pushl	$0x0
+  6f6346:      	pushl	$0x0
+  6f6348:      	pushl	$0x1
+  6f634a:      	leal	0x1c(%esp), %ecx
+  6f634e:      	pushl	%ecx
+  6f634f:      	leal	0x24(%esp), %ecx
+  6f6353:      	pushl	%ecx
+  6f6354:      	pushl	%ecx
+  6f6355:      	fstps	(%esp)
+  6f6358:      	pushl	%eax
+  6f6359:      	calll	0x5674e0 <.text+0x1664e0>
+  6f635e:      	testb	%al, %al
+  6f6360:      	setne	%al
+  6f6363:      	addl	$0x5c, %esp
+  6f6366:      	retl
+  6f6367:      	addl	$0x30, %eax
+  6f636a:      	jmp	0x6f6333 <.text+0x2f5333>

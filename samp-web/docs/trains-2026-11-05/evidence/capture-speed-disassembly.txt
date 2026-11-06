@@ -1,0 +1,58 @@
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  6f6ff6:      	flds	0x4c(%esi)
+  6f6ff9:      	movl	0x44(%esi), %ecx
+  6f6ffc:      	fld	%st(0)
+  6f6ffe:      	movl	%ecx, 0x18(%esp)
+  6f7002:      	fmul	%st(1), %st
+  6f7004:      	flds	0x48(%esi)
+  6f7007:      	fstp	%st(2)
+  6f7009:      	fld	%st(1)
+  6f700b:      	fmul	%st(2), %st
+  6f700d:      	faddp	%st, %st(1)
+  6f700f:      	flds	0x18(%esp)
+  6f7013:      	fmuls	0x18(%esp)
+  6f7017:      	faddp	%st, %st(1)
+  6f7019:      	fsqrt
+  6f701b:      	fstp	%st(1)
+  6f701d:      	fsts	0x5a4(%esi)
+  6f7023:      	flds	0x30(%esp)
+  6f7027:      	fsubs	0x24(%esp)
+  6f702b:      	flds	0x34(%esp)
+  6f702f:      	fsubs	0x28(%esp)
+  6f7033:      	fmuls	0x48(%esi)
+  6f7036:      	flds	0x4c(%esi)
+  6f7039:      	fmuls	0x858b50
+  6f703f:      	faddp	%st, %st(1)
+  6f7041:      	fxch	%st(1)
+  6f7043:      	fmuls	0x44(%esi)
+  6f7046:      	faddp	%st, %st(1)
+  6f7048:      	fcomps	0x858b50
+  6f704e:      	fnstsw	%ax
+  6f7050:      	testb	$0x41, %ah
+  6f7053:      	jne	0x6f7059 <.text+0x2f6059>
+  6f7055:      	movb	$0x1, %al
+  6f7057:      	jmp	0x6f705b <.text+0x2f605b>
+  6f7059:      	xorb	%al, %al
+  6f705b:      	movb	0x5b8(%esi), %dl
+  6f7061:      	shrb	$0x6, %dl
+  6f7064:      	andb	$0x1, %dl
+  6f7067:      	xorb	%al, %dl
+  6f7069:      	jne	0x6f707b <.text+0x2f607b>
+  6f706b:      	popl	%edi
+  6f706c:      	fchs
+  6f706e:      	popl	%ebp
+  6f706f:      	fstps	0x5a4(%esi)
+  6f7075:      	popl	%esi
+  6f7076:      	popl	%ebx
+  6f7077:      	addl	$0x50, %esp
+  6f707a:      	retl
+  6f707b:      	popl	%edi
+  6f707c:      	fstp	%st(0)
+  6f707e:      	popl	%ebp
+  6f707f:      	popl	%esi
+  6f7080:      	popl	%ebx
+  6f7081:      	addl	$0x50, %esp
+  6f7084:      	retl

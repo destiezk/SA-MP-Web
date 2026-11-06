@@ -1,0 +1,61 @@
+{
+  "stage": "/private/tmp/sa-chat-dialog-colors-stage-20261021-202439/opensa-main",
+  "originalRuntimeEdited": false,
+  "files": [
+    {
+      "path": "packages/game/src/textdraws/color-embedding.ts",
+      "baseSha256": null,
+      "candidateSha256": "a9c0c663f236928ba1cbc2391ce64cf1fc51f511f501260f5131e6163d18c802",
+      "bytes": 1685
+    },
+    {
+      "path": "packages/game/src/textdraws/color-embedding.test.ts",
+      "baseSha256": null,
+      "candidateSha256": "d6b29f760488408d28ba22db485fa1645d4507be2e3a71dcd562a5f5d2d63620",
+      "bytes": 2766
+    },
+    {
+      "path": "packages/game/src/textdraws/textdraw-model.ts",
+      "baseSha256": "d33ee5e4b51f87e88bd459f1a61dc6546e202074911e291ffc4b5c7f8cc5824b",
+      "candidateSha256": "75ad0abc4cf0baa907f9bc660f91b92b757b67d7bc6ef1815694aee24988b706",
+      "bytes": 10476
+    },
+    {
+      "path": "packages/game/src/plugins/mp/dialog-ui.ts",
+      "baseSha256": "bdcb985779a95a8b29c7b906e106eed9a39a2813a5ee2af39cc51b8d37b204ca",
+      "candidateSha256": "e187b2f20029f307f2ac6247fa37e674a3d94b2a8f47ea2fe9c535617bdb73e1",
+      "bytes": 6627
+    },
+    {
+      "path": "packages/game/src/plugins/mp/dialog-ui.test.ts",
+      "baseSha256": "cf3cb76af7e92f77044cd7fbef3e922addde2b4ae141aa4f443530a028c39734",
+      "candidateSha256": "8286c1eecd8ea62bb8b633f20bdf44886e8495237e4980011185099dd65399ad",
+      "bytes": 7190
+    },
+    {
+      "path": "apps/web/src/ui/colored-text.tsx",
+      "baseSha256": null,
+      "candidateSha256": "9828e0aab5de80ea0ae0271aded681960798296df1eec9dddd405c09a5becd91",
+      "bytes": 847
+    },
+    {
+      "path": "apps/web/src/ui/embedded-colors.test.ts",
+      "baseSha256": null,
+      "candidateSha256": "71ae3b8aa6e6f358174962fa8b16e8fe63773dceb6f43f7f7d081af22a5b6aa7",
+      "bytes": 6500
+    },
+    {
+      "path": "apps/web/src/ui/hud/dialog-panel.tsx",
+      "baseSha256": "6f6850205e1a2afe19d0201075dca45755af7e4fee940d18cb38e00201bcce1a",
+      "candidateSha256": "ba3532e1eaa9de9bf4875a17cd6e906ac31958e5fb3c97d5d88e70197e0453fc",
+      "bytes": 7610
+    },
+    {
+      "path": "apps/web/src/ui/mp/multiplayer-panel.tsx",
+      "baseSha256": "7a992fd9e64ad90f114cde973ac873c720d6277d31eb715445ee8f2a6ade0c48",
+      "candidateSha256": "296e2c8c6e71f0deb52b78ee7ad65d2e6108f842b65b8b0f3fa2f36f4fff1191",
+      "bytes": 9305
+    }
+  ],
+  "frozenAt": "2026-10-21T18:30:55.405239+00:00"
+}

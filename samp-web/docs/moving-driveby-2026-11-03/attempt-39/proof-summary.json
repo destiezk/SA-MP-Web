@@ -1,0 +1,1049 @@
+{
+ "startedAt": "2026-11-06T10:10:26.759Z",
+ "scope": "PREPARED short straight real W/release/coast, three-client fixed-side MP5 only; no sustained/full steering/freeaim acceptance.",
+ "approved": {
+  "ready": true,
+  "approvalPath": "/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/approval-reviewed-23.json",
+  "files": 922
+ },
+ "commands": [
+  {
+   "who": "driver",
+   "text": "/weather 0",
+   "at": "2026-11-06T10:11:08.545Z"
+  },
+  {
+   "who": "driver",
+   "text": "/wtime 12",
+   "at": "2026-11-06T10:11:12.774Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcpeer",
+   "at": "2026-11-06T10:11:16.641Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vcpeer",
+   "at": "2026-11-06T10:11:17.037Z"
+  },
+  {
+   "who": "victim",
+   "text": "/voinit",
+   "at": "2026-11-06T10:11:22.192Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T10:11:22.599Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T10:11:24.541Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T10:11:24.813Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T10:11:26.759Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T10:11:27.007Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 20",
+   "at": "2026-11-06T10:11:28.100Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 1",
+   "at": "2026-11-06T10:11:28.337Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-native-veto-0-before",
+   "at": "2026-11-06T10:11:28.589Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-native-veto-0-driver-before",
+   "at": "2026-11-06T10:11:29.169Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-native-veto-0-passenger-before",
+   "at": "2026-11-06T10:11:29.624Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 1",
+   "at": "2026-11-06T10:11:35.240Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T10:11:54.381Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vpheading",
+   "at": "2026-11-06T10:11:56.833Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T10:11:57.061Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T10:11:57.297Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T10:11:58.168Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T10:11:58.407Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 20",
+   "at": "2026-11-06T10:11:59.386Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 1",
+   "at": "2026-11-06T10:11:59.662Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-native-veto-1-before",
+   "at": "2026-11-06T10:11:59.950Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-native-veto-1-driver-before",
+   "at": "2026-11-06T10:12:00.423Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-native-veto-1-passenger-before",
+   "at": "2026-11-06T10:12:01.370Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T10:12:05.874Z"
+  },
+  {
+   "who": "driver",
+   "text": "/pmtrace",
+   "at": "2026-11-06T10:13:17.093Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/pmtrace",
+   "at": "2026-11-06T10:13:17.849Z"
+  },
+  {
+   "who": "victim",
+   "text": "/pmtrace",
+   "at": "2026-11-06T10:13:18.245Z"
+  },
+  {
+   "who": "driver",
+   "text": "/pmcheck md-start-moving-native-veto-1",
+   "at": "2026-11-06T10:13:18.657Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/pmcheck db-start-moving-native-veto-1",
+   "at": "2026-11-06T10:13:19.269Z"
+  },
+  {
+   "who": "driver",
+   "text": "/weather 18",
+   "at": "2026-11-06T10:14:01.656Z"
+  },
+  {
+   "who": "driver",
+   "text": "/wtime 20",
+   "at": "2026-11-06T10:14:02.363Z"
+  },
+  {
+   "who": "victim",
+   "text": "/unfreeze",
+   "at": "2026-11-06T10:14:03.049Z"
+  },
+  {
+   "who": "victim",
+   "text": "/playclear",
+   "at": "2026-11-06T10:14:03.732Z"
+  },
+  {
+   "who": "victim",
+   "text": "/voclear",
+   "at": "2026-11-06T10:14:04.465Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/unfreeze",
+   "at": "2026-11-06T10:14:05.389Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/playclear",
+   "at": "2026-11-06T10:14:06.063Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/voclear",
+   "at": "2026-11-06T10:14:06.731Z"
+  },
+  {
+   "who": "driver",
+   "text": "/unfreeze",
+   "at": "2026-11-06T10:14:07.458Z"
+  },
+  {
+   "who": "driver",
+   "text": "/playclear",
+   "at": "2026-11-06T10:14:08.077Z"
+  },
+  {
+   "who": "driver",
+   "text": "/voclear",
+   "at": "2026-11-06T10:14:08.714Z"
+  }
+ ],
+ "shots": [],
+ "misses": [],
+ "native": [],
+ "phases": [],
+ "screenshots": [
+  "failure-driver.png",
+  "failure-passenger.png",
+  "failure-victim.png"
+ ],
+ "errors": [],
+ "ownedBrowserPid": 5568,
+ "browserLifecycle": [
+  {
+   "type": "boot-complete",
+   "at": 1793959852869,
+   "name": "driver"
+  },
+  {
+   "type": "boot-complete",
+   "at": 1793959853953,
+   "name": "victim"
+  },
+  {
+   "type": "boot-complete",
+   "at": 1793959867420,
+   "name": "passenger"
+  },
+  {
+   "type": "page-close",
+   "at": 1793960050072,
+   "name": "victim"
+  },
+  {
+   "type": "page-close",
+   "at": 1793960050372,
+   "name": "passenger"
+  },
+  {
+   "type": "page-close",
+   "at": 1793960050668,
+   "name": "driver"
+  },
+  {
+   "type": "process-exit",
+   "at": 1793960050904,
+   "code": 0,
+   "signal": null
+  },
+  {
+   "type": "cdp-disconnected",
+   "at": 1793960051379
+  }
+ ],
+ "launchCommand": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser --headless=new --remote-debugging-port=0 --no-first-run --no-default-browser-check --no-sandbox --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows --window-size=1280,900 --user-data-dir=/var/folders/tb/pdk8ljy13ynfmhlww4x8gfjc0000gn/T/samp-moving-driveby-418N6h about:blank",
+ "driverId": 0,
+ "passengerId": 2,
+ "victimId": 1,
+ "vehicleId": 1,
+ "clockCalibrations": [
+  {
+   "tag": "moving-native-veto-1",
+   "at": 1793959996802,
+   "samples": [
+    [
+     {
+      "epoch": 1793959996726.9,
+      "perf": 168456.40000000596,
+      "timeOrigin": 1793959828270.5,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996726.9,
+      "perf": 168456.40000000596,
+      "timeOrigin": 1793959828270.5,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996726.9,
+      "perf": 168456.40000000596,
+      "timeOrigin": 1793959828270.5,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996726.9,
+      "perf": 168456.40000000596,
+      "timeOrigin": 1793959828270.5,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996726.9,
+      "perf": 168456.40000000596,
+      "timeOrigin": 1793959828270.5,
+      "wallMs": 1793959996727
+     }
+    ],
+    [
+     {
+      "epoch": 1793959996745.0999,
+      "perf": 168483.19999998808,
+      "timeOrigin": 1793959828261.9,
+      "wallMs": 1793959996745
+     },
+     {
+      "epoch": 1793959996745.2,
+      "perf": 168483.29999998212,
+      "timeOrigin": 1793959828261.9,
+      "wallMs": 1793959996745
+     },
+     {
+      "epoch": 1793959996745.2,
+      "perf": 168483.29999998212,
+      "timeOrigin": 1793959828261.9,
+      "wallMs": 1793959996745
+     },
+     {
+      "epoch": 1793959996745.2,
+      "perf": 168483.29999998212,
+      "timeOrigin": 1793959828261.9,
+      "wallMs": 1793959996745
+     },
+     {
+      "epoch": 1793959996745.2,
+      "perf": 168483.29999998212,
+      "timeOrigin": 1793959828261.9,
+      "wallMs": 1793959996745
+     }
+    ],
+    [
+     {
+      "epoch": 1793959996727,
+      "perf": 168453.80000001192,
+      "timeOrigin": 1793959828273.2,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996727,
+      "perf": 168453.80000001192,
+      "timeOrigin": 1793959828273.2,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996727,
+      "perf": 168453.80000001192,
+      "timeOrigin": 1793959828273.2,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996727,
+      "perf": 168453.80000001192,
+      "timeOrigin": 1793959828273.2,
+      "wallMs": 1793959996727
+     },
+     {
+      "epoch": 1793959996727,
+      "perf": 168453.80000001192,
+      "timeOrigin": 1793959828273.2,
+      "wallMs": 1793959996727
+     }
+    ]
+   ],
+   "reference": 0
+  }
+ ],
+ "wTraces": [
+  {
+   "tag": "moving-native-veto-1",
+   "start": {
+    "epoch": 1793960000082,
+    "perf": 171811.5,
+    "timeOrigin": 1793959828270.5,
+    "input": {
+     "available": true,
+     "focused": true,
+     "hidden": false
+    },
+    "active": {
+     "authoredCollision": true,
+     "bikeHandling": null,
+     "boatHandling": null,
+     "body": 3.598904861917e-311,
+     "aircraft": null,
+     "aircraftDamage": null,
+     "angularVelocity": [
+      1.9273463749414077e-06,
+      4.985403393220622e-06,
+      6.18332123849541e-05
+     ],
+     "bodyContacts": [],
+     "dynamics": null,
+     "externallyDriven": false,
+     "groundedWheels": 4,
+     "handling": {
+      "collisionDamageMultiplier": 0.4,
+      "brakeDecel": 6,
+      "centerOfMass": [
+       0,
+       -0.1,
+       -0.1
+      ],
+      "dragMultiplier": 4,
+      "engineAccel": 30,
+      "mass": 1200,
+      "maxVelocity": 170,
+      "percentSubmerged": 80,
+      "steeringLock": 35,
+      "suspensionLowerLimit": -0.15,
+      "suspensionUpperLimit": 0.2,
+      "tractionMultiplier": 0.75,
+      "turnMass": 2000
+     },
+     "kind": "car",
+     "model": "bfinject",
+     "passenger": false,
+     "pedals": null,
+     "position": [
+      2443.05517578125,
+      -1654.999755859375,
+      13.055201530456543
+     ],
+     "physicsSteps": 8625,
+     "quaternion": [
+      0.0038306850474327803,
+      -0.010916839353740215,
+      0.9999322891235352,
+      -0.0013140025548636913
+     ],
+     "riderPoseDuration": 0.03333333507180214,
+     "ridingClip": "car_sit",
+     "seated": true,
+     "vehicleId": 1,
+     "velocity": [
+      0.0005529206828214228,
+      0.004389590583741665,
+      -0.06119184195995331
+     ],
+     "waterHeight": null,
+     "waterSurface": null,
+     "wheelCount": 4,
+     "wheels": [
+      {
+       "connection": [
+        -0.9980000257492065,
+        1.0897016525268555,
+        -0.2772262990474701
+       ],
+       "front": true,
+       "radius": 0.4569233831021847
+      },
+      {
+       "connection": [
+        0.9977613091468811,
+        1.0897016525268555,
+        -0.2772262990474701
+       ],
+       "front": true,
+       "radius": 0.4569233831021847
+      },
+      {
+       "connection": [
+        -1.003000020980835,
+        -1.0829689502716064,
+        -0.28028228878974915
+       ],
+       "front": false,
+       "radius": 0.5004398957785833
+      },
+      {
+       "connection": [
+        1.003000020980835,
+        -1.0829689502716064,
+        -0.28028228878974915
+       ],
+       "front": false,
+       "radius": 0.5004398957785833
+      }
+     ]
+    }
+   },
+   "polls": [
+    {
+     "epoch": 1793960000244.3,
+     "perf": 171973.80000001192,
+     "timeOrigin": 1793959828270.5,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "authoredCollision": true,
+      "bikeHandling": null,
+      "boatHandling": null,
+      "body": 3.598904861917e-311,
+      "aircraft": null,
+      "aircraftDamage": null,
+      "angularVelocity": [
+       -0.043998464941978455,
+       0.00013135680637788028,
+       0.0007732941303402185
+      ],
+      "bodyContacts": [],
+      "dynamics": null,
+      "externallyDriven": false,
+      "groundedWheels": 4,
+      "handling": {
+       "collisionDamageMultiplier": 0.4,
+       "brakeDecel": 6,
+       "centerOfMass": [
+        0,
+        -0.1,
+        -0.1
+       ],
+       "dragMultiplier": 4,
+       "engineAccel": 30,
+       "mass": 1200,
+       "maxVelocity": 170,
+       "percentSubmerged": 80,
+       "steeringLock": 35,
+       "suspensionLowerLimit": -0.15,
+       "suspensionUpperLimit": 0.2,
+       "tractionMultiplier": 0.75,
+       "turnMass": 2000
+      },
+      "kind": "car",
+      "model": "bfinject",
+      "passenger": false,
+      "pedals": null,
+      "position": [
+       2443.05517578125,
+       -1655.0224609375,
+       13.055233001708984
+      ],
+      "physicsSteps": 8634,
+      "quaternion": [
+       0.0038352590054273605,
+       -0.008941123262047768,
+       0.9999517798423767,
+       -0.0013390412786975503
+      ],
+      "riderPoseDuration": 0.03333333507180214,
+      "ridingClip": "car_sit",
+      "seated": true,
+      "vehicleId": 1,
+      "velocity": [
+       0.002276529325172305,
+       -0.4126354157924652,
+       -0.058852650225162506
+      ],
+      "waterHeight": null,
+      "waterSurface": null,
+      "wheelCount": 4,
+      "wheels": [
+       {
+        "connection": [
+         -0.9980000257492065,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         0.9977613091468811,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         -1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       },
+       {
+        "connection": [
+         1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       }
+      ]
+     }
+    },
+    {
+     "epoch": 1793960000302.6,
+     "perf": 172032.09999999404,
+     "timeOrigin": 1793959828270.5,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "authoredCollision": true,
+      "bikeHandling": null,
+      "boatHandling": null,
+      "body": 3.598904861917e-311,
+      "aircraft": null,
+      "aircraftDamage": null,
+      "angularVelocity": [
+       -0.051130831241607666,
+       0.0003447712806519121,
+       0.0010835130233317614
+      ],
+      "bodyContacts": [],
+      "dynamics": null,
+      "externallyDriven": false,
+      "groundedWheels": 4,
+      "handling": {
+       "collisionDamageMultiplier": 0.4,
+       "brakeDecel": 6,
+       "centerOfMass": [
+        0,
+        -0.1,
+        -0.1
+       ],
+       "dragMultiplier": 4,
+       "engineAccel": 30,
+       "mass": 1200,
+       "maxVelocity": 170,
+       "percentSubmerged": 80,
+       "steeringLock": 35,
+       "suspensionLowerLimit": -0.15,
+       "suspensionUpperLimit": 0.2,
+       "tractionMultiplier": 0.75,
+       "turnMass": 2000
+      },
+      "kind": "car",
+      "model": "bfinject",
+      "passenger": false,
+      "pedals": null,
+      "position": [
+       2443.05517578125,
+       -1655.070068359375,
+       13.055292129516602
+      ],
+      "physicsSteps": 8638,
+      "quaternion": [
+       0.0038472278974950314,
+       -0.007257034070789814,
+       0.9999654293060303,
+       -0.0013659859541803598
+      ],
+      "riderPoseDuration": 0.03333333507180214,
+      "ridingClip": "car_sit",
+      "seated": true,
+      "vehicleId": 1,
+      "velocity": [
+       0.004022089298814535,
+       -0.8974897265434265,
+       -0.05835842713713646
+      ],
+      "waterHeight": null,
+      "waterSurface": null,
+      "wheelCount": 4,
+      "wheels": [
+       {
+        "connection": [
+         -0.9980000257492065,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         0.9977613091468811,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         -1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       },
+       {
+        "connection": [
+         1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       }
+      ]
+     }
+    }
+   ],
+   "frames": [
+    {
+     "epoch": 1793960000130.2,
+     "perf": 171859.69999998808,
+     "timeOrigin": 1793959828270.5,
+     "wallMs": 1793960000130,
+     "clockOffset": 0,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "position": [
+       2443.05517578125,
+       -1654.999755859375,
+       13.055201530456543
+      ],
+      "velocity": [
+       0.0005529206828214228,
+       0.004389590583741665,
+       -0.06119184195995331
+      ],
+      "groundedWheels": 4,
+      "bodyContacts": []
+     }
+    },
+    {
+     "epoch": 1793960000206.4,
+     "perf": 171935.90000000596,
+     "timeOrigin": 1793959828270.5,
+     "wallMs": 1793960000207,
+     "clockOffset": 0,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "position": [
+       2443.05517578125,
+       -1655.0032958984375,
+       13.055195808410645
+      ],
+      "velocity": [
+       0.0011178568238392472,
+       -0.11159990727901459,
+       -0.059961721301078796
+      ],
+      "groundedWheels": 4,
+      "bodyContacts": []
+     }
+    },
+    {
+     "epoch": 1793960000271,
+     "perf": 172000.5,
+     "timeOrigin": 1793959828270.5,
+     "wallMs": 1793960000271,
+     "clockOffset": 0,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "position": [
+       2443.05517578125,
+       -1655.0224609375,
+       13.055233001708984
+      ],
+      "velocity": [
+       0.002276529325172305,
+       -0.4126354157924652,
+       -0.058852650225162506
+      ],
+      "groundedWheels": 4,
+      "bodyContacts": []
+     }
+    }
+   ],
+   "keys": [
+    {
+     "epoch": 1793960000087.5,
+     "perf": 171817,
+     "timeOrigin": 1793959828270.5,
+     "wallMs": 1793960000088,
+     "clockOffset": 0,
+     "type": "keydown",
+     "code": "KeyW",
+     "trusted": true,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     }
+    },
+    {
+     "epoch": 1793960000310.5,
+     "perf": 172040,
+     "timeOrigin": 1793959828270.5,
+     "wallMs": 1793960000311,
+     "clockOffset": 0,
+     "type": "keyup",
+     "code": "KeyW",
+     "trusted": true,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     }
+    }
+   ],
+   "host": {
+    "downReturnedAt": 1793960000094,
+    "polls": [
+     {
+      "startedAt": 1793960000243,
+      "returnedAt": 1793960000253,
+      "pageEpoch": 1793960000244.3
+     },
+     {
+      "startedAt": 1793960000275,
+      "returnedAt": 1793960000309,
+      "pageEpoch": 1793960000302.6
+     }
+    ],
+    "downEpochReadAt": 1793960000111,
+    "minWaitDoneAt": 1793960000243,
+    "upReturnedAt": 1793960000312
+   },
+   "downEpoch": 1793960000087.5,
+   "capturedAt": 1793960000315.8,
+   "finishedAt": 1793960000321,
+   "postShot": {
+    "fireDownAt": 1793960001251,
+    "shotObservedAt": 1793960002072,
+    "intentReadAt": 1793960002526,
+    "end": {
+     "epoch": 1793960002576,
+     "perf": 174305.5,
+     "timeOrigin": 1793959828270.5,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "authoredCollision": true,
+      "bikeHandling": null,
+      "boatHandling": null,
+      "body": 3.598904861917e-311,
+      "aircraft": null,
+      "aircraftDamage": null,
+      "angularVelocity": [
+       -0.0003106234362348914,
+       -2.052619265668909e-06,
+       1.580564094183501e-05
+      ],
+      "bodyContacts": [],
+      "dynamics": null,
+      "externallyDriven": false,
+      "groundedWheels": 4,
+      "handling": {
+       "collisionDamageMultiplier": 0.4,
+       "brakeDecel": 6,
+       "centerOfMass": [
+        0,
+        -0.1,
+        -0.1
+       ],
+       "dragMultiplier": 4,
+       "engineAccel": 30,
+       "mass": 1200,
+       "maxVelocity": 170,
+       "percentSubmerged": 80,
+       "steeringLock": 35,
+       "suspensionLowerLimit": -0.15,
+       "suspensionUpperLimit": 0.2,
+       "tractionMultiplier": 0.75,
+       "turnMass": 2000
+      },
+      "kind": "car",
+      "model": "bfinject",
+      "passenger": false,
+      "pedals": null,
+      "position": [
+       2443.05517578125,
+       -1656.953369140625,
+       13.055693626403809
+      ],
+      "physicsSteps": 8775,
+      "quaternion": [
+       0.0040865871123969555,
+       -0.011311187408864498,
+       0.999926745891571,
+       -0.0013886085944250226
+      ],
+      "riderPoseDuration": 0.03333333507180214,
+      "ridingClip": "car_sit",
+      "seated": true,
+      "vehicleId": 1,
+      "velocity": [
+       0.001223824918270111,
+       -0.22499823570251465,
+       -0.06116043031215668
+      ],
+      "waterHeight": null,
+      "waterSurface": null,
+      "wheelCount": 4,
+      "wheels": [
+       {
+        "connection": [
+         -0.9980000257492065,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         0.9977613091468811,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         -1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       },
+       {
+        "connection": [
+         1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       }
+      ]
+     }
+    },
+    "endReadAt": 1793960002578,
+    "driverFrameEpochs": [
+     1793960000130.2,
+     1793960000206.4,
+     1793960000271,
+     1793960000330.7,
+     1793960000395.4,
+     1793960000464.6,
+     1793960000532.3,
+     1793960000600.4,
+     1793960000673.4,
+     1793960000741.2,
+     1793960000812.2,
+     1793960000878.8,
+     1793960000938.4,
+     1793960001006.5,
+     1793960001079.6,
+     1793960001145.8,
+     1793960001217.7,
+     1793960001283.7,
+     1793960001369.5,
+     1793960001440.6,
+     1793960001495.4,
+     1793960001539.6,
+     1793960001586.1,
+     1793960001628.7,
+     1793960001668.6,
+     1793960001712.5,
+     1793960001750.2,
+     1793960001793.2,
+     1793960001829.3,
+     1793960001870.3,
+     1793960001915.9,
+     1793960001959.9,
+     1793960002005,
+     1793960002057.1,
+     1793960002101.2,
+     1793960002159.6,
+     1793960002240,
+     1793960002315.8,
+     1793960002393.3,
+     1793960002466.8,
+     1793960002548.6
+    ]
+   }
+  }
+ ],
+ "failureAt": 1793960020062,
+ "failure": "AssertionError [ERR_ASSERTION]: No long run or relocation in a short bounded coast gate\n    at assertCoast (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/moving-driveby-predicates.cjs:78:10)\n    at movingFire (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:855:18)\n    at async /Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:927:5",
+ "browserCloseRequestedAt": 1793960049555,
+ "teardown": {
+  "ownedPid": 5568,
+  "exitCode": 0,
+  "signalCode": null,
+  "profileRemoved": true
+ },
+ "finishedAt": "2026-11-06T10:14:11.119Z",
+ "_omittedLargeFields": {
+  "sourceHashesBefore": 922,
+  "samples": 3,
+  "positioning": 76,
+  "geometry": 18,
+  "sourceHashesAfter": 922
+ },
+ "_note": "proof.json (116549141 bytes) slimmed on 2026-11-06: large sample arrays omitted, counts kept"
+}

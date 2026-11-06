@@ -1,0 +1,21 @@
+--- derby-v6-before.pwn	2026-11-05 14:30:18
++++ derby-lights-proposed.pwn	2026-11-05 14:30:18
+@@ -2073,6 +2073,18 @@
+         if(veh == INVALID_VEHICLE_ID) { printf("[rpc] vdetach %s no-car", name); return 1; }
+         UpdateVehicleDamageStatus(veh, VEHICLE_PANEL_STATUS:0x00300000, VEHICLE_DOOR_STATUS:0x00040000, VEHICLE_LIGHT_STATUS:0, VEHICLE_TYRE_STATUS:0);
+         printf("[rpc] vdetach %s vehicle=%d panels=3145728 doors=262144", name, veh);
++    }
++    else if(strcmp("/vlights ", cmdtext, true, 9) == 0)
++    {
++        // /vlights <0-255> - UpdateVehicleDamageStatus on the caller's derby car -> RPC 106 with panels, doors and
++        // tyres 0 and the given LightStatus byte (2 bits per light: front-left 0, front-right 2, rear-right 4, rear-left 6).
++        // Additive command for the broken-lamp browser gate; no existing command is changed.
++        new name[MAX_PLAYER_NAME + 1], veh = gPlayerVehicleID[playerid], lights = strval(cmdtext[9]);
++        GetPlayerName(playerid, name, sizeof(name));
++        if(veh == INVALID_VEHICLE_ID) { printf("[rpc] vlights %s no-car", name); return 1; }
++        if(lights < 0 || lights > 255) { printf("[rpc] vlights %s vehicle=%d bad-lights=%d", name, veh, lights); return 1; }
++        UpdateVehicleDamageStatus(veh, VEHICLE_PANEL_STATUS:0, VEHICLE_DOOR_STATUS:0, VEHICLE_LIGHT_STATUS:lights, VEHICLE_TYRE_STATUS:0);
++        printf("[rpc] vlights %s vehicle=%d lights=%d", name, veh, lights);
+     }
+     else if(strcmp("/vkill", cmdtext, true) == 0)
+     {

@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-21T18:45:25.808782+00:00",
+  "candidateFilesUntouched": true,
+  "originalsUntouched": true,
+  "files": [
+    {
+      "path": "packages/game/src/textdraws/color-embedding.ts",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "packages/game/src/textdraws/color-embedding.test.ts",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "packages/game/src/textdraws/textdraw-model.ts",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "packages/game/src/plugins/mp/dialog-ui.ts",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "packages/game/src/plugins/mp/dialog-ui.test.ts",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "apps/web/src/ui/colored-text.tsx",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "apps/web/src/ui/embedded-colors.test.ts",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "apps/web/src/ui/hud/dialog-panel.tsx",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    },
+    {
+      "path": "apps/web/src/ui/mp/multiplayer-panel.tsx",
+      "frozenCandidateMatches": true,
+      "originalBaseMatches": true
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "target": "185.71.66.21:7777",
+  "nick": "webprobe558",
+  "at": "2026-10-18T08:56:06.385Z",
+  "info": {
+    "passworded": false,
+    "players": 39,
+    "maxPlayers": 1000,
+    "hostname": "Absolute DM Play | GTA-SAMP.COM",
+    "gamemode": "RPG/DM/Race/Drift/RP",
+    "language": "Russian/Русский/русский",
+    "ping": 80
+  },
+  "rules": {
+    "lagcomp": "On",
+    "mapname": "Race/Drift/RP/RPG/DM",
+    "version": "0.3.7-R2",
+    "weather": "10",
+    "weburl": "gta-samp.com",
+    "worldtime": "10:00"
+  },
+  "join": {
+    "durationMs": 12383,
+    "finalState": "classSelection",
+    "closeReason": "",
+    "deniedReason": null,
+    "timeline": [
+      {
+        "t": 324,
+        "state": "raknet connected"
+      },
+      {
+        "t": 326,
+        "state": "PlayerConnect sent"
+      },
+      {
+        "t": 426,
+        "state": "classSelection"
+      },
+      {
+        "t": 528,
+        "state": "spawnRequested"
+      },
+      {
+        "t": 628,
+        "state": "classSelection"
+      },
+      {
+        "t": 5694,
+        "state": "spawnRequested"
+      },
+      {
+        "t": 5795,
+        "state": "classSelection"
+      },
+      {
+        "t": 12438,
+        "state": "raknet closed: probe done"
+      }
+    ],
+    "playerInit": {
+      "myId": 37,
+      "serverName": "Absolute DM Play | GTA-SAMP.COM",
+      "classCount": 311,
+      "onFootRate": 40,
+      "inCarRate": 40,
+      "weaponRate": 40,
+      "lagCompensation": 1,
+      "vehicleModelsBytes": 212,
+      "nameTags": true,
+      "playerMarkers": 1,
+      "weather": 10,
+      "worldTime": 10,
+      "gravity": 0.00800000037997961,
+      "zoneNames": false,
+      "usePlayerPedAnims": true
+    },
+    "classSpawn": {
+      "model": 1,
+      "position": {
+        "x": 1224.66943359375,
+        "y": -1656.1724853515625,
+        "z": 11.796899795532227
+      },
+      "zAngle": 279.8872985839844
+    },
+    "players": 39,
+    "playerNames": [
+      "0:Alyaskaa",
+      "1:METAL",
+      "2:Mura",
+      "3:Bond",
+      "4:Rose",
+      "5:Bonduelle",
+      "6:Van[BRUTAL]",
+      "7:ПАПА_ГРИБ",
+      "8:Kiss",
+      "9:Riona",
+      "10:A1eX",
+      "11:Живчик"
+    ],
+    "vehicles": 0,
+    "pickups": 0,
+    "labels": 1,
+    "zones": 0,
+    "textdraws": 38,
+    "gameTexts": [
+      "3: ~n~ ~n~ ~n~ ~n~ ~n~ ~n~ ~n~                                                               1"
+    ],
+    "worldCounts": {
+      "objects": 249,
+      "pickups": 0,
+      "explosions": 0,
+      "removedBuildings": 0,
+      "attached": 1
+    },
+    "dialogs": [
+      {
+        "t": 7923,
+        "id": 2,
+        "style": 1,
+        "title": "{E1DFFF}Регистрация",
+        "buttons": [
+          "Далее",
+          "Опции"
+        ],
+        "body": "{FFFFFF}Добро пожаловать на {33CCFF}Absolute DM Play{FFFFFF}\nМы ради видеть тебя, ты крутой!\n\nРекомендуется установить наш клиент с {00FF00}sa-mp.ru{FFFFFF}\n\n{FFFFFF}Запиши наш IP адрес {00FFFF}185.71.66.21:7777{FFFFFF}\n{33CCFF}\nПридумай пароль{FFFFFF}\np"
+      }
+    ],
+    "chat": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "effects": [
+      "facingAngle",
+      "specialAction",
+      "spawnInfo"
+    ],
+    "cameraEvents": [
+      "interpolate",
+      "behindPlayer",
+      "position",
+      "lookAt"
+    ],
+    "remoteUpdates": 2,
+    "remoteKinds": {
+      "death": 2
+    },
+    "rpcHistogram": [
+      {
+        "id": 103,
+        "name": "ClientCheck",
+        "count": 279
+      },
+      {
+        "id": 44,
+        "name": "CreateObject",
+        "count": 249
+      },
+      {
+        "id": 93,
+        "name": "SendClientMessage",
+        "count": 221
+      },
+      {
+        "id": 137,
+        "name": "PlayerJoin",
+        "count": 39
+      },
+      {
+        "id": 134,
+        "name": "PlayerShowTextDraw",
+        "count": 38
+      },
+      {
+        "id": 135,
+        "name": "PlayerHideTextDraw",
+        "count": 37
+      },
+      {
+        "id": 105,
+        "name": "PlayerTextDrawSetString",
+        "count": 12
+      },
+      {
+        "id": 86,
+        "name": "ApplyPlayerAnimation",
+        "count": 6
+      },
+      {
+        "id": 82,
+        "name": "InterpolateCamera",
+        "count": 4
+      },
+      {
+        "id": 72,
+        "name": "SetPlayerColor",
+        "count": 4
+      },
+      {
+        "id": 88,
+        "name": "SetPlayerSpecialAction",
+        "count": 4
+      },
+      {
+        "id": 61,
+        "name": "ShowDialog",
+        "count": 2
+      },
+      {
+        "id": 128,
+        "name": "PlayerRequestClass",
+        "count": 2
+      },
+      {
+        "id": 68,
+        "name": "SetSpawnInfo",
+        "count": 2
+      },
+      {
+        "id": 129,
+        "name": "PlayerRequestSpawn",
+        "count": 2
+      },
+      {
+        "id": 41,
+        "name": "PlayAudioStreamForPlayer",
+        "count": 2
+      },
+      {
+        "id": 55,
+        "name": "SendDeathMessage",
+        "count": 2
+      },
+      {
+        "id": 166,
+        "name": "PlayerDeath",
+        "count": 2
+      },
+      {
+        "id": 60,
+        "name": "SendGameTimeUpdate",
+        "count": 1
+      },
+      {
+        "id": 104,
+        "name": "EnableStuntBonusForPlayer",
+        "count": 1
+      },
+      {
+        "id": 16,
+        "name": "PlayerPlaySound",
+        "count": 1
+      },
+      {
+        "id": 36,
+        "name": "PlayerShowTextLabel",
+        "count": 1
+      },
+      {
+        "id": 139,
+        "name": "PlayerInit",
+        "count": 1
+      },
+      {
+        "id": 12,
+        "name": "SetPlayerPosition",
+        "count": 1
+      },
+      {
+        "id": 162,
+        "name": "SetPlayerCameraBehindPlayer",
+        "count": 1
+      },
+      {
+        "id": 19,
+        "name": "SetPlayerFacingAngle",
+        "count": 1
+      },
+      {
+        "id": 156,
+        "name": "SetPlayerInterior",
+        "count": 1
+      },
+      {
+        "id": 29,
+        "name": "SetPlayerTime",
+        "count": 1
+      },
+      {
+        "id": 157,
+        "name": "SetPlayerCameraPosition",
+        "count": 1
+      },
+      {
+        "id": 158,
+        "name": "SetPlayerCameraLookAt",
+        "count": 1
+      },
+      {
+        "id": 113,
+        "name": "SetPlayerAttachedObject",
+        "count": 1
+      },
+      {
+        "id": 73,
+        "name": "SendGameText",
+        "count": 1
+      },
+      {
+        "id": 99,
+        "name": "MoveObject",
+        "count": 1
+      }
+    ],
+    "packetHistogram": {},
+    "decodeFailures": [],
+    "logTail": [
+      "player join 32 \"hotknife\"",
+      "player join 33 \"ìîòâåéêà\"",
+      "player join 34 \"intellekt\"",
+      "player join 35 \"Äæåô_Êîñòà\"",
+      "player join 36 \"90236ïóáäû\"",
+      "player join 40 \"Ràvån\"",
+      "player join 60 \"Êðåìíèé[]\"",
+      "server position -1461.0 1142.2 7.2",
+      "animation CARRY:crry_prtial on 37",
+      "camera behind player",
+      "server facing angle 25.0",
+      "world time 11:00",
+      "animation CARRY:crry_prtial on 37",
+      "special action 0",
+      "attached object 7 of player 37 removed",
+      "animation CARRY:crry_prtial on 37",
+      "special action 0",
+      "special action 5",
+      "class 0: skin=1 team=255 selectable=1",
+      "2026-10-18T08:56:07.133Z state=spawnRequested",
+      "spawn info: skin=1 at 959.6 2422.7 10.8",
+      "spawn denied",
+      "2026-10-18T08:56:07.212Z state=classSelection",
+      "audio stream http://files.sa-mp.ru/music/MusicLoginSound.mp3",
+      "class 0 requested",
+      "game text style=3 3000ms \" ~n~ ~n~ ~n~ ~n~ ~n~ ~n~ ~n~                                                               1\"",
+      "animation CARRY:crry_prtial on 37",
+      "special action 0",
+      "animation DANCING:dnce_M_d on 37",
+      "class 0: skin=1 team=255 selectable=1",
+      "2026-10-18T08:56:12.297Z state=spawnRequested",
+      "spawn info: skin=1 at 1224.7 -1656.2 11.8",
+      "spawn denied",
+      "2026-10-18T08:56:12.379Z state=classSelection",
+      "death message 65535 -> 36 reason=255",
+      "player death 36",
+      "dialog 2 style=1 \"{E1DFFF}Ðåãèñòðàöèÿ\"",
+      "audio stream http://files.sa-mp.ru/music/StarCraft-MainMenu.mp3",
+      "death message 65535 -> 36 reason=255",
+      "player death 36"
+    ]
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "errors": [],
+  "rows": [
+    {
+      "bytes": 4096,
+      "dff": "brassknuckle.dff",
+      "dff_served": false,
+      "model_id": 331,
+      "sha256": "9decc6742e4626cb1c53ff37c2260fd1cab25e9fdd2161a7ed334fdec81ce04e",
+      "txd": "brassknuckle.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 1
+    },
+    {
+      "bytes": 6144,
+      "dff": "golfclub.dff",
+      "dff_served": false,
+      "model_id": 333,
+      "sha256": "5b09481464be0d575488e8f072d423151017e7e46bb8ae3a95fa6aa1cf068b68",
+      "txd": "golfclub.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 2
+    },
+    {
+      "bytes": 4096,
+      "dff": "nitestick.dff",
+      "dff_served": false,
+      "model_id": 334,
+      "sha256": "53b26a67ae4743426fc16448a8bc5fbe28e73f44c00da5cc14abc92ade7a4451",
+      "txd": "nitestick.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 3
+    },
+    {
+      "bytes": 8192,
+      "dff": "knifecur.dff",
+      "dff_served": false,
+      "model_id": 335,
+      "sha256": "c4c3dad29d8e0b2f4c189dcdaff56fb7a0716fdba1cbf0b44aadfc06629902b3",
+      "txd": "knifecur.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 4
+    },
+    {
+      "bytes": 6144,
+      "dff": "bat.dff",
+      "dff_served": false,
+      "model_id": 336,
+      "sha256": "a05be13adfaff25af5b3ed8fddae2c97911594fd566abe82b88bb94b308bfef8",
+      "txd": "bat.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 5
+    },
+    {
+      "bytes": 12288,
+      "dff": "shovel.dff",
+      "dff_served": false,
+      "model_id": 337,
+      "sha256": "0231dd898946356cccd7f18d41495e05a4bb73b4aeaebdc41b9da843c2fe2e3d",
+      "txd": "shovel.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 6
+    },
+    {
+      "bytes": 8192,
+      "dff": "poolcue.dff",
+      "dff_served": false,
+      "model_id": 338,
+      "sha256": "753588112f5cada9b6d6cc10a0b6d87b9c3430922802c985058ac7a81100bdda",
+      "txd": "poolcue.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 7
+    },
+    {
+      "bytes": 6144,
+      "dff": "katana.dff",
+      "dff_served": false,
+      "model_id": 339,
+      "sha256": "488421251148ffa65537381efd5b75c19fcda5f4852a4a241e1743e5f0bf573e",
+      "txd": "katana.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 8
+    },
+    {
+      "bytes": 24576,
+      "dff": "chnsaw.dff",
+      "dff_served": false,
+      "model_id": 341,
+      "sha256": "fd61100771c64e03e498ac73b9585202604ca81c198e14a0383341247ca79f74",
+      "txd": "chnsaw.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 9
+    },
+    {
+      "bytes": 6144,
+      "dff": "gun_dildo1.dff",
+      "dff_served": false,
+      "model_id": 321,
+      "sha256": "fca54f0bebfd5dee560e4e37396d9192f56b84bbd4bcb54b5ee273f395926f71",
+      "txd": "gun_dildo1.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 10
+    },
+    {
+      "bytes": 4096,
+      "dff": "gun_dildo2.dff",
+      "dff_served": false,
+      "model_id": 322,
+      "sha256": "2856d891f2f4a9ecc9b2fc710edd2f5818f21d8a01bff355c1aa49a2f6566533",
+      "txd": "gun_dildo2.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 11
+    },
+    {
+      "bytes": 4096,
+      "dff": "gun_vibe1.dff",
+      "dff_served": false,
+      "model_id": 323,
+      "sha256": "adc3f7c5abdc2ec8ad731f19c002cdd9cc858d97f61a4baaf1f76eaa7243c583",
+      "txd": "gun_vibe1.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 12
+    },
+    {
+      "bytes": 4096,
+      "dff": "gun_vibe2.dff",
+      "dff_served": false,
+      "model_id": 324,
+      "sha256": "72c2ccfdf9649e4e733bd8e21049a16ec59705876d0d2eeacfc46d7e456ddbb6",
+      "txd": "gun_vibe2.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 13
+    },
+    {
+      "bytes": 18432,
+      "dff": "flowera.dff",
+      "dff_served": false,
+      "model_id": 325,
+      "sha256": "4ec259e0e71766826404e4a1f9e38d483826812632b28c5b684f8c9e7547987c",
+      "txd": "flowera.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 14
+    },
+    {
+      "bytes": 6144,
+      "dff": "gun_cane.dff",
+      "dff_served": false,
+      "model_id": 326,
+      "sha256": "ad713d3661fb4030c769dc7b7ac556429282c25991071ca15890505fd84ee4e2",
+      "txd": "gun_cane.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 15
+    },
+    {
+      "bytes": 6144,
+      "dff": "grenade.dff",
+      "dff_served": false,
+      "model_id": 342,
+      "sha256": "089577ce680383451681a131e24b8aea1a3105abda8cbcf780e4d9e136867f8b",
+      "txd": "grenade.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 16
+    },
+    {
+      "bytes": 12288,
+      "dff": "teargas.dff",
+      "dff_served": false,
+      "model_id": 343,
+      "sha256": "b2dc0600ab4d4ca53fcdc3c79bccccc2141d05efd765b27491ffd977d0373b05",
+      "txd": "teargas.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 17
+    },
+    {
+      "bytes": 6144,
+      "dff": "molotov.dff",
+      "dff_served": false,
+      "model_id": 344,
+      "sha256": "c22f76ae0041e0092ec739634e5aad103c7908b616136d2b78381b89be2b27f2",
+      "txd": "molotov.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 18
+    },
+    {
+      "bytes": 26624,
+      "dff": "rocketla.dff",
+      "dff_served": false,
+      "model_id": 359,
+      "sha256": "c00d8f6e6d12837d7c9bd427e0842ffe14e3a48cca4d827ecb75e48aa69808d0",
+      "txd": "rocketla.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 35
+    },
+    {
+      "bytes": 22528,
+      "dff": "heatseek.dff",
+      "dff_served": false,
+      "model_id": 360,
+      "sha256": "78a76d7b542b309c5477cb4c497e4848a7f39d474047c2342235466b047bcd63",
+      "txd": "heatseek.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 36
+    },
+    {
+      "bytes": 38912,
+      "dff": "flame.dff",
+      "dff_served": false,
+      "model_id": 361,
+      "sha256": "faeaf77cb9a674ecc72801af56dd9e811ed740ac675f1493b997cedea6032114",
+      "txd": "flame.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 37
+    },
+    {
+      "bytes": 6144,
+      "dff": "satchel.dff",
+      "dff_served": false,
+      "model_id": 363,
+      "sha256": "d67ab77216b21c706d96a19b75151ed7959effa0bc47396224c0d81e0b3f1b3d",
+      "txd": "satchel.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 39
+    },
+    {
+      "bytes": 4096,
+      "dff": "bomb.dff",
+      "dff_served": false,
+      "model_id": 364,
+      "sha256": "fbe968e0e65d44223d1f469eb8815b675186b4a78c75ae13d44e63e6add0f784",
+      "txd": "bomb.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 40
+    },
+    {
+      "bytes": 4096,
+      "dff": "spraycan.dff",
+      "dff_served": false,
+      "model_id": 365,
+      "sha256": "2e74a30c21ac7538662e62dd713d67713bee8d48a3b2172403061048e3b50bc6",
+      "txd": "spraycan.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 41
+    },
+    {
+      "bytes": 10240,
+      "dff": "fire_ex.dff",
+      "dff_served": false,
+      "model_id": 366,
+      "sha256": "6cfeba2b92835256cd7877177fad825ff5eb9bd5cada6417bbcaa7f91da12aea",
+      "txd": "fire_ex.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 42
+    },
+    {
+      "bytes": 24576,
+      "dff": "camera.dff",
+      "dff_served": false,
+      "model_id": 367,
+      "sha256": "ce7e309ddd0fdb56754f23ae01d7a51546f542733deb41e2b08f391ade1f4596",
+      "txd": "camera.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 43
+    },
+    {
+      "bytes": 14336,
+      "dff": "nvgoggles.dff",
+      "dff_served": false,
+      "model_id": 368,
+      "sha256": "7c20d544a163b3a9176149b8d37c8fcfb388f56c05a0ce76de27684b3ebe90ef",
+      "txd": "nvgoggles.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 44
+    },
+    {
+      "bytes": 14336,
+      "dff": "irgoggles.dff",
+      "dff_served": false,
+      "model_id": 369,
+      "sha256": "820d6556a294c2957c61c51bf05c971c2de3abca098ab55ca844fc2b4f1575fe",
+      "txd": "irgoggles.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 45
+    },
+    {
+      "bytes": 6144,
+      "dff": "gun_para.dff",
+      "dff_served": false,
+      "model_id": 371,
+      "sha256": "69f8f9aaa8968c224c96f2b2805372ac30a0c91de8ee2ae2ed7164621ec57966",
+      "txd": "gun_para.txd",
+      "txd_manifest_chunk": "textures-c51383f6e9fa.zip",
+      "txd_served": true,
+      "weapon_id": 46
+    }
+  ],
+  "staged": {
+    "chunk": [
+      {
+        "bytes": 138878,
+        "cached": true,
+        "entries": 29,
+        "file": "models-61efd7465a58.zip",
+        "hash": "61efd7465a58"
+      }
+    ],
+    "models_entries": 29
+  }
+}

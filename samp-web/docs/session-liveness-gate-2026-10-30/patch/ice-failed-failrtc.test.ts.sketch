@@ -1,0 +1,106 @@
+/**
+ * UNAPPLIED test sketch for ice-failed-failrtc.patch (apply with the patch; save as
+ * samp-web/src/worker/samp-client-ice-failed.test.ts). It reuses the session-liveness.test.ts pattern: a real SampWorkerClient with
+ * a fake connectWebRTC whose connection now carries a peerConnection stub.
+ * Also flip the negative in session-liveness.test.ts ("ICE disconnected/failed/closed never reach the transport") to
+ * describe the transport layer only (it stays true there: the hook lives in samp-client.ts, not webrtc-transport.ts),
+ * and update the "failRTC bypasses onStatus" comment if the facade fan-out changes.
+ */
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
+import { MessageChannel } from 'node:worker_threads';
+import type { DatagramPort } from '../raknet/message-port-transport.js';
+import type { WebRTCConnection } from '../raknet/webrtc-transport.js';
+import { classifyClose, isRetryableClose } from './close-classification.js';
+import { SampWorkerClient, type WorkerLike } from './samp-client.js';
+
+const OPTIONS = { url: 'wss://bridge.test/?signal=room', host: '127.0.0.1', port: 7777, name: 'tester', connectionType: 'webrtc' as const };
+const flush = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+
+class FakeWorker implements WorkerLike {
+  readonly listeners: ((event: { data: unknown }) => void)[] = [];
+  terminated = false;
+  postMessage(): void { /* connect message only */ }
+  terminate(): void { this.terminated = true; }
+  addEventListener(_type: 'message', listener: (event: { data: unknown }) => void): void { this.listeners.push(listener); }
+  emit(data: unknown): void { for (const listener of this.listeners) listener({ data }); }
+}
+
+/** A peer connection stub: only the two members the hook touches, plus a way to drive the state. */
+class FakePeer {
+  connectionState = 'connected';
+  onconnectionstatechange: (() => void) | null = null;
+  move(state: string): void { this.connectionState = state; this.onconnectionstatechange?.(); }
+}
+
+async function onlineClient(): Promise<{ client: SampWorkerClient; peer: FakePeer; worker: FakeWorker; closes: string[]; rtcClosed: () => number }> {
+  const workers: FakeWorker[] = [];
+  const peer = new FakePeer();
+  let rtcClosed = 0;
+  const connection = {
+    transport: { onReceive: () => undefined, send: () => undefined },
+    peerConnection: peer,
+    close: () => { rtcClosed += 1; },
+  } as unknown as WebRTCConnection;
+  const client = new SampWorkerClient({
+    createWorker: () => { const worker = new FakeWorker(); workers.push(worker); return worker; },
+    connectWebRTC: () => Promise.resolve(connection),
+    createMessageChannel: () => new MessageChannel() as unknown as { port1: DatagramPort; port2: DatagramPort },
+  });
+  const closes: string[] = [];
+  client.onClose(() => closes.push(client.status().detail));
+  client.connect(OPTIONS);
+  await flush();
+  workers[0]!.emit({ type: 'state', state: { connection: 'online', detail: '', session: 'spawned', players: 1 } });
+  return { client, peer, worker: workers[0]!, closes, rtcClosed: () => rtcClosed };
+}
+
+describe('RTC peer connection state -> session end', () => {
+  describe('negative cases', () => {
+    test('transient states never end the session: new/connecting/connected/disconnected', async () => {
+      const { client, peer, worker, closes } = await onlineClient();
+      try {
+        for (const state of ['connecting', 'connected', 'disconnected', 'connected']) peer.move(state);
+        assert.deepEqual(closes, []);
+        assert.equal(client.status().connection, 'online');
+        assert.equal(worker.terminated, false);
+      } finally { client.dispose(); }
+    });
+
+    test('a connection stub without a peerConnection (existing tests, WS-only doubles) is tolerated', async () => {
+      const client = new SampWorkerClient({
+        createWorker: () => new FakeWorker(),
+        connectWebRTC: () => Promise.resolve({ transport: { onReceive: () => undefined, send: () => undefined }, close: () => undefined } as unknown as WebRTCConnection),
+        createMessageChannel: () => new MessageChannel() as unknown as { port1: DatagramPort; port2: DatagramPort },
+      });
+      try { client.connect(OPTIONS); await flush(); assert.equal(client.status().connection, 'connecting'); } finally { client.dispose(); }
+    });
+
+    test('a stale peer connection (older generation, after a manual reconnect) cannot end the NEW session', async () => {
+      const { client, peer, closes } = await onlineClient();
+      try {
+        client.disconnect();
+        const before = closes.length;
+        peer.move('failed');
+        assert.equal(closes.length, before, 'generation guard: the old attempt is ignored');
+      } finally { client.dispose(); }
+    });
+  });
+
+  describe('positive cases', () => {
+    test("'failed' ends the session once with a retryable webrtc reason and tears the worker + peer connection down", async () => {
+      const { client, peer, worker, closes, rtcClosed } = await onlineClient();
+      try {
+        peer.move('failed');
+        peer.move('failed'); // duplicate notification: generation guard makes it a no-op
+        assert.deepEqual(closes, ['WebRTC peer connection failed']);
+        assert.equal(client.status().connection, 'closed');
+        assert.equal(worker.terminated, true);
+        assert.equal(rtcClosed(), 1);
+        const kind = classifyClose({ detail: closes[0]!, denied: undefined });
+        assert.equal(kind, 'webrtc');
+        assert.equal(isRetryableClose(kind), true, 'the facade auto-reconnect policy retries it');
+      } finally { client.dispose(); }
+    });
+  });
+});

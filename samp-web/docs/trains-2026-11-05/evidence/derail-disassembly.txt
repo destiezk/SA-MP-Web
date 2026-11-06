@@ -1,0 +1,149 @@
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  6f8c41:      	jne	0x6f8f89 <.text+0x2f7f89>
+  6f8c47:      	flds	0x5a4(%esi)
+  6f8c4d:      	fcomps	0x858b50
+  6f8c53:      	flds	0x5a4(%esi)
+  6f8c59:      	fnstsw	%ax
+  6f8c5b:      	testb	$0x5, %ah
+  6f8c5e:      	jp	0x6f8c62 <.text+0x2f7c62>
+  6f8c60:      	fchs
+  6f8c62:      	flds	0x8d4944
+  6f8c68:      	fmuls	0x858ef0
+  6f8c6e:      	fxch	%st(1)
+  6f8c70:      	fcompp
+  6f8c72:      	fnstsw	%ax
+  6f8c74:      	testb	$0x41, %ah
+  6f8c77:      	jne	0x6f8ccc <.text+0x2f7ccc>
+  6f8c79:      	pushl	%ebp
+  6f8c7a:      	pushl	$0x46
+  6f8c7c:      	pushl	$0x12c                  # imm = 0x12C
+  6f8c81:      	pushl	%ebp
+  6f8c82:      	calll	0x53fb70 <.text+0x13eb70>
+  6f8c87:      	addl	$0x4, %esp
+  6f8c8a:      	movl	%eax, %ecx
+  6f8c8c:      	calll	0x53f920 <.text+0x13e920>
+  6f8c91:      	movl	0x14(%esi), %eax
+  6f8c94:      	cmpl	%ebp, %eax
+  6f8c96:      	leal	0x30(%eax), %edx
+  6f8c99:      	jne	0x6f8caa <.text+0x2f7caa>
+  6f8c9b:      	leal	0x4(%esi), %edx
+  6f8c9e:      	leal	0x4(%esi), %ecx
+  6f8ca1:      	cmpl	%ebp, %eax
+  6f8ca3:      	je	0x6f8caf <.text+0x2f7caf>
+  6f8ca5:      	addl	$0x30, %eax
+  6f8ca8:      	jmp	0x6f8cb2 <.text+0x2f7cb2>
+  6f8caa:      	leal	0x30(%eax), %ecx
+  6f8cad:      	jmp	0x6f8ca1 <.text+0x2f7ca1>
+  6f8caf:      	leal	0x4(%esi), %eax
+  6f8cb2:      	movl	0x8(%edx), %edx
+  6f8cb5:      	movl	0x4(%ecx), %ecx
+  6f8cb8:      	pushl	%edx
+  6f8cb9:      	movl	(%eax), %edx
+  6f8cbb:      	pushl	%ecx
+  6f8cbc:      	pushl	%edx
+  6f8cbd:      	pushl	$0x3dcccccd             # imm = 0x3DCCCCCD
+  6f8cc2:      	movl	$0xb6f028, %ecx         # imm = 0xB6F028
+  6f8cc7:      	calll	0x50a9f0 <.text+0x1099f0>
+  6f8ccc:      	flds	0x5a4(%esi)
+  6f8cd2:      	fcomps	0x858b50
+  6f8cd8:      	flds	0x5a4(%esi)
+  6f8cde:      	fnstsw	%ax
+  6f8ce0:      	testb	$0x5, %ah
+  6f8ce3:      	jp	0x6f8ce7 <.text+0x2f7ce7>
+  6f8ce5:      	fchs
+  6f8ce7:      	fcomps	0x8d4944
+  6f8ced:      	fnstsw	%ax
+  6f8cef:      	testb	$0x41, %ah
+  6f8cf2:      	jne	0x6f8f89 <.text+0x2f7f89>
+  6f8cf8:      	movzwl	0x5a0(%esi), %ebx
+  6f8cff:      	leal	-0x1(%ebx), %eax
+  6f8d02:      	cmpl	%ebp, %eax
+  6f8d04:      	jge	0x6f8d0b <.text+0x2f7d0b>
+  6f8d06:      	movswl	0x20(%esp), %eax
+  6f8d0b:      	leal	-0x1(%eax), %edi
+  6f8d0e:      	cmpl	%ebp, %edi
+  6f8d10:      	jge	0x6f8d17 <.text+0x2f7d17>
+  6f8d12:      	movswl	0x20(%esp), %edi
+  6f8d17:      	movl	0x1c(%esp), %ecx
+  6f8d1b:      	leal	(%eax,%eax,4), %eax
+  6f8d1e:      	leal	(%ecx,%eax,2), %ebp
+  6f8d21:      	leal	0x74(%esp), %edx
+  6f8d25:      	pushl	%edx
+  6f8d26:      	movl	%ebp, %ecx
+  6f8d28:      	calll	0x6f5440 <.text+0x2f4440>
+  6f8d2d:      	pushl	%eax
+  6f8d2e:      	leal	(%ebx,%ebx,4), %ecx
+  6f8d31:      	movl	0x20(%esp), %ebx
+  6f8d35:      	leal	0x84(%esp), %eax
+  6f8d3c:      	pushl	%eax
+  6f8d3d:      	leal	(%ebx,%ecx,2), %ecx
+  6f8d40:      	calll	0x6f5440 <.text+0x2f4440>
+  6f8d45:      	pushl	%eax
+  6f8d46:      	leal	0x70(%esp), %edx
+  6f8d4a:      	pushl	%edx
+  6f8d4b:      	calll	0x40fe60 <.text+0xee60>
+  6f8d50:      	addl	$0xc, %esp
+  6f8d53:      	leal	0x80(%esp), %eax
+  6f8d5a:      	leal	(%edi,%edi,4), %ecx
+  6f8d5d:      	pushl	%eax
+  6f8d5e:      	leal	(%ebx,%ecx,2), %ecx
+  6f8d61:      	calll	0x6f5440 <.text+0x2f4440>
+  6f8d66:      	pushl	%eax
+  6f8d67:      	leal	0x78(%esp), %edx
+  6f8d6b:      	pushl	%edx
+  6f8d6c:      	movl	%ebp, %ecx
+  6f8d6e:      	calll	0x6f5440 <.text+0x2f4440>
+  6f8d73:      	pushl	%eax
+  6f8d74:      	leal	0x64(%esp), %eax
+  6f8d78:      	pushl	%eax
+  6f8d79:      	calll	0x40fe60 <.text+0xee60>
+  6f8d7e:      	addl	$0xc, %esp
+  6f8d81:      	leal	0x68(%esp), %ecx
+  6f8d85:      	calll	0x59c910 <.text+0x19b910>
+  6f8d8a:      	leal	0x5c(%esp), %ecx
+  6f8d8e:      	calll	0x59c910 <.text+0x19b910>
+  6f8d93:      	flds	0x64(%esp)
+  6f8d97:      	fmuls	0x70(%esp)
+  6f8d9b:      	flds	0x5c(%esp)
+  6f8d9f:      	fmuls	0x68(%esp)
+  6f8da3:      	faddp	%st, %st(1)
+  6f8da5:      	flds	0x60(%esp)
+  6f8da9:      	fmuls	0x6c(%esp)
+  6f8dad:      	faddp	%st, %st(1)
+  6f8daf:      	fcomps	0x8d4940
+  6f8db5:      	fnstsw	%ax
+  6f8db7:      	testb	$0x5, %ah
+  6f8dba:      	jp	0x6f8f89 <.text+0x2f7f89>
+  6f8dc0:      	movl	%esi, %edi
+  6f8dc2:      	xorb	%al, %al
+  6f8dc4:      	testb	%al, %al
+  6f8dc6:      	jne	0x6f8f89 <.text+0x2f7f89>
+  6f8dcc:      	movl	%edi, %ecx
+  6f8dce:      	calll	0x6f6320 <.text+0x2f5320>
+  6f8dd3:      	movl	0x5d4(%edi), %edi
+  6f8dd9:      	testl	%edi, %edi
+  6f8ddb:      	jne	0x6f8dc4 <.text+0x2f7dc4>
+  6f8ddd:      	testb	%al, %al
+  6f8ddf:      	jne	0x6f8f89 <.text+0x2f7f89>
+  6f8de5:      	movl	%esi, %edi
+  6f8de7:      	movl	$0xfffdfffb, %ebx       # imm = 0xFFFDFFFB
+  6f8dec:      	leal	(%esp), %esp
+  6f8df0:      	movl	0x40(%edi), %edx
+  6f8df3:      	movb	0x5b9(%edi), %al
+  6f8df9:      	andl	%ebx, %edx
+  6f8dfb:      	orb	$0x1, %al
+  6f8dfd:      	movl	%edx, 0x40(%edi)
+  6f8e00:      	movl	(%edi), %edx
+  6f8e02:      	pushl	$0x0
+  6f8e04:      	movl	%edi, %ecx
+  6f8e06:      	movb	%al, 0x5b9(%edi)
+  6f8e0c:      	calll	*0x10(%edx)
+  6f8e0f:      	movl	0x5d4(%edi), %edi
+  6f8e15:      	testl	%edi, %edi
+  6f8e17:      	jne	0x6f8df0 <.text+0x2f7df0>
+  6f8e19:      	movl	%esi, %ecx
+  6f8e1b:      	calll	0x5485e0 <.text+0x1475e0>
+  6f8e20:      	jmp	0x6f8f89 <.text+0x2f7f89>

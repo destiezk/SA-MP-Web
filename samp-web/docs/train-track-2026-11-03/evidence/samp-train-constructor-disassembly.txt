@@ -1,0 +1,323 @@
+
+GTA San Andreas/samp.dll:	file format coff-i386
+
+Disassembly of section .text:
+
+10001000 <.text>:
+100b1e70: 6a ff                        	push	-0x1
+100b1e72: 68 f8 26 0d 10               	push	0x100d26f8
+100b1e77: 64 a1 00 00 00 00            	mov	eax, dword ptr fs:[0x0]
+100b1e7d: 50                           	push	eax
+100b1e7e: 64 89 25 00 00 00 00         	mov	dword ptr fs:[0x0], esp
+100b1e85: 83 ec 48                     	sub	esp, 0x48
+100b1e88: 53                           	push	ebx
+100b1e89: 55                           	push	ebp
+100b1e8a: 8b e9                        	mov	ebp, ecx
+100b1e8c: 56                           	push	esi
+100b1e8d: 57                           	push	edi
+100b1e8e: b9 0f 00 00 00               	mov	ecx, 0xf
+100b1e93: 33 c0                        	xor	eax, eax
+100b1e95: 8d 7d 04                     	lea	edi, [ebp + 0x4]
+100b1e98: 89 6c 24 14                  	mov	dword ptr [esp + 0x14], ebp
+100b1e9c: f3 ab                        	rep		stosd	dword ptr es:[edi], eax
+100b1e9e: 8b 7c 24 68                  	mov	edi, dword ptr [esp + 0x68]
+100b1ea2: 33 db                        	xor	ebx, ebx
+100b1ea4: 81 ff 1a 02 00 00            	cmp	edi, 0x21a
+100b1eaa: 89 5c 24 60                  	mov	dword ptr [esp + 0x60], ebx
+100b1eae: c7 45 00 ac b1 0d 10         	mov	dword ptr [ebp], 0x100db1ac
+100b1eb5: 89 5c 24 10                  	mov	dword ptr [esp + 0x10], ebx
+100b1eb9: 89 5d 4c                     	mov	dword ptr [ebp + 0x4c], ebx
+100b1ebc: 89 5d 44                     	mov	dword ptr [ebp + 0x44], ebx
+100b1ebf: 89 5d 48                     	mov	dword ptr [ebp + 0x48], ebx
+100b1ec2: 0f 84 63 02 00 00            	je	0x100b212b <.text+0xb112b>
+100b1ec8: 81 ff 19 02 00 00            	cmp	edi, 0x219
+100b1ece: 0f 84 5e 02 00 00            	je	0x100b2132 <.text+0xb1132>
+100b1ed4: 81 ff 3a 02 00 00            	cmp	edi, 0x23a
+100b1eda: 0f 84 cb 01 00 00            	je	0x100b20ab <.text+0xb10ab>
+100b1ee0: 81 ff 39 02 00 00            	cmp	edi, 0x239
+100b1ee6: 0f 84 bf 01 00 00            	je	0x100b20ab <.text+0xb10ab>
+100b1eec: 81 ff c1 01 00 00            	cmp	edi, 0x1c1
+100b1ef2: 0f 84 41 02 00 00            	je	0x100b2139 <.text+0xb1139>
+100b1ef8: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b1efe: 57                           	push	edi
+100b1eff: e8 ac a0 fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b1f04: 85 c0                        	test	eax, eax
+100b1f06: 75 42                        	jne	0x100b1f4a <.text+0xb0f4a>
+100b1f08: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b1f0e: 6a 02                        	push	0x2
+100b1f10: 57                           	push	edi
+100b1f11: e8 6a a0 fe ff               	call	0x1009bf80 <.text+0x9af80>
+100b1f16: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b1f1c: e8 7f a0 fe ff               	call	0x1009bfa0 <.text+0x9afa0>
+100b1f21: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b1f27: 57                           	push	edi
+100b1f28: e8 83 a0 fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b1f2d: 85 c0                        	test	eax, eax
+100b1f2f: 75 19                        	jne	0x100b1f4a <.text+0xb0f4a>
+100b1f31: 8b 35 3c 32 0d 10            	mov	esi, dword ptr [0x100d323c]
+100b1f37: 53                           	push	ebx
+100b1f38: ff d6                        	call	esi
+100b1f3a: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b1f40: 57                           	push	edi
+100b1f41: e8 6a a0 fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b1f46: 85 c0                        	test	eax, eax
+100b1f48: 74 ed                        	je	0x100b1f37 <.text+0xb0f37>
+100b1f4a: 39 9c 24 80 00 00 00         	cmp	dword ptr [esp + 0x80], ebx
+100b1f51: 74 12                        	je	0x100b1f65 <.text+0xb0f65>
+100b1f53: b8 01 00 00 00               	mov	eax, 0x1
+100b1f58: a3 b8 d2 13 10               	mov	dword ptr [0x1013d2b8], eax
+100b1f5d: 89 85 8b 00 00 00            	mov	dword ptr [ebp + 0x8b], eax
+100b1f63: eb 06                        	jmp	0x100b1f6b <.text+0xb0f6b>
+100b1f65: 89 9d 8b 00 00 00            	mov	dword ptr [ebp + 0x8b], ebx
+100b1f6b: d9 44 24 74                  	fld	dword ptr [esp + 0x74]
+100b1f6f: 8d 44 24 10                  	lea	eax, [esp + 0x10]
+100b1f73: 50                           	push	eax
+100b1f74: 83 ec 18                     	sub	esp, 0x18
+100b1f77: dd 5c 24 10                  	fstp	qword ptr [esp + 0x10]
+100b1f7b: d9 84 24 8c 00 00 00         	fld	dword ptr [esp + 0x8c]
+100b1f82: dd 5c 24 08                  	fstp	qword ptr [esp + 0x8]
+100b1f86: d9 84 24 88 00 00 00         	fld	dword ptr [esp + 0x88]
+100b1f8d: dd 1c 24                     	fstp	qword ptr [esp]
+100b1f90: 57                           	push	edi
+100b1f91: 68 6c af 0d 10               	push	0x100daf6c
+100b1f96: e8 35 9d ff ff               	call	0x100abcd0 <.text+0xaacd0>
+100b1f9b: d9 84 24 9c 00 00 00         	fld	dword ptr [esp + 0x9c]
+100b1fa2: 8b 4c 24 34                  	mov	ecx, dword ptr [esp + 0x34]
+100b1fa6: dd 5c 24 1c                  	fstp	qword ptr [esp + 0x1c]
+100b1faa: 83 c4 1c                     	add	esp, 0x1c
+100b1fad: 51                           	push	ecx
+100b1fae: 68 94 af 0d 10               	push	0x100daf94
+100b1fb3: e8 18 9d ff ff               	call	0x100abcd0 <.text+0xaacd0>
+100b1fb8: 8b 54 24 20                  	mov	edx, dword ptr [esp + 0x20]
+100b1fbc: 53                           	push	ebx
+100b1fbd: 52                           	push	edx
+100b1fbe: 68 70 b0 0d 10               	push	0x100db070
+100b1fc3: e8 08 9d ff ff               	call	0x100abcd0 <.text+0xaacd0>
+100b1fc8: 8b 44 24 2c                  	mov	eax, dword ptr [esp + 0x2c]
+100b1fcc: 53                           	push	ebx
+100b1fcd: 50                           	push	eax
+100b1fce: 68 98 b0 0d 10               	push	0x100db098
+100b1fd3: e8 f8 9c ff ff               	call	0x100abcd0 <.text+0xaacd0>
+100b1fd8: 8b 4c 24 38                  	mov	ecx, dword ptr [esp + 0x38]
+100b1fdc: 53                           	push	ebx
+100b1fdd: 51                           	push	ecx
+100b1fde: 68 10 b1 0d 10               	push	0x100db110
+100b1fe3: e8 e8 9c ff ff               	call	0x100abcd0 <.text+0xaacd0>
+100b1fe8: 8b 54 24 44                  	mov	edx, dword ptr [esp + 0x44]
+100b1fec: 83 c4 34                     	add	esp, 0x34
+100b1fef: 52                           	push	edx
+100b1ff0: e8 8b b1 ff ff               	call	0x100ad180 <.text+0xac180>
+100b1ff5: 3b c3                        	cmp	eax, ebx
+100b1ff7: 8b 4c 24 10                  	mov	ecx, dword ptr [esp + 0x10]
+100b1ffb: 89 45 4c                     	mov	dword ptr [ebp + 0x4c], eax
+100b1ffe: 89 45 40                     	mov	dword ptr [ebp + 0x40], eax
+100b2001: 89 4d 44                     	mov	dword ptr [ebp + 0x44], ecx
+100b2004: 75 19                        	jne	0x100b201f <.text+0xb101f>
+100b2006: a1 e4 a0 21 10               	mov	eax, dword ptr [0x1021a0e4]
+100b200b: 57                           	push	edi
+100b200c: 68 80 b1 0d 10               	push	0x100db180
+100b2011: 50                           	push	eax
+100b2012: e8 09 25 fb ff               	call	0x10064520 <.text+0x63520>
+100b2017: 83 c4 0c                     	add	esp, 0xc
+100b201a: e9 56 03 00 00               	jmp	0x100b2375 <.text+0xb1375>
+100b201f: 89 0d 4c 97 21 10            	mov	dword ptr [0x1021974c], ecx
+100b2025: 8b 4d 4c                     	mov	ecx, dword ptr [ebp + 0x4c]
+100b2028: 89 99 f8 04 00 00            	mov	dword ptr [ecx + 0x4f8], ebx
+100b202e: 8b 55 4c                     	mov	edx, dword ptr [ebp + 0x4c]
+100b2031: 8d 44 24 18                  	lea	eax, [esp + 0x18]
+100b2035: 89 9a b0 04 00 00            	mov	dword ptr [edx + 0x4b0], ebx
+100b203b: 50                           	push	eax
+100b203c: 8b cd                        	mov	ecx, ebp
+100b203e: 89 5d 5c                     	mov	dword ptr [ebp + 0x5c], ebx
+100b2041: e8 0a 81 fe ff               	call	0x1009a150 <.text+0x99150>
+100b2046: 8b cd                        	mov	ecx, ebp
+100b2048: e8 f3 ed ff ff               	call	0x100b0e40 <.text+0xafe40>
+100b204d: 83 f8 02                     	cmp	eax, 0x2
+100b2050: 74 18                        	je	0x100b206a <.text+0xb106a>
+100b2052: 8b cd                        	mov	ecx, ebp
+100b2054: e8 e7 ed ff ff               	call	0x100b0e40 <.text+0xafe40>
+100b2059: 83 f8 06                     	cmp	eax, 0x6
+100b205c: 74 0c                        	je	0x100b206a <.text+0xb106a>
+100b205e: d9 44 24 74                  	fld	dword ptr [esp + 0x74]
+100b2062: d8 05 ec 9e 0d 10            	fadd	dword ptr [0x100d9eec]
+100b2068: eb 04                        	jmp	0x100b206e <.text+0xb106e>
+100b206a: d9 44 24 74                  	fld	dword ptr [esp + 0x74]
+100b206e: 8b 4c 24 6c                  	mov	ecx, dword ptr [esp + 0x6c]
+100b2072: d9 5c 24 50                  	fstp	dword ptr [esp + 0x50]
+100b2076: 8b 54 24 70                  	mov	edx, dword ptr [esp + 0x70]
+100b207a: 89 4c 24 48                  	mov	dword ptr [esp + 0x48], ecx
+100b207e: 83 ec 40                     	sub	esp, 0x40
+100b2081: 8b fc                        	mov	edi, esp
+100b2083: 89 94 24 8c 00 00 00         	mov	dword ptr [esp + 0x8c], edx
+100b208a: b9 10 00 00 00               	mov	ecx, 0x10
+100b208f: 8d 74 24 58                  	lea	esi, [esp + 0x58]
+100b2093: f3 a5                        	rep		movsd	dword ptr es:[edi], dword ptr [esi]
+100b2095: 8b cd                        	mov	ecx, ebp
+100b2097: e8 64 81 fe ff               	call	0x1009a200 <.text+0x99200>
+100b209c: 8b 44 24 7c                  	mov	eax, dword ptr [esp + 0x7c]
+100b20a0: 89 85 87 00 00 00            	mov	dword ptr [ebp + 0x87], eax
+100b20a6: e9 72 02 00 00               	jmp	0x100b231d <.text+0xb131d>
+100b20ab: 81 ff c1 01 00 00            	cmp	edi, 0x1c1
+100b20b1: 0f 84 82 00 00 00            	je	0x100b2139 <.text+0xb1139>
+100b20b7: 81 ff 3a 02 00 00            	cmp	edi, 0x23a
+100b20bd: 74 0c                        	je	0x100b20cb <.text+0xb10cb>
+100b20bf: 81 ff 39 02 00 00            	cmp	edi, 0x239
+100b20c5: 0f 85 52 02 00 00            	jne	0x100b231d <.text+0xb131d>
+100b20cb: a1 48 97 21 10               	mov	eax, dword ptr [0x10219748]
+100b20d0: 3b c3                        	cmp	eax, ebx
+100b20d2: 74 21                        	je	0x100b20f5 <.text+0xb10f5>
+100b20d4: 8b 80 d4 05 00 00            	mov	eax, dword ptr [eax + 0x5d4]
+100b20da: 3b c3                        	cmp	eax, ebx
+100b20dc: 89 45 4c                     	mov	dword ptr [ebp + 0x4c], eax
+100b20df: 75 25                        	jne	0x100b2106 <.text+0xb1106>
+100b20e1: 8b 0d e4 a0 21 10            	mov	ecx, dword ptr [0x1021a0e4]
+100b20e7: 68 60 b1 0d 10               	push	0x100db160
+100b20ec: 51                           	push	ecx
+100b20ed: e8 2e 24 fb ff               	call	0x10064520 <.text+0x63520>
+100b20f2: 83 c4 08                     	add	esp, 0x8
+100b20f5: 89 5d 40                     	mov	dword ptr [ebp + 0x40], ebx
+100b20f8: 89 5d 4c                     	mov	dword ptr [ebp + 0x4c], ebx
+100b20fb: 89 1d 48 97 21 10            	mov	dword ptr [0x10219748], ebx
+100b2101: e9 6f 02 00 00               	jmp	0x100b2375 <.text+0xb1375>
+100b2106: 50                           	push	eax
+100b2107: e8 a4 b0 ff ff               	call	0x100ad1b0 <.text+0xac1b0>
+100b210c: 8b 55 4c                     	mov	edx, dword ptr [ebp + 0x4c]
+100b210f: 89 45 44                     	mov	dword ptr [ebp + 0x44], eax
+100b2112: 89 55 40                     	mov	dword ptr [ebp + 0x40], edx
+100b2115: 89 44 24 10                  	mov	dword ptr [esp + 0x10], eax
+100b2119: a3 4c 97 21 10               	mov	dword ptr [0x1021974c], eax
+100b211e: 8b 45 4c                     	mov	eax, dword ptr [ebp + 0x4c]
+100b2121: a3 48 97 21 10               	mov	dword ptr [0x10219748], eax
+100b2126: e9 f2 01 00 00               	jmp	0x100b231d <.text+0xb131d>
+100b212b: bf 05 00 00 00               	mov	edi, 0x5
+100b2130: eb 0c                        	jmp	0x100b213e <.text+0xb113e>
+100b2132: bf 03 00 00 00               	mov	edi, 0x3
+100b2137: eb 05                        	jmp	0x100b213e <.text+0xb113e>
+100b2139: bf 09 00 00 00               	mov	edi, 0x9
+100b213e: d9 44 24 78                  	fld	dword ptr [esp + 0x78]
+100b2142: 89 5c 24 68                  	mov	dword ptr [esp + 0x68], ebx
+100b2146: d8 1d fc ae 0d 10            	fcomp	dword ptr [0x100daefc]
+100b214c: df e0                        	fnstsw	ax
+100b214e: f6 c4 41                     	test	ah, 0x41
+100b2151: 75 08                        	jne	0x100b215b <.text+0xb115b>
+100b2153: c7 44 24 68 01 00 00 00      	mov	dword ptr [esp + 0x68], 0x1
+100b215b: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b2161: 6a 02                        	push	0x2
+100b2163: 68 1a 02 00 00               	push	0x21a
+100b2168: e8 13 9e fe ff               	call	0x1009bf80 <.text+0x9af80>
+100b216d: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b2173: 6a 02                        	push	0x2
+100b2175: 68 3a 02 00 00               	push	0x23a
+100b217a: e8 01 9e fe ff               	call	0x1009bf80 <.text+0x9af80>
+100b217f: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b2185: 6a 02                        	push	0x2
+100b2187: 68 19 02 00 00               	push	0x219
+100b218c: e8 ef 9d fe ff               	call	0x1009bf80 <.text+0x9af80>
+100b2191: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b2197: 6a 02                        	push	0x2
+100b2199: 68 39 02 00 00               	push	0x239
+100b219e: e8 dd 9d fe ff               	call	0x1009bf80 <.text+0x9af80>
+100b21a3: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b21a9: 6a 02                        	push	0x2
+100b21ab: 68 c1 01 00 00               	push	0x1c1
+100b21b0: e8 cb 9d fe ff               	call	0x1009bf80 <.text+0x9af80>
+100b21b5: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b21bb: e8 e0 9d fe ff               	call	0x1009bfa0 <.text+0x9afa0>
+100b21c0: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b21c6: 68 1a 02 00 00               	push	0x21a
+100b21cb: e8 e0 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b21d0: 85 c0                        	test	eax, eax
+100b21d2: 8b 35 3c 32 0d 10            	mov	esi, dword ptr [0x100d323c]
+100b21d8: 75 1d                        	jne	0x100b21f7 <.text+0xb11f7>
+100b21da: 8d 9b 00 00 00 00            	lea	ebx, [ebx]
+100b21e0: 53                           	push	ebx
+100b21e1: ff d6                        	call	esi
+100b21e3: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b21e9: 68 1a 02 00 00               	push	0x21a
+100b21ee: e8 bd 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b21f3: 85 c0                        	test	eax, eax
+100b21f5: 74 e9                        	je	0x100b21e0 <.text+0xb11e0>
+100b21f7: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b21fd: 68 3a 02 00 00               	push	0x23a
+100b2202: e8 a9 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b2207: 85 c0                        	test	eax, eax
+100b2209: 75 1c                        	jne	0x100b2227 <.text+0xb1227>
+100b220b: eb 03                        	jmp	0x100b2210 <.text+0xb1210>
+100b220d: 8d 49 00                     	lea	ecx, [ecx]
+100b2210: 53                           	push	ebx
+100b2211: ff d6                        	call	esi
+100b2213: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b2219: 68 3a 02 00 00               	push	0x23a
+100b221e: e8 8d 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b2223: 85 c0                        	test	eax, eax
+100b2225: 74 e9                        	je	0x100b2210 <.text+0xb1210>
+100b2227: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b222d: 68 19 02 00 00               	push	0x219
+100b2232: e8 79 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b2237: 85 c0                        	test	eax, eax
+100b2239: 75 1c                        	jne	0x100b2257 <.text+0xb1257>
+100b223b: eb 03                        	jmp	0x100b2240 <.text+0xb1240>
+100b223d: 8d 49 00                     	lea	ecx, [ecx]
+100b2240: 53                           	push	ebx
+100b2241: ff d6                        	call	esi
+100b2243: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b2249: 68 19 02 00 00               	push	0x219
+100b224e: e8 5d 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b2253: 85 c0                        	test	eax, eax
+100b2255: 74 e9                        	je	0x100b2240 <.text+0xb1240>
+100b2257: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b225d: 68 39 02 00 00               	push	0x239
+100b2262: e8 49 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b2267: 85 c0                        	test	eax, eax
+100b2269: 75 1c                        	jne	0x100b2287 <.text+0xb1287>
+100b226b: eb 03                        	jmp	0x100b2270 <.text+0xb1270>
+100b226d: 8d 49 00                     	lea	ecx, [ecx]
+100b2270: 53                           	push	ebx
+100b2271: ff d6                        	call	esi
+100b2273: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b2279: 68 39 02 00 00               	push	0x239
+100b227e: e8 2d 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b2283: 85 c0                        	test	eax, eax
+100b2285: 74 e9                        	je	0x100b2270 <.text+0xb1270>
+100b2287: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b228d: 68 c1 01 00 00               	push	0x1c1
+100b2292: e8 19 9d fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b2297: 85 c0                        	test	eax, eax
+100b2299: 75 1c                        	jne	0x100b22b7 <.text+0xb12b7>
+100b229b: eb 03                        	jmp	0x100b22a0 <.text+0xb12a0>
+100b229d: 8d 49 00                     	lea	ecx, [ecx]
+100b22a0: 53                           	push	ebx
+100b22a1: ff d6                        	call	esi
+100b22a3: 8b 0d 0c a1 21 10            	mov	ecx, dword ptr [0x1021a10c]
+100b22a9: 68 c1 01 00 00               	push	0x1c1
+100b22ae: e8 fd 9c fe ff               	call	0x1009bfb0 <.text+0x9afb0>
+100b22b3: 85 c0                        	test	eax, eax
+100b22b5: 74 e9                        	je	0x100b22a0 <.text+0xb12a0>
+100b22b7: 8b 54 24 68                  	mov	edx, dword ptr [esp + 0x68]
+100b22bb: d9 44 24 74                  	fld	dword ptr [esp + 0x74]
+100b22bf: 8d 4c 24 10                  	lea	ecx, [esp + 0x10]
+100b22c3: 51                           	push	ecx
+100b22c4: 52                           	push	edx
+100b22c5: 83 ec 18                     	sub	esp, 0x18
+100b22c8: dd 5c 24 10                  	fstp	qword ptr [esp + 0x10]
+100b22cc: d9 84 24 90 00 00 00         	fld	dword ptr [esp + 0x90]
+100b22d3: dd 5c 24 08                  	fstp	qword ptr [esp + 0x8]
+100b22d7: d9 84 24 8c 00 00 00         	fld	dword ptr [esp + 0x8c]
+100b22de: dd 1c 24                     	fstp	qword ptr [esp]
+100b22e1: 57                           	push	edi
+100b22e2: 68 48 b0 0d 10               	push	0x100db048
+100b22e7: e8 e4 99 ff ff               	call	0x100abcd0 <.text+0xaacd0>
+100b22ec: 8b 44 24 38                  	mov	eax, dword ptr [esp + 0x38]
+100b22f0: 83 c4 28                     	add	esp, 0x28
+100b22f3: 50                           	push	eax
+100b22f4: e8 87 ae ff ff               	call	0x100ad180 <.text+0xac180>
+100b22f9: 89 45 4c                     	mov	dword ptr [ebp + 0x4c], eax
+100b22fc: 89 45 40                     	mov	dword ptr [ebp + 0x40], eax
+100b22ff: 8b 44 24 10                  	mov	eax, dword ptr [esp + 0x10]
+100b2303: 89 45 44                     	mov	dword ptr [ebp + 0x44], eax
+100b2306: a3 4c 97 21 10               	mov	dword ptr [0x1021974c], eax
+100b230b: 8b 4d 4c                     	mov	ecx, dword ptr [ebp + 0x4c]
+100b230e: 89 0d 48 97 21 10            	mov	dword ptr [0x10219748], ecx
+100b2314: 8b 55 4c                     	mov	edx, dword ptr [ebp + 0x4c]
+100b2317: 52                           	push	edx
+100b2318: e8 63 b4 ff ff               	call	0x100ad780 <.text+0xac780>

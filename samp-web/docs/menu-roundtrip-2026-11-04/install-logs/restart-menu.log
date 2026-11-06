@@ -1,0 +1,12 @@
+Loading component Variables.so
+	Successfully loaded component Variables (1.5.8.3079) with UID 75e121848bc01fa2
+Loading component Pickups.so
+	Successfully loaded component Pickups (1.5.8.3079) with UID cf304faa363dd971
+Loading component Checkpoints.so
+	Successfully loaded component Checkpoints (1.5.8.3079) with UID 44a937350d611dde
+Loaded 22 component(s) from /opt/open.mp/components
+[2026-11-05T12:41:50+0000] [Info] Gamemode
+[2026-11-05T12:41:50+0000] [Info] ---------
+[2026-11-05T12:41:50+0000] [Info]   Neverending-derby by Laronic, AmyrAhmady (iAmir) 2024
+[2026-11-05T12:41:50+0000] [Info]  
+[2026-11-05T12:41:50+0000] [Info] Legacy Network started on port 7777

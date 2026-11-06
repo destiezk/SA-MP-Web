@@ -1,0 +1,75 @@
+--- samp-web/docs/menu-roundtrip-2026-11-04/fixture/derby-v6-before.pwn	2026-11-04 12:11:48
++++ samp-web/docs/menu-roundtrip-2026-11-04/fixture/derby-menu-proposed.pwn	2026-11-04 12:11:48
+@@ -163,6 +163,8 @@
+     gProofActor = INVALID_ACTOR_ID
+ ;
+ 
++new Menu:gMenuProof = INVALID_MENU;
++
+ main()
+ {
+     print("Gamemode");
+@@ -174,6 +176,16 @@
+ public OnGameModeInit()
+ {
+     SetGameModeText("Neverending Derby");
++    gMenuProof = CreateMenu("Menu proof", 2, 190.0, 110.0, 125.0, 100.0);
++    SetMenuColumnHeader(gMenuProof, 0, "Action");
++    SetMenuColumnHeader(gMenuProof, 1, "Value");
++    AddMenuItem(gMenuProof, 0, "First");
++    AddMenuItem(gMenuProof, 0, "Disabled");
++    AddMenuItem(gMenuProof, 0, "Third");
++    AddMenuItem(gMenuProof, 1, "One");
++    AddMenuItem(gMenuProof, 1, "Two");
++    AddMenuItem(gMenuProof, 1, "Three");
++    DisableMenuRow(gMenuProof, 1);
+     EnableStuntBonusForAll(false);
+ 
+     SetWeather(18);
+@@ -471,6 +483,19 @@
+ public OnPlayerCommandText(playerid, cmdtext[])
+ {
+     printf("[cmd] %s", cmdtext);
++    if(strcmp("/menuproof", cmdtext, true) == 0)
++    {
++        ShowMenuForPlayer(gMenuProof, playerid);
++        printf("[menu-proof] show player=%d menu=%d", playerid, _:gMenuProof);
++        return 1;
++    }
++    if(strcmp("/menuhide", cmdtext, true) == 0)
++    {
++        new bool:hidden = HideMenuForPlayer(gMenuProof, playerid);
++        printf("[menu-proof] hide player=%d menu=%d result=%d", playerid, _:gMenuProof, _:hidden);
++        SendClientMessage(playerid, COLOR_WHITE, "[menu-proof] server hide");
++        return 1;
++    }
+     // Bounded moving-passenger oracle: observations come from actual received sync/native getters.
+     if(strcmp("/gproof ", cmdtext, true, 8) == 0)
+     {
+@@ -3196,3 +3221,26 @@
+     PassengerMotionLog(playerid, "hidden-native-action-applied");
+     return 1;
+ }
++
++// Local browser menu round-trip oracle; these are actual server callbacks.
++public OnPlayerSelectedMenuRow(playerid, row)
++{
++    if(GetPlayerMenu(playerid) == gMenuProof)
++    {
++        new line[80];
++        format(line, sizeof(line), "[menu-proof] selected row=%d", row);
++        SendClientMessage(playerid, COLOR_WHITE, line);
++        printf("[menu-proof] selected player=%d row=%d", playerid, row);
++    }
++    return 1;
++}
++
++public OnPlayerExitedMenu(playerid)
++{
++    if(GetPlayerMenu(playerid) == gMenuProof)
++    {
++        SendClientMessage(playerid, COLOR_WHITE, "[menu-proof] exited");
++        printf("[menu-proof] exited player=%d", playerid);
++    }
++    return 1;
++}

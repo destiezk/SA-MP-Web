@@ -1,0 +1,18 @@
+--- a/src/worker/samp-client.ts	2026-10-30 10:13:17
++++ b/src/worker/samp-client.ts	2026-10-30 10:13:27
+@@ -269,6 +269,15 @@
+     });
+     if (generation !== this.generation) { rtc.close(); return; }
+     this.rtcConnection = rtc;
++    // ICE `failed` is terminal (consent freshness expired, no path left): end the session now instead of waiting for the
++    // RakNet silence backstop. `disconnected` is transient and can recover, so it is deliberately NOT handled. Stale
++    // peer connections are ignored by failRTC's generation guard; pc.close() fires no event, so teardown cannot re-enter.
++    const peer = rtc.peerConnection as unknown as { connectionState?: string; onconnectionstatechange: (() => void) | null } | undefined;
++    if (peer !== undefined) {
++      peer.onconnectionstatechange = () => {
++        if (peer.connectionState === "failed") this.failRTC(generation, new Error("WebRTC peer connection failed"));
++      };
++    }
+     const channel = this.createMessageChannel();
+     const port = new MessagePortTransport(channel.port1);
+     this.rtcPort = port;

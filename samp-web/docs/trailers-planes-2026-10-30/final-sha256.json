@@ -1,0 +1,18 @@
+{
+  "opensa-main/packages/game/src/vehicle/trailer-hitch.ts": "029fbb466c92f4baf1e22406b5d331bb7c802b87f4b84f52e7af11e02ad7f021",
+  "opensa-main/packages/game/src/vehicle/trailer-hitch.test.ts": "f5a004a7f91394e9868412397718f84d3ee52a1bb277a9aa0bd4c625f0c40936",
+  "opensa-main/packages/game/src/vehicle/plane-flight-model.ts": "84878930e5b86487630f3f2cbd038e7995c5a405f2968aaf33acb534b4cce853",
+  "opensa-main/packages/game/src/vehicle/plane-flight-model.test.ts": "0847d784c310ba4b71d1111623ca094b5ce55610c38032fff5dd09f8986ae183",
+  "opensa-main/packages/game/src/vehicle/plane-control.ts": "58d8ec2027c943ea1fad6774daaf10ec99375d3ce9d7cfcb63cdcdab4ae95571",
+  "opensa-main/packages/game/src/vehicle/plane-control.test.ts": "878ff70c37f8ea62046028896589bcb13930570c54200cb5f7b752941e34ee33",
+  "opensa-main/packages/game/src/physics/plane-dynamics.ts": "eeaa1f0bb0d79c42035b85ded5b56943436e4cdc3f4b99bf214fe3193bc6cc99",
+  "opensa-main/packages/game/src/physics/plane-dynamics.test.ts": "e1ac59ad565f49dd0ecf7d9d7b905aea9280e58439530f035e163132c72af2d5",
+  "omp-server/gamemodes/derby.pwn": "27813aa578c83c0c7dfcdfe6f4bcd28818c72ba89f6df3514c3cb8c48fc8498d",
+  "omp-server/gamemodes/derby.amx": "4b68ce4584a85ccbcaff67b737cfa551f5a2068a22185307bdf0070fc6576481",
+  "omp-server/config.json": "972b949dd973a541121211206f4ace03fcc6a0c2545e087c16f58186fc4a6305",
+  "samp-web/docs/trailers-planes-2026-10-30/browser/gate-common.cjs": "8e996e8a4b80d376c8901e18610622d9068e5c1e2f3009beec096b8907430ce0",
+  "samp-web/docs/trailers-planes-2026-10-30/browser/verify-trailer-browser.cjs": "fe4c9c71a042bb591842b1c808151c59712192780acb9be694a0ce8937c9fa01",
+  "samp-web/docs/trailers-planes-2026-10-30/browser/verify-plane-browser.cjs": "ee0e97184f76e675d71053cd5f0df330a1d019c201647126d95f2070aeea40c8",
+  "samp-web/docs/trailers-planes-2026-10-30/evidence/hitch-and-runway.py": "3ae80790f762f0020ae0583b3a16e67c734914864893eee20dd6387de764bebc",
+  "samp-web/docs/trailers-planes-2026-10-30/evidence/hitch-and-runway.txt": "5fb80380166a2a1f85f7bac712f1bfce66cf6fc87a0b2de4727c405aba3d41c2"
+}

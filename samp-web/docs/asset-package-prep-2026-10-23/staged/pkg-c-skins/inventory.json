@@ -1,0 +1,26 @@
+{
+  "checked_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "note": "peds.ide (game-src/original-extend/data/peds.ide, byte-identical to install) defines only ids [0, 7, 9]..299; ids 1-6 and 8 have no row, no model-name mapping exists anywhere in the shipped data (only peds section in data/ is peds.ide).",
+  "peds_ide_count": 276,
+  "peds_ide_id_range": [
+    0,
+    299
+  ],
+  "rows_in_peds_ide": {
+    "1": false,
+    "2": false,
+    "3": false,
+    "4": false,
+    "5": false,
+    "6": false,
+    "8": false
+  }
+}

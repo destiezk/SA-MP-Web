@@ -1,0 +1,11 @@
+--- samp-web/docs/train-track-2026-11-03/fixture-preparation/derby-train-station.pwn	2026-11-04 08:14:28
++++ samp-web/docs/train-track-2026-11-03/fixture-preparation/derby-train-station-node.pwn	2026-11-04 08:20:49
+@@ -2118,7 +2118,7 @@
+         SetPlayerPos(playerid, 1705.0, -1942.0, 13.8);
+         SetPlayerFacingAngle(playerid, 180.0);
+         SetCameraBehindPlayer(playerid);
+-        gVcVehicle[playerid] = AddStaticVehicleEx(model, 1711.0, -1953.75, 12.55, 0.0, 1, 1, -1);
++        gVcVehicle[playerid] = AddStaticVehicleEx(model, 1718.0, -1953.75, 12.55, 0.0, 1, 1, -1);
+         new Float:x, Float:y, Float:z, Float:a;
+         GetVehiclePos(gVcVehicle[playerid], x, y, z);
+         GetVehicleZAngle(gVcVehicle[playerid], a);

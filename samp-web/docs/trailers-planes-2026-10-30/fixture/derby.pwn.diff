@@ -1,0 +1,65 @@
+--- samp-web/docs/trailers-planes-2026-10-30/fixture/before/derby.pwn	2026-10-30 13:22:42
++++ omp-server/gamemodes/derby.pwn	2026-10-30 13:26:28
+@@ -2095,6 +2095,62 @@
+         if(paintjob < 0 || paintjob > 2) { printf("[rpc] vpaint %s bad-paintjob=%d", name, paintjob); return 1; }
+         new bool:changed = ChangeVehiclePaintjob(veh, paintjob);
+         printf("[rpc] vpaint %s vehicle=%d model=%d paintjob=%d changed=%d", name, veh, GetVehicleModel(veh), paintjob, _:changed);
++    }
++    // Trailer/plane fixture (docs/trailers-planes-2026-10-30): three NEW commands, no existing command changed.
++    else if(strcmp("/trailerfree", cmdtext, true, 12) == 0)
++    {
++        // /trailerfree [403|514|515] - a tow-bar cab (default Linerunner 403) + trailer 435, UNLINKED (no
++        // AttachTrailerToVehicle: unlike /trailer, whose Sentinel has no tow bar). Both head north in line on the player's
++        // z: cab 6 m east of the player, trailer 16 m behind (south of) the cab, so the trailer's hookup frame is ~7 m
++        // from the cab's misc_a tow bar and the driver's client must hitch it by reversing.
++        new name[MAX_PLAYER_NAME + 1], Float:x, Float:y, Float:z, model = 403;
++        GetPlayerName(playerid, name, sizeof(name));
++        if(strlen(cmdtext) > 13) model = strval(cmdtext[13]);
++        if(model != 403 && model != 514 && model != 515) { printf("[rpc] trailerfree %s bad-model=%d", name, model); return 1; }
++        GetPlayerPos(playerid, x, y, z);
++        new cab = CreateVehicle(model, x + 6.0, y, z + 0.5, 0.0, 1, 1, -1);
++        new trailerid = CreateVehicle(435, x + 6.0, y - 16.0, z + 0.5, 0.0, 1, 1, -1);
++        printf("[rpc] trailerfree %s cab=%d model=%d trailer=%d model=435 at %.1f %.1f %.1f cabTrailer=%d", name, cab, model, trailerid, x, y, z, GetVehicleTrailer(cab));
++    }
++    else if(strcmp("/trailercheck ", cmdtext, true, 14) == 0)
++    {
++        // /trailercheck <cab vehicle id> - the server's own link state (updated from the driver's 200 TrailerID).
++        new name[MAX_PLAYER_NAME + 1], cab = strval(cmdtext[14]);
++        GetPlayerName(playerid, name, sizeof(name));
++        if(cab < 1 || cab >= MAX_VEHICLES || GetVehicleModel(cab) == 0) { printf("[rpc] trailercheck %s bad-vehicle=%d", name, cab); return 1; }
++        printf("[rpc] trailercheck %s cab=%d trailer=%d attached=%d", name, cab, GetVehicleTrailer(cab), _:IsTrailerAttachedToVehicle(cab));
++    }
++    else if(strcmp("/airfield", cmdtext, true, 9) == 0)
++    {
++        // /airfield [model] - teleport to the SOUTH end of the Las Venturas airport runway (a flat 40 m wide strip,
++        // x 1457.4..1497.4, y 1143..1656 continuous, surface z ~9.9; docs/trailers-planes-2026-10-30/evidence) and, for
++        // model 400-611, put that vehicle on the centre line (1477.4, 1160) heading north with ~500 m of straight ahead,
++        // unoccupied, the player 5 m west of it. Model 0 or no argument = teleport only (room for /trailerfree).
++        new name[MAX_PLAYER_NAME + 1], model = 0, Float:wx, Float:wy, Float:wz;
++        GetPlayerName(playerid, name, sizeof(name));
++        if(strlen(cmdtext) > 10) model = strval(cmdtext[10]);
++        if(model != 0 && (model < 400 || model > 611)) { printf("[rpc] airfield %s bad-model=%d", name, model); return 1; }
++        ClearVehicleCombatProof(playerid);
++        ClearPlayProof(playerid);
++        ClearVehicleProof(playerid);
++        DestroyPlayerVehicle(playerid);
++        RemovePlayerFromVehicle(playerid);
++        SetPlayerInterior(playerid, 0);
++        SetPlayerVirtualWorld(playerid, 0);
++        TogglePlayerControllable(playerid, true);
++        SetPlayerHealth(playerid, 100.0);
++        SetPlayerArmour(playerid, 0.0);
++        SetPlayerPos(playerid, 1472.4, 1160.0, 10.9);
++        SetPlayerFacingAngle(playerid, 270.0);
++        SetCameraBehindPlayer(playerid);
++        if(model != 0)
++        {
++            // Rest the model on the surface: front-wheel dummy z below the origin + 0.4 m tyre/margin.
++            GetVehicleModelInfo(model, VEHICLE_MODEL_INFO_WHEELSFRONT, wx, wy, wz);
++            gVcVehicle[playerid] = CreateVehicle(model, 1477.4, 1160.0, 9.9 - wz + 0.4, 0.0, 1, 1, -1);
++            gVcActive[playerid] = true;
++        }
++        printf("[rpc] airfield %s vehicle=%d model=%d at 1477.4 1160.0 %.2f heading=0 player=1472.4 1160.0 10.9", name, gVcVehicle[playerid], model, 9.9 - wz + 0.4);
+     }
+     else if(strcmp("/actorpos", cmdtext, true) == 0)
+     {

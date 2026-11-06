@@ -1,0 +1,6 @@
+using deprecated parameters for the initialization function; pass a single object instead
+{"x":1710,"y":-1965,"floor":18.833820343017578,"clear":true}
+{"x":1710,"y":-1942,"floor":12.564361572265625,"clear":true}
+{"x":1705,"y":-1965,"floor":18.833820343017578,"clear":true}
+{"x":1705,"y":-1942,"floor":12.559844970703125,"clear":true}
+{"x":1711,"y":-1953.75,"floor":12.546876907348633,"clear":true}

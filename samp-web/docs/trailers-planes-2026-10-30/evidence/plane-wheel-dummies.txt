@@ -1,0 +1,13 @@
+gta_sa.exe sha256 a559aa772fd136379155efa71f00c47aad34bbfeae6196b0fe1047d0645cbd26
+Plane models: wheel dummy local z in the user gta3.img DFFs (the server /airfield spawn height uses GetVehicleModelInfo WHEELSFRONT = the same dummies): spawn z = 9.9 - wheelZ + 0.4
+ 460 skimmer.dff wheel dummies z=[-1.8]
+ 464 rcbaron.dff wheel dummies z=[-0.28, -0.06]
+ 476 rustler.dff wheel dummies z=[-0.88, -0.21]
+ 511 beagle.dff wheel dummies z=[-2.16]
+ 512 cropdust.dff wheel dummies z=[-1.23, -0.84]
+ 513 stunt.dff wheel dummies z=[-1.44, -0.7]
+ 519 shamal.dff wheel dummies z=[-0.93, -0.73]
+ 520 hydra.dff wheel dummies z=[-1.34, -0.9, -0.61, -0.08]
+ 553 nevada.dff wheel dummies z=[-1.3, -0.49]
+ 577 at400.dff wheel dummies z=[-2.09, -1.36]
+ 592 androm.dff wheel dummies z=[-1.09, -0.89]

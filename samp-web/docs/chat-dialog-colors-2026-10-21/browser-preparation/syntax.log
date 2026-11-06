@@ -1,0 +1,3 @@
+node --check samp-web/scripts/verify-chat-dialog-colors-browser.cjs => exit0
+node --check samp-web/scripts/verify-chat-dialog-colors-predicates.cjs => exit0
+node --check samp-web/scripts/verify-chat-dialog-colors-browser.test.cjs => exit0

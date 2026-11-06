@@ -1,0 +1,21 @@
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  6f8e25:      	movl	0x5d0(%esi), %eax
+  6f8e2b:      	cmpl	%ebp, %eax
+  6f8e2d:      	je	0x6f8e49 <.text+0x2f7e49>
+  6f8e2f:      	movl	0x5a4(%eax), %ecx
+  6f8e35:      	movl	%ecx, 0x5a4(%esi)
+  6f8e3b:      	flds	0x5a8(%eax)
+  6f8e41:      	fadds	0x5ac(%esi)
+  6f8e47:      	jmp	0x6f8e72 <.text+0x2f7e72>
+  6f8e49:      	fldl	0x872500
+  6f8e4f:      	flds	0xb7cb5c
+  6f8e55:      	calll	0x822130 <.text+0x421130>
+  6f8e5a:      	fmuls	0x5a4(%esi)
+  6f8e60:      	fsts	0x5a4(%esi)
+  6f8e66:      	fmuls	0xb7cb5c
+  6f8e6c:      	fadds	0x5a8(%esi)
+  6f8e72:      	testb	$0x1, %bl
+  6f8e75:      	fstps	0x5a8(%esi)

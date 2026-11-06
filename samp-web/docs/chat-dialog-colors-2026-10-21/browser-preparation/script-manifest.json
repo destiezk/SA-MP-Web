@@ -1,0 +1,22 @@
+{
+  "status": "PREPARED_NOT_RUN_NOT_ACCEPTED",
+  "frozenAt": "2026-10-21T18:45:25.809405+00:00",
+  "candidateManifestSha256": "67809bfa5b0801180608abf62289834bbdd7d37fd3e395f3e780c7cc9693e8c1",
+  "files": [
+    {
+      "path": "samp-web/scripts/verify-chat-dialog-colors-browser.cjs",
+      "sha256": "6f835649fc88abbe5fd875872247acdd968b44832a76356562c8e51ca0514855",
+      "bytes": 22028
+    },
+    {
+      "path": "samp-web/scripts/verify-chat-dialog-colors-predicates.cjs",
+      "sha256": "b0db86a6c229c880d0904cce431784971a8efd33a8d5336a721825cfffb82b20",
+      "bytes": 7919
+    },
+    {
+      "path": "samp-web/scripts/verify-chat-dialog-colors-browser.test.cjs",
+      "sha256": "9fdc717631524ba3177d86f8c3ebc12549fcbdaa4fa69dde979c6ef29ad11d91",
+      "bytes": 9505
+    }
+  ]
+}

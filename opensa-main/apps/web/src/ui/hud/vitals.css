@@ -1,0 +1,93 @@
+/*
+ * Native HUD placement and colours (gta-reversed-master/source/game_sa), in native units from
+ * native-units.css (--sa-ux / --sa-uy = SCREEN_STRETCH_X / _Y on the 640 x 448 reference screen).
+ *
+ * Native-evidenced:
+ *  - clock right edge 32 from the right, top 22 (Hud.cpp:1478); money right edge 32, top 89 - 12 = 77
+ *    for the default 100 max health (Hud.cpp:1507, GetYPosBasedOnHealth Hud.cpp:163-167).
+ *  - weapon icon 47 x 58 at x = width - (32 + 0.17343046 * width), y = 20 (Hud.cpp:1512-1514, 1566-1567);
+ *    ammo text centred on the icon at y = 43 + 20 = 63 (Hud.cpp:1521-1523), light-blue (Hud.cpp:1454).
+ *  - bars via CSprite2d::DrawBarChart (Sprite2d.cpp:444-487): filled part at the HudColours value, unfilled
+ *    part at half its RGB, a black 2-unit border; health is 109 units wide (Hud.cpp:1651-1660), armour and
+ *    breath 62 (Hud.cpp:1611, 1631), all 9 units tall. Colours: HUD_COLOUR_RED 180,25,29; LIGHT_GRAY 225,225,225;
+ *    LIGHT_BLUE 172,203,241 (HudColours.cpp:19-35).
+ * Judgement (CHud::DrawPlayerInfo / DrawWanted are NOT reversed in gta-reversed, so the bar and star rows have
+ * no source): the bars sit directly under the money line (armour above health), stars under the bars, all
+ * right-aligned to the same 32-unit margin.
+ */
+.sa-hud-clock,
+.sa-hud-money,
+.sa-hud-vitals,
+.sa-hud-stars { position: absolute; right: var(--sa-margin); user-select: none; }
+/*
+ * Clock and money share one size like the native scale (0.55 x 1.1, Hud.cpp:1468 / 1500). The native line cell is CFont::GetHeight() =
+ * y * 18 = 19.8 units (Font.cpp:754-758; the body is Android-derived and not hook-verified), and the textdraw layer sets a web font at
+ * 10/9 of its cell, so 22 units. This replaces the earlier judgement of 29 units (the configured 52 px clock at 1280x800), which was
+ * 1.46x the native cell and made the clock reach into the server logos that sit above it (Stunt Earth: logo cells end at y 21.9,
+ * the clock cell starts at 22).
+ */
+.sa-hud-clock,
+.sa-hud-money { font-size: calc(22 * var(--sa-uy)); line-height: 1; white-space: nowrap; }
+.sa-hud-clock { top: calc(22 * var(--sa-uy)); }
+.sa-hud-money { top: calc(77 * var(--sa-uy)); }
+.sa-hud-vitals { top: calc(110 * var(--sa-uy)); }
+.sa-hud-stars { top: calc(142 * var(--sa-uy)); }
+
+.sa-hud-weapon {
+  position: absolute;
+  top: calc(20 * var(--sa-uy));
+  left: calc(100vw - var(--sa-margin) - 17.343046vw);
+  width: calc(47 * var(--sa-ux));
+  height: calc(58 * var(--sa-uy));
+  user-select: none;
+}
+.sa-hud-ammo {
+  position: absolute;
+  top: calc(43 * var(--sa-uy));
+  left: 0;
+  width: 100%;
+  color: #accbf1;
+  font-size: calc(20 * var(--sa-uy));
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sa-weapon-icon { display: block; width: 100%; height: 100%; }
+.sa-weapon-icon canvas { display: block; width: 100%; height: 100%; }
+.sa-weapon-fallback { display: block; font: 26px sans-serif; text-align: center; text-shadow: 1px 1px #000; }
+
+.sa-vitals { display: flex; flex-direction: column; align-items: flex-end; gap: calc(1 * var(--sa-uy)); width: calc(109 * var(--sa-ux)); }
+.sa-vitals progress {
+  display: block;
+  box-sizing: border-box;
+  appearance: none;
+  height: calc(9 * var(--sa-uy));
+  border: solid #000;
+  border-width: calc(2 * var(--sa-uy)) calc(2 * var(--sa-ux));
+}
+.sa-health-bar { width: 100%; }
+.sa-armour-bar, .sa-breath-bar { width: calc(62 / 109 * 100%); }
+/* Track = the fill colour's RGB halved (DrawBarChart's unfilled-segment rule). */
+.sa-health-bar { background: #5a0c0e; }
+.sa-health-bar::-webkit-progress-bar { background: #5a0c0e; }
+.sa-armour-bar { background: #707070; }
+.sa-armour-bar::-webkit-progress-bar { background: #707070; }
+.sa-breath-bar { background: #566578; }
+.sa-breath-bar::-webkit-progress-bar { background: #566578; }
+/*
+ * Low-health blink: native hides the whole health bar on frames where EachFrames(8) holds, i.e. 8 frames off then
+ * 8 on (Hud.cpp:1648-1650, Timer.h:135); at the 30 fps cap (APP_MAX_FPS, app.h:13) that is 16 / 30 s per cycle.
+ * Judgement: the phase starts hidden when the bar first drops below 10.
+ */
+.sa-health-bar[data-blink='true'] { animation: sa-low-health-blink calc(16s / 30) infinite; }
+@keyframes sa-low-health-blink {
+  0%, 49.99% { visibility: hidden; }
+  50%, 100% { visibility: visible; }
+}
+.sa-health-bar::-webkit-progress-value { background: #b4191d; }
+.sa-armour-bar::-webkit-progress-value { background: #e1e1e1; }
+.sa-health-bar::-moz-progress-bar { background: #b4191d; }
+.sa-armour-bar::-moz-progress-bar { background: #e1e1e1; }
+.sa-breath-bar::-webkit-progress-value { background: #accbf1; }
+.sa-breath-bar::-moz-progress-bar { background: #accbf1; }

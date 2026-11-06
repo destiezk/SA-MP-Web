@@ -1,0 +1,489 @@
+--- /dev/null
++++ b/packages/game/src/textdraws/color-embedding.ts
+@@ -0,0 +1,56 @@
++/** One text span; null inherits the containing message or dialog field colour. */
++export interface EmbeddedColorRun {
++  readonly color: null | number;
++  readonly text: string;
++}
++
++const HEX_SPAN = /^\{([0-9a-f]{6})\}/i;
++
++/** Only SA-MP's six-digit RGB embedding is recognised; alpha and malformed tags stay literal. */
++export function embeddedColorAt(text: string): null | number {
++  const match = HEX_SPAN.exec(text);
++
++  return match === null ? null : Number.parseInt(match[1], 16);
++}
++
++/** Brace colours only: GTA ~codes remain literal, and ordinary tabs/newlines retain the colour. */
++export function parseEmbeddedColors(text: string): EmbeddedColorRun[] {
++  const runs: EmbeddedColorRun[] = [];
++  let color: null | number = null;
++  let start = 0;
++  let search = 0;
++  while (search < text.length) {
++    const brace = text.indexOf('{', search);
++    if (brace < 0) break;
++    const next = embeddedColorAt(text.slice(brace));
++    if (next === null) {
++      search = brace + 1;
++
++      continue;
++    }
++    append(text.slice(start, brace));
++    color = next;
++    start = brace + 8;
++    search = start;
++  }
++  append(text.slice(start));
++
++  return runs;
++
++  function append(chunk: string): void {
++    if (chunk === '') return;
++    const last = runs[runs.length - 1];
++    if (last !== undefined && last.color === color) {
++      runs[runs.length - 1] = { color, text: last.text + chunk };
++    } else {
++      runs.push({ color, text: chunk });
++    }
++  }
++}
++
++/** Native LIST/TABLIST responses omit valid colour tags; input/password text must bypass this. */
++export function stripEmbeddedColors(text: string): string {
++  return parseEmbeddedColors(text)
++    .map((run) => run.text)
++    .join('');
++}
+--- /dev/null
++++ b/packages/game/src/textdraws/color-embedding.test.ts
+@@ -0,0 +1,66 @@
++import { describe, expect, it } from 'vitest';
++
++import { embeddedColorAt, parseEmbeddedColors, stripEmbeddedColors } from './color-embedding';
++
++describe('SA-MP six-digit colour embedding', () => {
++  describe('negative cases', () => {
++    it.each([
++      '{AARRGGBB}',
++      '{11223344}',
++      '{12345}',
++      '{1234567}',
++      '{12345g}',
++      '{ 123456}',
++      '{123456',
++      '~r~',
++      'x{123456}',
++    ])('does not read %s as a leading RGB token', (text) => {
++      expect(embeddedColorAt(text)).toBeNull();
++    });
++
++    it('preserves malformed tags, literal HTML and GTA control syntax in display and stripped responses', () => {
++      const literal = '<b>&~n~~k~~ACTION~ {12345678} {xyz123} {123';
++      expect(parseEmbeddedColors(literal)).toStrictEqual([{ color: null, text: literal }]);
++      expect(stripEmbeddedColors(literal)).toBe(literal);
++    });
++
++    it('retains all literal text around rejected and adjacent valid tokens without reparsing removed text', () => {
++      expect(parseEmbeddedColors('{nope}{ff0000}a{12345678}{00ff00}<script>')).toStrictEqual([
++        { color: null, text: '{nope}' },
++        { color: 0xff0000, text: 'a{12345678}' },
++        { color: 0x00ff00, text: '<script>' },
++      ]);
++      expect(stripEmbeddedColors('{12{ffffff}3456}')).toBe('{123456}');
++    });
++  });
++
++  describe('positive cases', () => {
++    it('accepts black and mixed-case exact RGB tokens and leaves the next character intact', () => {
++      expect(embeddedColorAt('{000000}')).toBe(0);
++      expect(embeddedColorAt('{aB09eF}tail')).toBe(0xab09ef);
++      expect(parseEmbeddedColors('base{000000}black{aB09eF}mixed')).toStrictEqual([
++        { color: null, text: 'base' },
++        { color: 0, text: 'black' },
++        { color: 0xab09ef, text: 'mixed' },
++      ]);
++    });
++
++    it('retains colour through real tabs/newlines without interpreting tilde escapes', () => {
++      expect(parseEmbeddedColors('{ff0000}a\t~n~\nb')).toStrictEqual([{ color: 0xff0000, text: 'a\t~n~\nb' }]);
++    });
++
++    it('handles tag-only/empty fields, merges repeated colours and starts each field with inherited colour', () => {
++      expect(parseEmbeddedColors('')).toStrictEqual([]);
++      expect(parseEmbeddedColors('{abcdef}')).toStrictEqual([]);
++      expect(parseEmbeddedColors('{112233}a{112233}b')).toStrictEqual([{ color: 0x112233, text: 'ab' }]);
++      expect(parseEmbeddedColors('next')).toStrictEqual([{ color: null, text: 'next' }]);
++    });
++
++    it('strips only valid original tokens in a bounded large dialog body', () => {
++      const text = '{ff0000}a{00ff00}b'.repeat(200);
++      expect(text.length).toBe(3600);
++      expect(stripEmbeddedColors(text)).toBe('ab'.repeat(200));
++      expect(parseEmbeddedColors(text)).toHaveLength(400);
++    });
++  });
++});
+--- a/packages/game/src/textdraws/textdraw-model.ts
++++ b/packages/game/src/textdraws/textdraw-model.ts
+@@ -1,4 +1,6 @@
+ import type { TextdrawColour, TextdrawCreate, TextdrawKey } from './types';
++
++import { embeddedColorAt } from './color-embedding';
+ 
+ /**
+  * The GTA gametext palette for `~x~` colour embeds. Red/blue/yellow are
+@@ -26,8 +28,6 @@
+ /** `~h~`: lighten the current colour (repeatable). */
+ const LIGHTEN_CODE = 'h';
+ 
+-/** Matches `{RRGGBB}` at the head of the remaining text (case-insensitive). */
+-const HEX_SPAN = /^\{([0-9a-f]{6})\}/i;
+ /** Matches `~x~` (any single inner char) at the head of the remaining text. */
+ const TILDE_CODE = /^~(.)~/;
+ /** Matches the `~NAME~` span that must follow a `~k~` token. */
+@@ -203,10 +203,10 @@
+   while (rest !== '') {
+     const head = rest[0];
+     if (head === '{') {
+-      const hex = HEX_SPAN.exec(rest);
++      const hex = embeddedColorAt(rest);
+       if (hex !== null) {
+-        current = Number.parseInt(hex[1], 16);
+-        rest = rest.slice(hex[0].length);
++        current = hex;
++        rest = rest.slice(8);
+ 
+         continue;
+       }
+--- a/packages/game/src/plugins/mp/dialog-ui.ts
++++ b/packages/game/src/plugins/mp/dialog-ui.ts
+@@ -1,4 +1,6 @@
+ import type { ShowDialog } from '@samp-web/netcode/index.js';
++
++import { stripEmbeddedColors } from '../../textdraws/color-embedding';
+ 
+ /**
+  * SA-MP dialog styles (the RPC 61 `Style` byte, dialog.hpp).
+@@ -142,9 +144,9 @@
+ 
+   /**
+    * Enter / FirstButton: Response 1. For list styles the payload carries the
+-   * selected row (its index in {@link rows} and its raw text — tabs included
+-   * for TABLIST); for INPUT/PASSWORD the typed text; ListItem is -1 and Text
+-   * empty for MSGBOX (the server rejects listitem != -1 there).
++   * selected row (its index in {@link rows} and its colour-stripped text;
++   * TABLIST styles submit only the first column); for INPUT/PASSWORD the
++   * typed text; ListItem is -1 and Text empty for MSGBOX (the server rejects listitem != -1 there).
+    */
+   submitFirst(): DialogResponsePayload {
+     return this.submit(1);
+@@ -162,8 +164,10 @@
+   private submit(response: number): DialogResponsePayload {
+     if (this.isListStyle() && this.rows.length > 0) {
+       const listItem = this.selectionValue;
++      const row = this.rows[listItem] ?? '';
++      const text = this.dialog.Style === DIALOG_STYLE.LIST ? row : (row.split('\t')[0] ?? '');
+ 
+-      return { ID: this.dialog.ID, ListItem: listItem, Response: response, Text: this.rows[listItem] ?? '' };
++      return { ID: this.dialog.ID, ListItem: listItem, Response: response, Text: stripEmbeddedColors(text) };
+     }
+ 
+     return {
+--- a/packages/game/src/plugins/mp/dialog-ui.test.ts
++++ b/packages/game/src/plugins/mp/dialog-ui.test.ts
+@@ -122,7 +122,7 @@
+   });
+ 
+   describe('TABLIST (style 4)', () => {
+-    it('treats every body line as a row and submits the raw tab-separated text', () => {
++    it('keeps tab-separated display rows but submits only the first column', () => {
+       const state = new DialogInteraction(
+         dialog({
+           Body: 'Alpha\t1\nBravo\t2\nCharlie\t3',
+@@ -136,7 +136,7 @@
+       expect(state.header).toBeNull();
+       state.moveSelection(2);
+       expect(state.selection).toBe(2);
+-      expect(state.submitFirst()).toStrictEqual({ ID: 3, ListItem: 2, Response: 1, Text: 'Charlie\t3' });
++      expect(state.submitFirst()).toStrictEqual({ ID: 3, ListItem: 2, Response: 1, Text: 'Charlie' });
+     });
+   });
+ 
+@@ -155,7 +155,7 @@
+       expect(state.rows).toStrictEqual(['Alpha\t1', 'Bravo\t2', 'Charlie\t3']);
+       expect(state.selection).toBe(0); // the first DATA row, not the header
+       state.moveSelection(1);
+-      expect(state.submitFirst()).toStrictEqual({ ID: 9, ListItem: 1, Response: 1, Text: 'Bravo\t2' });
++      expect(state.submitFirst()).toStrictEqual({ ID: 9, ListItem: 1, Response: 1, Text: 'Bravo' });
+       state.moveSelection(1);
+       state.moveSelection(1); // wrap over the data rows only (3 rows)
+       expect(state.selection).toBe(0);
+--- /dev/null
++++ b/apps/web/src/ui/colored-text.tsx
+@@ -0,0 +1,25 @@
++import { parseEmbeddedColors } from '@opensa/game/textdraws/color-embedding';
++import { Fragment, type ReactElement } from 'react';
++
++/** Server strings remain React text nodes; no HTML or GTA gametext interpretation. */
++export function ColoredText({ resetAtTabs = false, text }: { resetAtTabs?: boolean; text: string }): ReactElement {
++  const cells = resetAtTabs ? text.split('\t') : [text];
++
++  return (
++    <>
++      {cells.map((cell, index) => (
++        <Fragment key={index}>
++          {index > 0 && '\t'}
++          {parseEmbeddedColors(cell).map((run, runIndex) => (
++            <span
++              key={runIndex}
++              style={run.color === null ? undefined : { color: `#${run.color.toString(16).padStart(6, '0')}` }}
++            >
++              {run.text}
++            </span>
++          ))}
++        </Fragment>
++      ))}
++    </>
++  );
++}
+--- /dev/null
++++ b/apps/web/src/ui/embedded-colors.test.ts
+@@ -0,0 +1,147 @@
++import type { ChatMessage } from '@samp-web/client/samp-session.js';
++// @vitest-environment jsdom
++import type { ShowDialog } from '@samp-web/netcode/index.js';
++
++import { DIALOG_STYLE, DialogInteraction } from '@opensa/game/plugins/mp/dialog-ui';
++import { act, cleanup, fireEvent, render } from '@testing-library/react';
++import { createElement } from 'react';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++
++import { DialogPanel } from './hud/dialog-panel';
++import { type MultiplayerHandle, MultiplayerPanel } from './mp/multiplayer-panel';
++
++function show(partial: Partial<ShowDialog> = {}): ShowDialog {
++  return {
++    Body: '',
++    FirstButton: 'OK',
++    ID: 42,
++    SecondButton: 'Cancel',
++    Style: DIALOG_STYLE.MSGBOX,
++    Title: 'Title',
++    ...partial,
++  };
++}
++function showChat(): { emit: (message: ChatMessage) => void; view: ReturnType<typeof render> } {
++  let receive: (message: ChatMessage) => void = () => undefined;
++  const mp: MultiplayerHandle = {
++    chat: vi.fn(),
++    connect: vi.fn().mockResolvedValue(undefined),
++    disconnect: vi.fn(),
++    onChat: (callback) => {
++      receive = callback;
++
++      return (): void => {
++        receive = (): void => undefined;
++      };
++    },
++    status: () => ({ connection: 'online', detail: '', players: 1, session: 'spawned' }),
++  };
++  const view = render(createElement(MultiplayerPanel, { mp }));
++
++  return {
++    emit: (message): void => {
++      act(() => receive(message));
++    },
++    view,
++  };
++}
++function showDialog(dialog: ShowDialog): {
++  state: DialogInteraction;
++  submit: ReturnType<typeof vi.fn>;
++  view: ReturnType<typeof render>;
++} {
++  const state = new DialogInteraction(dialog);
++  const submit = vi.fn();
++
++  return { state, submit, view: render(createElement(DialogPanel, { dialog, onSubmit: submit, state })) };
++}
++beforeEach(() => {
++  HTMLElement.prototype.scrollTo = vi.fn();
++});
++afterEach(() => cleanup());
++
++describe('SA-MP communication colour embedding', () => {
++  describe('negative cases', () => {
++    it('never parses server HTML or GTA gametext codes and leaves invalid/alpha tags literal', () => {
++      const { emit, view } = showChat();
++      const literal = '<img src=x onerror=alert(1)> & ~r~ {12345678} {GG0000} {12}';
++      emit({ color: 0xffffffff, text: `{00ff00}${literal}` });
++      expect(view.container.querySelector('img')).toBeNull();
++      expect(view.getByText(literal).textContent).toBe(literal);
++      expect(view.getByText(literal).style.color).toBe('rgb(0, 255, 0)');
++    });
++
++    it('does not leak embedded colour into the next chat line or dialog field', () => {
++      const { emit, view } = showChat();
++      emit({ color: 0x336699ff, text: '{ff0000}first' });
++      emit({ color: 0x336699ff, text: 'second' });
++      expect(getComputedStyle(view.getByText('second')).color).toBe('rgb(51, 102, 153)');
++      const shown = showDialog(
++        show({ Body: 'plain body', FirstButton: 'plain button', Title: '{ff0000}coloured title' }),
++      );
++      expect(getComputedStyle(shown.view.getByText('plain body')).color).toBe('rgb(232, 232, 232)');
++      expect(getComputedStyle(shown.view.getByText('plain button')).color).toBe('rgb(255, 255, 255)');
++    });
++
++    it.each([DIALOG_STYLE.INPUT, DIALOG_STYLE.PASSWORD])(
++      'preserves raw typed input including brace tags and HTML-looking text for style %s',
++      (style) => {
++        const { submit, view } = showDialog(show({ Body: '{ff0000}Enter text', Style: style }));
++        const literal = '{00FF00}<script>~r~';
++        fireEvent.change(view.container.querySelector('input')!, { target: { value: literal } });
++        fireEvent.click(view.getByRole('button', { name: 'OK' }));
++        expect(submit).toHaveBeenCalledExactlyOnceWith(1, -1, literal);
++        expect(view.container.querySelector('script')).toBeNull();
++      },
++    );
++  });
++
++  describe('positive cases', () => {
++    it('renders six-digit mixed-case RGB chat spans and retains the packed base colour', () => {
++      const { emit, view } = showChat();
++      emit({ color: 0x336699ff, text: 'base {Ab12Ef}coloured' });
++      expect(getComputedStyle(view.getByText('base')).color).toBe('rgb(51, 102, 153)');
++      expect(view.getByText('coloured').style.color).toBe('rgb(171, 18, 239)');
++      expect(view.container.textContent).not.toContain('{Ab12Ef}');
++    });
++
++    it('renders all four dialog fields with independent embedding and persistent message-body tabs/newlines', () => {
++      const { view } = showDialog(
++        show({
++          Body: '{00ff00}green\n\tstill green',
++          FirstButton: '{0000ff}Accept',
++          SecondButton: '{abcdef}Reject',
++          Title: '{ff0000}Caption',
++        }),
++      );
++      expect(view.getByText('Caption').style.color).toBe('rgb(255, 0, 0)');
++      expect(view.getByText(/still green/).style.color).toBe('rgb(0, 255, 0)');
++      expect(view.getByRole('button', { name: 'Accept' }).textContent).toBe('Accept');
++      expect(view.getByText('Accept').style.color).toBe('rgb(0, 0, 255)');
++      expect(view.getByText('Reject').style.color).toBe('rgb(171, 205, 239)');
++    });
++
++    it('resets tablist colour at each actual column and row, preserving selection and first-column response', () => {
++      const { submit, view } = showDialog(
++        show({ Body: '{112233}Name\tPrice\n{ff0000}MP5\t$500\nPistol\t$100', Style: DIALOG_STYLE.TABLIST_HEADERS }),
++      );
++      expect(view.getByText('Name').style.color).toBe('rgb(17, 34, 51)');
++      expect(getComputedStyle(view.getByText('Price')).color).toBe('rgba(255, 255, 255, 0.55)');
++      expect(view.getByText('MP5').style.color).toBe('rgb(255, 0, 0)');
++      expect(getComputedStyle(view.getByText('$500')).color).toBe('rgb(232, 232, 232)');
++      expect(getComputedStyle(view.getByText('Pistol')).color).toBe('rgb(232, 232, 232)');
++      fireEvent.click(view.getByRole('button', { name: 'OK' }));
++      expect(submit).toHaveBeenCalledExactlyOnceWith(1, 0, 'MP5');
++    });
++
++    it('keeps LIST tabs in the response while removing only valid colour tags on either button', () => {
++      const { submit, view } = showDialog(
++        show({ Body: '{ff0000}DM\t{00ff00}Arena {12345678}', Style: DIALOG_STYLE.LIST }),
++      );
++      fireEvent.click(view.getByRole('button', { name: 'Cancel' }));
++      expect(submit).toHaveBeenCalledExactlyOnceWith(0, 0, 'DM\tArena {12345678}');
++      expect(view.getByText('DM').style.color).toBe('rgb(255, 0, 0)');
++      expect(view.getByText('Arena {12345678}').style.color).toBe('rgb(0, 255, 0)');
++    });
++  });
++});
+--- a/apps/web/src/ui/hud/dialog-panel.tsx
++++ b/apps/web/src/ui/hud/dialog-panel.tsx
+@@ -2,6 +2,8 @@
+ 
+ import { DIALOG_STYLE, type DialogInteraction } from '@opensa/game/plugins/mp/dialog-ui';
+ import { type CSSProperties, type ReactElement, useState } from 'react';
++
++import { ColoredText } from '../colored-text';
+ 
+ /** Full-screen dim behind the modal — clickable, unlike the scoreboard overlay. */
+ const backdropStyle: CSSProperties = {
+@@ -147,6 +149,7 @@
+   state: DialogInteraction;
+ }): null | ReactElement {
+   const [, repaint] = useState(0); // re-render nudge after in-place mutations (see JSDoc)
++  const resetAtTabs = dialog.Style === DIALOG_STYLE.TABLIST || dialog.Style === DIALOG_STYLE.TABLIST_HEADERS;
+   const first = () => {
+     const payload = state.submitFirst();
+     onSubmit(payload.Response, payload.ListItem, payload.Text);
+@@ -159,11 +162,17 @@
+   return (
+     <div style={backdropStyle}>
+       <div style={panelStyle}>
+-        <div style={titleBarStyle}>{dialog.Title}</div>
++        <div style={titleBarStyle}>
++          <ColoredText text={dialog.Title} />
++        </div>
+         <div style={bodyStyle}>
+           {state.isListStyle() ? (
+             <>
+-              {state.header !== null && state.header !== '' && <div style={headerRowStyle}>{state.header}</div>}
++              {state.header !== null && state.header !== '' && (
++                <div style={headerRowStyle}>
++                  <ColoredText resetAtTabs={resetAtTabs} text={state.header} />
++                </div>
++              )}
+               {state.rows.map((row, index) => (
+                 <div
+                   key={index}
+@@ -173,13 +182,13 @@
+                   }}
+                   style={{ ...rowStyle, backgroundColor: index === state.selection ? ROW_SELECTED_BG : 'transparent' }}
+                 >
+-                  {row}
++                  <ColoredText resetAtTabs={resetAtTabs} text={row} />
+                 </div>
+               ))}
+             </>
+           ) : (
+             <>
+-              {dialog.Body}
++              <ColoredText text={dialog.Body} />
+               {state.isInputStyle() && (
+                 <input
+                   autoComplete="off"
+@@ -198,11 +207,11 @@
+         </div>
+         <div style={buttonsStyle}>
+           <button onClick={first} style={buttonStyle} type="button">
+-            {dialog.FirstButton}
++            <ColoredText text={dialog.FirstButton} />
+           </button>
+           {dialog.SecondButton !== '' && (
+             <button onClick={second} style={buttonStyle} type="button">
+-              {dialog.SecondButton}
++              <ColoredText text={dialog.SecondButton} />
+             </button>
+           )}
+         </div>
+--- a/apps/web/src/ui/mp/multiplayer-panel.tsx
++++ b/apps/web/src/ui/mp/multiplayer-panel.tsx
+@@ -2,6 +2,7 @@
+ 
+ import { type CSSProperties, type KeyboardEvent, type ReactElement, useEffect, useRef, useState } from 'react';
+ 
++import { ColoredText } from '../colored-text';
+ import { type ConnectionSettings, readConnectionSettings, saveConnectionSettings } from './connection-settings';
+ import { ConnectionSettingsPanel } from './connection-settings-panel';
+ import { type ConnectionHandle, useMpConnect } from './use-mp-connect';
+@@ -247,7 +248,7 @@
+           <div className="sa-mp-chat-log" ref={logRef} style={logStyle}>
+             {messages.map(({ id, message }) => (
+               <div key={id} style={{ ...lineStyle, color: cssColor(message.color) }}>
+-                {message.text}
++                <ColoredText text={message.text} />
+               </div>
+             ))}
+             {messages.length === 0 ? <div style={lineStyle}>Chat is quiet. Say something.</div> : null}

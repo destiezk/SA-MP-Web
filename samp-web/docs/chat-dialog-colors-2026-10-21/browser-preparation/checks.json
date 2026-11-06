@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-21T18:45:25.806850+00:00",
+  "cwd": "/Users/roman/Downloads/SA webasm",
+  "liveActivity": false,
+  "predicateSubtests": 17,
+  "nodeTestsIncludingParents": 19,
+  "checks": [
+    {
+      "command": "node --check samp-web/scripts/verify-chat-dialog-colors-browser.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check samp-web/scripts/verify-chat-dialog-colors-predicates.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node --check samp-web/scripts/verify-chat-dialog-colors-browser.test.cjs",
+      "exit": 0
+    },
+    {
+      "command": "node --test samp-web/scripts/verify-chat-dialog-colors-browser.test.cjs",
+      "exit": 0,
+      "expected": true,
+      "log": "offline-tests.log"
+    },
+    {
+      "command": "node samp-web/scripts/verify-chat-dialog-colors-browser.cjs --help",
+      "exit": 0,
+      "expected": true,
+      "log": "help.log"
+    },
+    {
+      "command": "node samp-web/scripts/verify-chat-dialog-colors-browser.cjs --preflight",
+      "exit": 1,
+      "expected": true,
+      "log": "preflight-expected-block.log"
+    }
+  ]
+}

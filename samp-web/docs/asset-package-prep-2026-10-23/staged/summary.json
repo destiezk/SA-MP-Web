@@ -1,0 +1,59 @@
+{
+  "A": {
+    "bytes_staged": 319488,
+    "dff_staged": 29,
+    "errors": [],
+    "weapon_rows": 29
+  },
+  "B": {
+    "component_bytes": 536576,
+    "component_rows": 48,
+    "components_staged": 48,
+    "errors": [],
+    "paintjob_bytes": 1253376,
+    "paintjob_txds_found": 36,
+    "paintjobs_staged": 36
+  },
+  "C": {
+    "checked_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "note": "peds.ide (game-src/original-extend/data/peds.ide, byte-identical to install) defines only ids [0, 7, 9]..299; ids 1-6 and 8 have no row, no model-name mapping exists anywhere in the shipped data (only peds section in data/ is peds.ide).",
+    "peds_ide_count": 276,
+    "peds_ide_id_range": [
+      0,
+      299
+    ],
+    "rows_in_peds_ide": {
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": false,
+      "6": false,
+      "8": false
+    }
+  },
+  "D": {
+    "bytes": 1311016,
+    "crc32_install": 3017478776,
+    "crc_matches_manifest": true,
+    "file": "models/fonts.txd",
+    "manifest_entry": {
+      "bytes": 1311016,
+      "chunk": "textures-89e70d93c998.zip",
+      "crc": 3017478776,
+      "method": 0,
+      "offset": 29041549,
+      "size": 1311016
+    },
+    "served": true,
+    "sha256": "5fbed579c4dbe0d44106a6f1359a5d0df4a6ec4302fb69a3faaeed22338ec6b0"
+  }
+}

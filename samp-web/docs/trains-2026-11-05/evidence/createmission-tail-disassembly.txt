@@ -1,0 +1,152 @@
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  6f7715:      	movl	%ebp, 0x5ac(%esi)
+  6f771b:      	jmp	0x6f777f <.text+0x2f677f>
+  6f771d:      	cmpl	%ebp, %edi
+  6f771f:      	jne	0x6f7729 <.text+0x2f6729>
+  6f7721:      	movl	%ebp, 0x5ac(%esi)
+  6f7727:      	jmp	0x6f777f <.text+0x2f677f>
+  6f7729:      	movb	0x7c(%esp), %al
+  6f772d:      	testb	%al, %al
+  6f772f:      	je	0x6f775d <.text+0x2f675d>
+  6f7731:      	movswl	0x22(%esi), %eax
+  6f7735:      	movl	0xa9b0c8(,%eax,4), %ecx
+  6f773c:      	movl	0x14(%ecx), %eax
+  6f773f:      	flds	0x10(%eax)
+  6f7742:      	fsubs	0x4(%eax)
+  6f7745:      	fld	%st(0)
+  6f7747:      	fchs
+  6f7749:      	fstps	0x5ac(%esi)
+  6f774f:      	flds	0x10(%esp)
+  6f7753:      	fsub	%st(1), %st
+  6f7755:      	fstps	0x10(%esp)
+  6f7759:      	fstp	%st(0)
+  6f775b:      	jmp	0x6f777f <.text+0x2f677f>
+  6f775d:      	movswl	0x22(%edi), %edx
+  6f7761:      	movl	0xa9b0c8(,%edx,4), %eax
+  6f7768:      	movl	0x14(%eax), %eax
+  6f776b:      	flds	0x10(%eax)
+  6f776e:      	fsubs	0x4(%eax)
+  6f7771:      	fsts	0x5ac(%esi)
+  6f7777:      	fadds	0x10(%esp)
+  6f777b:      	fstps	0x10(%esp)
+  6f777f:      	movl	0x14(%esp), %eax
+  6f7783:      	movb	0x5b8(%esi), %dl
+  6f7789:      	movl	%esi, 0x20(%esp,%eax,4)
+  6f778d:      	incl	%eax
+  6f778e:      	cmpl	%ebp, %edi
+  6f7790:      	movl	%eax, 0x14(%esp)
+  6f7794:      	jne	0x6f77ae <.text+0x2f67ae>
+  6f7796:      	movl	0x84(%esp), %eax
+  6f779d:      	orb	$0x8, %dl
+  6f77a0:      	cmpl	%ebp, %eax
+  6f77a2:      	movb	%dl, 0x5b8(%esi)
+  6f77a8:      	je	0x6f77cd <.text+0x2f67cd>
+  6f77aa:      	movl	%esi, (%eax)
+  6f77ac:      	jmp	0x6f77cd <.text+0x2f67cd>
+  6f77ae:      	movb	0x42a(%esi), %cl
+  6f77b4:      	andb	$-0x9, %dl
+  6f77b7:      	orb	$0x2, %cl
+  6f77ba:      	movb	%dl, 0x5b8(%esi)
+  6f77c0:      	movb	%cl, 0x42a(%esi)
+  6f77c6:      	andb	$-0x11, 0x5b8(%edi)
+  6f77cd:      	movb	0x5b8(%esi), %dl
+  6f77d3:      	movl	0x88(%esp), %eax
+  6f77da:      	orb	$0x10, %dl
+  6f77dd:      	cmpl	%ebp, %eax
+  6f77df:      	movb	%dl, 0x5b8(%esi)
+  6f77e5:      	je	0x6f77e9 <.text+0x2f67e9>
+  6f77e7:      	movl	%esi, (%eax)
+  6f77e9:      	cmpl	%ebp, %edi
+  6f77eb:      	leal	0x5d0(%esi), %eax
+  6f77f1:      	movl	%edi, (%eax)
+  6f77f3:      	je	0x6f77fd <.text+0x2f67fd>
+  6f77f5:      	pushl	%eax
+  6f77f6:      	movl	%edi, %ecx
+  6f77f8:      	calll	0x571b70 <.text+0x170b70>
+  6f77fd:      	cmpl	%ebp, %edi
+  6f77ff:      	movl	%ebp, 0x5d4(%esi)
+  6f7805:      	je	0x6f7817 <.text+0x2f6817>
+  6f7807:      	leal	0x5d4(%edi), %eax
+  6f780d:      	pushl	%eax
+  6f780e:      	movl	%esi, %ecx
+  6f7810:      	movl	%esi, (%eax)
+  6f7812:      	calll	0x571b70 <.text+0x170b70>
+  6f7817:      	movl	(%esi), %edx
+  6f7819:      	movl	%esi, %ecx
+  6f781b:      	calll	*0x28(%edx)
+  6f781e:      	movl	%esi, %edi
+  6f7820:      	movl	0x18(%esp), %esi
+  6f7824:      	movl	0x4(%esi), %eax
+  6f7827:      	addl	$0x4, %esi
+  6f782a:      	cmpl	%ebp, %eax
+  6f782c:      	movl	%esi, 0x18(%esp)
+  6f7830:      	jne	0x6f7614 <.text+0x2f6614>
+  6f7836:      	movl	0x14(%esp), %esi
+  6f783a:      	decl	%esi
+  6f783b:      	cmpl	%ebp, %esi
+  6f783d:      	jl	0x6f7856 <.text+0x2f6856>
+  6f783f:      	nop
+  6f7840:      	movl	0x20(%esp,%esi,4), %edi
+  6f7844:      	pushl	%edi
+  6f7845:      	calll	0x563280 <.text+0x162280>
+  6f784a:      	pushl	%edi
+  6f784b:      	calll	0x563220 <.text+0x162220>
+  6f7850:      	addl	$0x8, %esp
+  6f7853:      	decl	%esi
+  6f7854:      	jns	0x6f7840 <.text+0x2f6840>
+  6f7856:      	movl	0x84(%esp), %esi
+  6f785d:      	movl	(%esi), %eax
+  6f785f:      	cmpw	$0x1c1, 0x22(%eax)      # imm = 0x1C1
+  6f7865:      	je	0x6f7894 <.text+0x2f6894>
+  6f7867:      	pushl	%ebp
+  6f7868:      	pushl	%ebp
+  6f7869:      	pushl	%ebp
+  6f786a:      	pushl	$-0x1
+  6f786c:      	pushl	$0x1
+  6f786e:      	pushl	%eax
+  6f786f:      	calll	0x613a00 <.text+0x212a00>
+  6f7874:      	movl	(%esi), %eax
+  6f7876:      	addl	$0x18, %esp
+  6f7879:      	cmpl	%ebp, %eax
+  6f787b:      	je	0x6f7894 <.text+0x2f6894>
+  6f787d:      	movl	0x460(%eax), %eax
+  6f7883:      	cmpl	%ebp, %eax
+  6f7885:      	je	0x6f7894 <.text+0x2f6894>
+  6f7887:      	movl	0x47c(%eax), %ecx
+  6f788d:      	pushl	$0x6
+  6f788f:      	calll	0x600b50 <.text+0x1ffb50>
+  6f7894:      	movl	(%esi), %eax
+  6f7896:      	movl	%eax, %ecx
+  6f7898:      	xorb	%dl, %dl
+  6f789a:      	cmpl	%ebp, %ecx
+  6f789c:      	je	0x6f78b7 <.text+0x2f68b7>
+  6f789e:      	movl	$0x21a, %esi            # imm = 0x21A
+  6f78a3:      	cmpw	%si, 0x22(%ecx)
+  6f78a7:      	je	0x6f78b5 <.text+0x2f68b5>
+  6f78a9:      	movl	0x5d4(%ecx), %ecx
+  6f78af:      	cmpl	%ebp, %ecx
+  6f78b1:      	jne	0x6f78a3 <.text+0x2f68a3>
+  6f78b3:      	jmp	0x6f78b7 <.text+0x2f68b7>
+  6f78b5:      	movb	$0x1, %dl
+  6f78b7:      	cmpl	%ebp, %eax
+  6f78b9:      	je	0x6f78de <.text+0x2f68de>
+  6f78bb:      	andb	$0x1, %dl
+  6f78be:      	movb	%dl, %cl
+  6f78c0:      	shlb	$0x2, %cl
+  6f78c3:      	movb	0x5b9(%eax), %dl
+  6f78c9:      	andb	$-0x5, %dl
+  6f78cc:      	orb	%cl, %dl
+  6f78ce:      	movb	%dl, 0x5b9(%eax)
+  6f78d4:      	movl	0x5d4(%eax), %eax
+  6f78da:      	cmpl	%ebp, %eax
+  6f78dc:      	jne	0x6f78c3 <.text+0x2f68c3>
+  6f78de:      	movl	0x60(%esp), %ecx
+  6f78e2:      	popl	%edi
+  6f78e3:      	popl	%esi
+  6f78e4:      	popl	%ebp
+  6f78e5:      	movl	%ecx, %fs:0x0
+  6f78ec:      	popl	%ebx
+  6f78ed:      	addl	$0x5c, %esp

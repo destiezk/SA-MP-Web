@@ -1,0 +1,79 @@
+{
+  "exeSha256": "a559aa772fd136379155efa71f00c47aad34bbfeae6196b0fe1047d0645cbd26",
+  "ranges": [
+    {
+      "name": "CWeapon::Fire",
+      "va": "0x742300-0x742a00",
+      "bytes": 1792,
+      "sha256": "470d9e3fed496b2f0d6966d55ef98285bea4e3fdd9881b46c44ee2dbdd3125d5"
+    },
+    {
+      "name": "CWeapon::Fire jump tables (weapon-type arms 0x742A0C/0x742A30, ammo-state arms 0x742A4C/0x742A58)",
+      "va": "0x742a0c-0x742a71",
+      "bytes": 101,
+      "sha256": "ecba528293cd22a86596a4fb3ffebc50c9470fe091cb0969b3ede43720c041d6"
+    },
+    {
+      "name": "CWeapon::FireAreaEffect",
+      "va": "0x73e800-0x73ec40",
+      "bytes": 1088,
+      "sha256": "af4fa40d16bc2809fe6c9bf85ded6a95fc70cb463c2721e539f11823d9cce58e"
+    },
+    {
+      "name": "CWeapon::TakePhotograph head (MODE_CAMERA gate 0x73C22A)",
+      "va": "0x73c1f0-0x73c240",
+      "bytes": 80,
+      "sha256": "f72af6e378dbdb161db91e655b79d8207199b9e3bbdf32c2d66fe8a339e004a7"
+    },
+    {
+      "name": "Fx_c::TriggerGunshot",
+      "va": "0x4a0de0-0x4a0f9d",
+      "bytes": 445,
+      "sha256": "9bd42ac0da7ce8f8d53825aadc244aa67d27975acad5d06c9fb56bab1434b1f3"
+    },
+    {
+      "name": "CWeapon::FireInstantHit TriggerGunshot dispatch (0x740C55-0x740DAC)",
+      "va": "0x740c55-0x740dac",
+      "bytes": 343,
+      "sha256": "d2ba66c61b2fc2132dcf0cfb87faf0c2782739bbaadb2aea1201cc66a2c88ea6"
+    },
+    {
+      "name": "CWeapon::FireInstantHit gunshell/gunshot jump tables (0x741334/0x741348)",
+      "va": "0x741334-0x741359",
+      "bytes": 37,
+      "sha256": "f669609311af0e9af870cf7b7e7ed2c00bd162f32fc8ba80fb54a15ad2b2512f"
+    },
+    {
+      "name": "CPed::DoGunFlash",
+      "va": "0x5df340-0x5df3f2",
+      "bytes": 178,
+      "sha256": "7293c40666241689b0f558dee6de3a15b59a57702671b183af80f399f9d00de0"
+    },
+    {
+      "name": "CPed::AddWeaponModel gunflash frame lookup (0x5E5F19-0x5E5F4A)",
+      "va": "0x5e5f19-0x5e5f4a",
+      "bytes": 49,
+      "sha256": "028688c5ee9e179aea64188cda2c680b476bef20daf18a8750ca5257810b8ef5"
+    }
+  ],
+  "floats": [
+    {
+      "va": "0x85a6e8",
+      "what": "TriggerGunshot camera gate (squared)",
+      "bytes": "00401c44",
+      "value": 625.0
+    },
+    {
+      "va": "0x86c2fc",
+      "what": "CWeapon::Fire 0x7429D1: (loopEnd-loopStart) * -900, subtracted from now (non-area delay path)",
+      "bytes": "000061c4",
+      "value": -900.0
+    },
+    {
+      "va": "0x858628",
+      "what": "completion 100.0",
+      "bytes": "0000c842",
+      "value": 100.0
+    }
+  ]
+}

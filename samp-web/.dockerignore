@@ -1,0 +1,9 @@
+node_modules
+docs
+scripts
+packages
+*.md
+Dockerfile
+.dockerignore
+.DS_Store
+**/*.test.ts

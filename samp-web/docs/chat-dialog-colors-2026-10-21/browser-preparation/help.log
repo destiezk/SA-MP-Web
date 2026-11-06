@@ -1,0 +1,6 @@
+Usage: caffeinate -d -i -s node scripts/verify-chat-dialog-colors-browser.cjs [--preflight]
+PREPARED, NOT ACCEPTED. Requires exact integrated frozen nine-file RGB candidate + future compiled /cproof chat|0..5 native fixture.
+Two actual clients, twelve owner dialog interactions, real Playwright keyboard/mouse, passive native RPC receipts, DOM/computed colours and screenshots, exact native response/player/length oracles.
+Loopback only; no runtime/Pawn edits, services/build/restart, direct game setters/response calls or synthetic DOM events. Bounded300s; await owned browser.close; no external profile removal.
+--preflight performs read-only file/hash checks only, no browser, Docker or socket. Fail closed before launch if candidate/fixture missing.
+OPENSA_PROOF_URL, OPENSA_BROWSER_EXECUTABLE, ENGINE_PROOF_OUTPUT_DIR; screenshots require later manual visual review.

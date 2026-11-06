@@ -1,0 +1,69 @@
+{
+  "localSources": [
+    {
+      "path": "open.mp-master/Server/Source/player_pool.hpp",
+      "sha256": "d6c3c169595d5b30028e4192daade49aac022fc407f139d0e5602eeb90fc9516",
+      "ranges": [
+        [
+          536,
+          545
+        ],
+        [
+          610,
+          619
+        ]
+      ]
+    },
+    {
+      "path": "open.mp-master/Server/Components/Dialogs/dialog.cpp",
+      "sha256": "381efe87d08886832f6eedd250f146770b7e490346a983b4f55bd7b6807a0cf3",
+      "ranges": [
+        [
+          80,
+          103
+        ],
+        [
+          168,
+          230
+        ]
+      ]
+    },
+    {
+      "path": "omp-server/qawno/include/omp_dialog.inc",
+      "sha256": "59e032c373f7f0487e0982c9b6b52a4b39e90590aefec8cc94c34c1a05fcfc02",
+      "ranges": [
+        [
+          80,
+          100
+        ]
+      ]
+    },
+    {
+      "path": "omp-server/qawno/include/omp_player.inc",
+      "sha256": "7dbd54e54d680c76bdb845a618a3ed9ce433034abbc51cdd170049f65099fd6e",
+      "ranges": [
+        [
+          1552,
+          1565
+        ]
+      ]
+    }
+  ],
+  "primaryWebSources": [
+    {
+      "url": "https://open.mp/docs/scripting/resources/colorslist",
+      "retrieved": "2026-10-21",
+      "section": "Color embedding"
+    },
+    {
+      "url": "https://open.mp/docs/scripting/resources/dialogstyles",
+      "retrieved": "2026-10-21",
+      "section": "General and styles 0/1/2/4/5"
+    },
+    {
+      "url": "https://open.mp/docs/scripting/callbacks/OnDialogResponse",
+      "retrieved": "2026-10-21",
+      "section": "Description"
+    }
+  ]
+}

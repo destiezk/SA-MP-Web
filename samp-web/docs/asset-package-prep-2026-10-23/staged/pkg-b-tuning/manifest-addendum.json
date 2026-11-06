@@ -1,0 +1,697 @@
+{
+  "_note": "STAGED ADDENDUM ONLY \u2014 NOT APPLIED. Zip hashes/offsets are from the staging zip built by scripts/stage.py; the real importer re-packs and re-hashes at apply time. Package B: 48 generic component DFFs + paintjob remap TXDs (vehicle.txd already served).",
+  "chunks": {
+    "models": [
+      {
+        "bytes": 219289,
+        "cached": true,
+        "entries": 48,
+        "file": "models-01a90a32715a.zip",
+        "hash": "01a90a32715a"
+      }
+    ],
+    "textures": [
+      {
+        "bytes": 1256952,
+        "cached": true,
+        "entries": 36,
+        "file": "textures-c1e7ce37d32d.zip",
+        "hash": "c1e7ce37d32d"
+      }
+    ]
+  },
+  "entries": {
+    "blade1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2885685958,
+      "method": 0,
+      "offset": 40,
+      "size": 34816
+    },
+    "blade2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1446287149,
+      "method": 0,
+      "offset": 34896,
+      "size": 34816
+    },
+    "blade3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2897226253,
+      "method": 0,
+      "offset": 69752,
+      "size": 34816
+    },
+    "bnt_b_sc_l.dff": {
+      "bytes": 1147,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3182141989,
+      "method": 8,
+      "offset": 44,
+      "size": 4096
+    },
+    "bnt_b_sc_m.dff": {
+      "bytes": 1134,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2444094344,
+      "method": 8,
+      "offset": 1235,
+      "size": 4096
+    },
+    "bnt_b_sc_p_l.dff": {
+      "bytes": 1415,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1386405389,
+      "method": 8,
+      "offset": 2415,
+      "size": 4096
+    },
+    "bnt_b_sc_p_m.dff": {
+      "bytes": 1428,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3878397791,
+      "method": 8,
+      "offset": 3876,
+      "size": 4096
+    },
+    "bntl_b_ov.dff": {
+      "bytes": 6962,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1592236989,
+      "method": 8,
+      "offset": 5347,
+      "size": 16384
+    },
+    "bntl_b_sq.dff": {
+      "bytes": 6288,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1938300998,
+      "method": 8,
+      "offset": 12352,
+      "size": 14336
+    },
+    "bntr_b_ov.dff": {
+      "bytes": 7566,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2391354105,
+      "method": 8,
+      "offset": 18683,
+      "size": 16384
+    },
+    "bntr_b_sq.dff": {
+      "bytes": 6712,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 125621372,
+      "method": 8,
+      "offset": 26292,
+      "size": 14336
+    },
+    "broadway1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2294954279,
+      "method": 0,
+      "offset": 104611,
+      "size": 34816
+    },
+    "broadway2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 100566935,
+      "method": 0,
+      "offset": 139470,
+      "size": 34816
+    },
+    "camper1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1093243440,
+      "method": 0,
+      "offset": 174327,
+      "size": 34816
+    },
+    "elegy1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2964251332,
+      "method": 0,
+      "offset": 209183,
+      "size": 34816
+    },
+    "elegy2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1210534071,
+      "method": 0,
+      "offset": 244039,
+      "size": 34816
+    },
+    "elegy3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2871699999,
+      "method": 0,
+      "offset": 278895,
+      "size": 34816
+    },
+    "exh_b_l.dff": {
+      "bytes": 967,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2372892305,
+      "method": 8,
+      "offset": 33045,
+      "size": 4096
+    },
+    "exh_b_m.dff": {
+      "bytes": 912,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3398065757,
+      "method": 8,
+      "offset": 34053,
+      "size": 4096
+    },
+    "exh_b_s.dff": {
+      "bytes": 811,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 4210564818,
+      "method": 8,
+      "offset": 35006,
+      "size": 4096
+    },
+    "exh_b_t.dff": {
+      "bytes": 1371,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2755102066,
+      "method": 8,
+      "offset": 35858,
+      "size": 4096
+    },
+    "exh_b_ts.dff": {
+      "bytes": 2024,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 685376239,
+      "method": 8,
+      "offset": 37271,
+      "size": 4096
+    },
+    "flash1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1320493285,
+      "method": 0,
+      "offset": 313751,
+      "size": 34816
+    },
+    "flash2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 567439787,
+      "method": 0,
+      "offset": 348607,
+      "size": 34816
+    },
+    "flash3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1590932246,
+      "method": 0,
+      "offset": 383463,
+      "size": 34816
+    },
+    "hydralics.dff": {
+      "bytes": 432,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 510235864,
+      "method": 8,
+      "offset": 39338,
+      "size": 2048
+    },
+    "jester1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 969196798,
+      "method": 0,
+      "offset": 418320,
+      "size": 34816
+    },
+    "jester2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3788193986,
+      "method": 0,
+      "offset": 453177,
+      "size": 34816
+    },
+    "jester3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 157686402,
+      "method": 0,
+      "offset": 488034,
+      "size": 34816
+    },
+    "lgt_b_rspt.dff": {
+      "bytes": 2159,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1267946993,
+      "method": 8,
+      "offset": 39814,
+      "size": 6144
+    },
+    "lgt_b_sspt.dff": {
+      "bytes": 1115,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2059180052,
+      "method": 8,
+      "offset": 42017,
+      "size": 4096
+    },
+    "nto_b_l.dff": {
+      "bytes": 5089,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2314322987,
+      "method": 8,
+      "offset": 43173,
+      "size": 12288
+    },
+    "nto_b_s.dff": {
+      "bytes": 5166,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 285269861,
+      "method": 8,
+      "offset": 48303,
+      "size": 12288
+    },
+    "nto_b_tw.dff": {
+      "bytes": 8180,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 812464976,
+      "method": 8,
+      "offset": 53511,
+      "size": 22528
+    },
+    "remingtn1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 498485998,
+      "method": 0,
+      "offset": 522893,
+      "size": 34816
+    },
+    "remingtn2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3854041326,
+      "method": 0,
+      "offset": 557752,
+      "size": 34816
+    },
+    "remingtn3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 339279845,
+      "method": 0,
+      "offset": 592611,
+      "size": 34816
+    },
+    "rf_b_sc_r.dff": {
+      "bytes": 1147,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 820676104,
+      "method": 8,
+      "offset": 61734,
+      "size": 4096
+    },
+    "savanna1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3434515954,
+      "method": 0,
+      "offset": 627469,
+      "size": 34816
+    },
+    "savanna2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2085491880,
+      "method": 0,
+      "offset": 662327,
+      "size": 34816
+    },
+    "savanna3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3464391217,
+      "method": 0,
+      "offset": 697185,
+      "size": 34816
+    },
+    "slamvan1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3398484182,
+      "method": 0,
+      "offset": 732043,
+      "size": 34816
+    },
+    "slamvan2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3203353028,
+      "method": 0,
+      "offset": 766901,
+      "size": 34816
+    },
+    "slamvan3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 914155558,
+      "method": 0,
+      "offset": 801759,
+      "size": 34816
+    },
+    "spl_b_bab_m.dff": {
+      "bytes": 6339,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3053850166,
+      "method": 8,
+      "offset": 62926,
+      "size": 16384
+    },
+    "spl_b_bar_l.dff": {
+      "bytes": 5275,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2364158510,
+      "method": 8,
+      "offset": 69310,
+      "size": 12288
+    },
+    "spl_b_bar_m.dff": {
+      "bytes": 5262,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3092797701,
+      "method": 8,
+      "offset": 74630,
+      "size": 12288
+    },
+    "spl_b_bbb_m.dff": {
+      "bytes": 7206,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 990249980,
+      "method": 8,
+      "offset": 79937,
+      "size": 18432
+    },
+    "spl_b_bbr_l.dff": {
+      "bytes": 5941,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1791940976,
+      "method": 8,
+      "offset": 87188,
+      "size": 14336
+    },
+    "spl_b_bbr_m.dff": {
+      "bytes": 6135,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3809325225,
+      "method": 8,
+      "offset": 93174,
+      "size": 14336
+    },
+    "spl_b_mab_m.dff": {
+      "bytes": 6091,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3100395272,
+      "method": 8,
+      "offset": 99354,
+      "size": 16384
+    },
+    "spl_b_mar_m.dff": {
+      "bytes": 4990,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1030170743,
+      "method": 8,
+      "offset": 105490,
+      "size": 12288
+    },
+    "stereo.dff": {
+      "bytes": 429,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2080670579,
+      "method": 8,
+      "offset": 110520,
+      "size": 2048
+    },
+    "stratum1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 4034835714,
+      "method": 0,
+      "offset": 836617,
+      "size": 34816
+    },
+    "stratum2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 410472032,
+      "method": 0,
+      "offset": 871475,
+      "size": 34816
+    },
+    "stratum3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2604514439,
+      "method": 0,
+      "offset": 906333,
+      "size": 34816
+    },
+    "sultan1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 2326544388,
+      "method": 0,
+      "offset": 941190,
+      "size": 34816
+    },
+    "sultan2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 400304168,
+      "method": 0,
+      "offset": 976047,
+      "size": 34816
+    },
+    "sultan3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1107652705,
+      "method": 0,
+      "offset": 1010904,
+      "size": 34816
+    },
+    "tornado1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3899692781,
+      "method": 0,
+      "offset": 1045762,
+      "size": 34816
+    },
+    "tornado2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1354773116,
+      "method": 0,
+      "offset": 1080620,
+      "size": 34816
+    },
+    "tornado3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 3903109703,
+      "method": 0,
+      "offset": 1115478,
+      "size": 34816
+    },
+    "uranus1.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1394603089,
+      "method": 0,
+      "offset": 1150335,
+      "size": 34816
+    },
+    "uranus2.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1723019576,
+      "method": 0,
+      "offset": 1185192,
+      "size": 34816
+    },
+    "uranus3.txd": {
+      "bytes": 34816,
+      "chunk": "textures-c1e7ce37d32d.zip",
+      "crc": 1516638691,
+      "method": 0,
+      "offset": 1220049,
+      "size": 34816
+    },
+    "wg_l_b_ssk.dff": {
+      "bytes": 1520,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2849645173,
+      "method": 8,
+      "offset": 110993,
+      "size": 4096
+    },
+    "wg_r_b_ssk.dff": {
+      "bytes": 1532,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3110668240,
+      "method": 8,
+      "offset": 112557,
+      "size": 4096
+    },
+    "wheel_gn1.dff": {
+      "bytes": 4156,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1672316635,
+      "method": 8,
+      "offset": 114132,
+      "size": 10240
+    },
+    "wheel_gn2.dff": {
+      "bytes": 5121,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1381941818,
+      "method": 8,
+      "offset": 118331,
+      "size": 12288
+    },
+    "wheel_gn3.dff": {
+      "bytes": 4793,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2853120717,
+      "method": 8,
+      "offset": 123495,
+      "size": 12288
+    },
+    "wheel_gn4.dff": {
+      "bytes": 5537,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2164041614,
+      "method": 8,
+      "offset": 128331,
+      "size": 14336
+    },
+    "wheel_gn5.dff": {
+      "bytes": 6678,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1972405424,
+      "method": 8,
+      "offset": 133911,
+      "size": 16384
+    },
+    "wheel_lr1.dff": {
+      "bytes": 7493,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3488311800,
+      "method": 8,
+      "offset": 140632,
+      "size": 20480
+    },
+    "wheel_lr2.dff": {
+      "bytes": 6613,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2794742907,
+      "method": 8,
+      "offset": 148168,
+      "size": 14336
+    },
+    "wheel_lr3.dff": {
+      "bytes": 5769,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1044814219,
+      "method": 8,
+      "offset": 154824,
+      "size": 14336
+    },
+    "wheel_lr4.dff": {
+      "bytes": 5733,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2001644988,
+      "method": 8,
+      "offset": 160636,
+      "size": 14336
+    },
+    "wheel_lr5.dff": {
+      "bytes": 7392,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1961681975,
+      "method": 8,
+      "offset": 166412,
+      "size": 18432
+    },
+    "wheel_or1.dff": {
+      "bytes": 4523,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2561592134,
+      "method": 8,
+      "offset": 173847,
+      "size": 10240
+    },
+    "wheel_sr1.dff": {
+      "bytes": 7860,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3284083851,
+      "method": 8,
+      "offset": 178413,
+      "size": 20480
+    },
+    "wheel_sr2.dff": {
+      "bytes": 5346,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 3451386638,
+      "method": 8,
+      "offset": 186316,
+      "size": 12288
+    },
+    "wheel_sr3.dff": {
+      "bytes": 6404,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 7880774,
+      "method": 8,
+      "offset": 191705,
+      "size": 14336
+    },
+    "wheel_sr4.dff": {
+      "bytes": 4536,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 1340808377,
+      "method": 8,
+      "offset": 198152,
+      "size": 12288
+    },
+    "wheel_sr5.dff": {
+      "bytes": 6418,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 2630424123,
+      "method": 8,
+      "offset": 202731,
+      "size": 14336
+    },
+    "wheel_sr6.dff": {
+      "bytes": 7232,
+      "chunk": "models-01a90a32715a.zip",
+      "crc": 983433364,
+      "method": 8,
+      "offset": 209192,
+      "size": 16384
+    }
+  }
+}

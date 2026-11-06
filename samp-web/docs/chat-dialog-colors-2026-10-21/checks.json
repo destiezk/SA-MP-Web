@@ -1,0 +1,34 @@
+{
+  "cwd": "/private/tmp/sa-chat-dialog-colors-stage-20261021-202439/opensa-main",
+  "liveActivity": false,
+  "checks": [
+    {
+      "command": "node node_modules/vitest/vitest.mjs run apps/web/src/ui/embedded-colors.test.ts apps/web/src/ui/mp/multiplayer-panel.test.ts packages/game/src/plugins/mp/dialog-ui.test.ts packages/game/src/textdraws/color-embedding.test.ts packages/game/src/textdraws/textdraw-model.test.ts --reporter=verbose",
+      "exit": 0,
+      "result": "78 tests / 5 files passed",
+      "log": "focused-tests.log"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit",
+      "exit": 0,
+      "log": "typecheck.log"
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "log": "build.log"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js packages/game/src/textdraws/color-embedding.ts packages/game/src/textdraws/color-embedding.test.ts packages/game/src/textdraws/textdraw-model.ts packages/game/src/plugins/mp/dialog-ui.ts packages/game/src/plugins/mp/dialog-ui.test.ts apps/web/src/ui/colored-text.tsx apps/web/src/ui/embedded-colors.test.ts apps/web/src/ui/hud/dialog-panel.tsx apps/web/src/ui/mp/multiplayer-panel.tsx",
+      "exit": 1,
+      "result": "Three existing baseline errors; six warnings (four existing, two new stateless text-span index keys)",
+      "log": "lint.log"
+    },
+    {
+      "command": "node node_modules/eslint/bin/eslint.js --rule \"perfectionist/sort-classes: off\" --rule \"@sonar/cognitive-complexity: off\" packages/game/src/textdraws/color-embedding.ts packages/game/src/textdraws/color-embedding.test.ts packages/game/src/textdraws/textdraw-model.ts packages/game/src/plugins/mp/dialog-ui.ts packages/game/src/plugins/mp/dialog-ui.test.ts apps/web/src/ui/colored-text.tsx apps/web/src/ui/embedded-colors.test.ts apps/web/src/ui/hud/dialog-panel.tsx apps/web/src/ui/mp/multiplayer-panel.tsx",
+      "exit": 0,
+      "result": "Only the two rule names with independently reproduced baseline errors disabled; six warnings remain",
+      "log": "scoped-lint.log"
+    }
+  ]
+}

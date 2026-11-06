@@ -1,0 +1,246 @@
+{
+  "target": "rp-crimegta.ru:7777",
+  "nick": "webprobe276",
+  "at": "2026-10-18T08:58:01.856Z",
+  "info": {
+    "passworded": false,
+    "players": 1,
+    "maxPlayers": 992,
+    "hostname": "CrimeGTA Roleplay",
+    "gamemode": "CrimeGTA.com",
+    "language": "Русский",
+    "ping": 85
+  },
+  "rules": {
+    "lagcomp": "On",
+    "mapname": "CrimeGTA World",
+    "version": "0.3.7-R2",
+    "weather": "1",
+    "weburl": "crimegta.com",
+    "worldtime": "11:00"
+  },
+  "join": {
+    "durationMs": 7126,
+    "finalState": "spawnRequested",
+    "closeReason": "server disconnected",
+    "deniedReason": null,
+    "timeline": [
+      {
+        "t": 440,
+        "state": "raknet connected"
+      },
+      {
+        "t": 442,
+        "state": "PlayerConnect sent"
+      },
+      {
+        "t": 6721,
+        "state": "classSelection"
+      },
+      {
+        "t": 7050,
+        "state": "raknet closed: server disconnected"
+      }
+    ],
+    "playerInit": {
+      "myId": 9,
+      "serverName": "CrimeGTA Roleplay",
+      "classCount": 0,
+      "onFootRate": 60,
+      "inCarRate": 60,
+      "weaponRate": 60,
+      "lagCompensation": 1,
+      "vehicleModelsBytes": 212,
+      "nameTags": true,
+      "playerMarkers": 0,
+      "weather": 1,
+      "worldTime": 11,
+      "gravity": 0.00800000037997961,
+      "zoneNames": false,
+      "usePlayerPedAnims": false
+    },
+    "classSpawn": {
+      "model": 0,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "zAngle": 0
+    },
+    "players": 9,
+    "playerNames": [
+      "0:Old_Trucker",
+      "1:Bad_Driver",
+      "2:First_Driver",
+      "3:Second_Driver",
+      "4:Third_Driver",
+      "5:First_Pilot",
+      "6:Second_Pilot",
+      "7:Third_Pilot",
+      "8:Antonio_Diaz"
+    ],
+    "vehicles": 0,
+    "pickups": 0,
+    "labels": 0,
+    "zones": 373,
+    "textdraws": 4,
+    "gameTexts": [],
+    "worldCounts": {
+      "objects": 196,
+      "pickups": 0,
+      "explosions": 0,
+      "removedBuildings": 593,
+      "attached": 10
+    },
+    "dialogs": [],
+    "chat": [
+      "Пожалуйста подождите...",
+      "Форум нашей игры: crimegta.com",
+      "Твой ник (webprobe276) недопустим для RP игры!",
+      "*** Поменяй свой ник! Формат: Имя_Фамилия. Например: Ivan_Susanin, John_Carter."
+    ],
+    "effects": [],
+    "cameraEvents": [
+      "interpolate"
+    ],
+    "remoteUpdates": 0,
+    "remoteKinds": {},
+    "rpcHistogram": [
+      {
+        "id": 43,
+        "name": "RemoveBuildingForPlayer",
+        "count": 593
+      },
+      {
+        "id": 108,
+        "name": "ShowGangZone",
+        "count": 373
+      },
+      {
+        "id": 44,
+        "name": "CreateObject",
+        "count": 196
+      },
+      {
+        "id": 86,
+        "name": "ApplyPlayerAnimation",
+        "count": 127
+      },
+      {
+        "id": 113,
+        "name": "SetPlayerAttachedObject",
+        "count": 10
+      },
+      {
+        "id": 137,
+        "name": "PlayerJoin",
+        "count": 9
+      },
+      {
+        "id": 93,
+        "name": "SendClientMessage",
+        "count": 4
+      },
+      {
+        "id": 134,
+        "name": "PlayerShowTextDraw",
+        "count": 4
+      },
+      {
+        "id": 99,
+        "name": "MoveObject",
+        "count": 2
+      },
+      {
+        "id": 82,
+        "name": "InterpolateCamera",
+        "count": 2
+      },
+      {
+        "id": 60,
+        "name": "SendGameTimeUpdate",
+        "count": 1
+      },
+      {
+        "id": 83,
+        "name": "PlayerBeginTextDrawSelect",
+        "count": 1
+      },
+      {
+        "id": 87,
+        "name": "ClearPlayerTasks",
+        "count": 1
+      },
+      {
+        "id": 29,
+        "name": "SetPlayerTime",
+        "count": 1
+      },
+      {
+        "id": 139,
+        "name": "PlayerInit",
+        "count": 1
+      },
+      {
+        "id": 16,
+        "name": "PlayerPlaySound",
+        "count": 1
+      },
+      {
+        "id": 124,
+        "name": "TogglePlayerSpectating",
+        "count": 1
+      },
+      {
+        "id": 128,
+        "name": "PlayerRequestClass",
+        "count": 1
+      }
+    ],
+    "packetHistogram": {},
+    "decodeFailures": [],
+    "logTail": [
+      "animation MUSCULAR:null on 9",
+      "animation NEVADA:null on 9",
+      "animation OTB:null on 9",
+      "animation PARACHUTE:null on 9",
+      "animation PARK:null on 9",
+      "animation PAULNMAC:null on 9",
+      "animation PLAYER_DVBYS:null on 9",
+      "animation PLAYIDLES:null on 9",
+      "animation POOR:null on 9",
+      "animation PYTHON:null on 9",
+      "animation QUAD:null on 9",
+      "animation QUAD_DBZ:null on 9",
+      "animation RIFLE:null on 9",
+      "animation ROB_BANK:null on 9",
+      "animation ROCKET:null on 9",
+      "animation RUSTLER:null on 9",
+      "animation RYDER:null on 9",
+      "animation SCRATCHING:null on 9",
+      "animation SHAMAL:null on 9",
+      "animation SHOTGUN:null on 9",
+      "animation SKATE:null on 9",
+      "animation SNIPER:null on 9",
+      "animation SPRAYCAN:null on 9",
+      "animation STRIP:null on 9",
+      "animation SUNBATHE:null on 9",
+      "animation SWAT:null on 9",
+      "animation SWORD:null on 9",
+      "animation TANK:null on 9",
+      "animation TATTOOS:null on 9",
+      "animation TEC:null on 9",
+      "animation TRAIN:null on 9",
+      "animation TRUCK:null on 9",
+      "animation UZI:null on 9",
+      "animation VAN:null on 9",
+      "animation VORTEX:null on 9",
+      "animation WAYFARER:null on 9",
+      "animation WEAPONS:null on 9",
+      "spectating on",
+      "class 0: skin=0 team=0 selectable=0",
+      "2026-10-18T08:58:09.275Z state=spawnRequested"
+    ]
+  }
+}

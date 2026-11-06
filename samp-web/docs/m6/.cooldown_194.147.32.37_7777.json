@@ -1,0 +1,7 @@
+{
+  "ip": "194.147.32.37",
+  "port": 7777,
+  "until": "2026-10-31T22:50:00Z",
+  "reason": "galaxy edge-filter classification run 2026-10-31 (investigation, not a join attempt)",
+  "setAt": "2026-10-30T22:41:25Z"
+}

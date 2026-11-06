@@ -1,0 +1,24 @@
+.sa-destination {
+  position: fixed;
+  bottom: 6rem;
+  left: 50%;
+  z-index: 34;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transform: translateX(-50%);
+  border-radius: 0.3rem;
+  padding: 0.7rem 1rem;
+  background: rgb(0 0 0 / 85%);
+  color: #fff;
+  font: 1rem sans-serif;
+}
+
+.sa-destination button {
+  cursor: pointer;
+  border: 1px solid #aaa;
+  border-radius: 0.2rem;
+  padding: 0.3rem 0.6rem;
+  background: #222;
+  color: #fff;
+}

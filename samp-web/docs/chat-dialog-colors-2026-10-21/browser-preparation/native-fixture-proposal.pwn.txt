@@ -1,0 +1,26 @@
+// PROPOSAL ONLY. Not compiled, loaded or applied. Exclusive fixture owner must review/compile/archive later.
+// Add these exact-match branches to the EXISTING OnPlayerCommandText else-if chain.
+else if(strcmp("/cproof chat", cmdtext, true) == 0)
+{
+    SendClientMessageToAll(0x336699FF, "[cproof-chat] base {Ab12Ef}pink {00FF00}<b>&~r~ {12345678} {GG0000}");
+    SendClientMessageToAll(0x336699FF, "[cproof-plain] next");
+    printf("[cproof-chat] player=%d count=2", playerid);
+}
+else if(strcmp("/cproof 0", cmdtext, true) == 0 || strcmp("/cproof 1", cmdtext, true) == 0
+    || strcmp("/cproof 2", cmdtext, true) == 0 || strcmp("/cproof 3", cmdtext, true) == 0
+    || strcmp("/cproof 4", cmdtext, true) == 0 || strcmp("/cproof 5", cmdtext, true) == 0)
+{
+    // All accepted commands end in one already-validated digit at index8. No generic numeric parsing.
+    new style = strval(cmdtext[8]), body[256];
+    if(style == 2) format(body, sizeof(body), "%s", "{FF0000}DM\tArena\n{00FF00}Race\tTrack {12345678}");
+    else if(style >= 4) format(body, sizeof(body), "%s", "{112233}Name\tPrice\n{FF0000}MP5\t{00FF00}$500\nPistol {12345678}\t$100");
+    else format(body, sizeof(body), "%s", "plain {00FF00}green\n\tstill green {12345678}\n{FF0000}<b>&~r~ {GG0000}");
+    ShowPlayerDialog(playerid, 9800 + style, DIALOG_STYLE:style, "{FF0000}cproof-caption", body, "{0000FF}cp-accept", "{ABCDEF}cp-cancel");
+    printf("[cproof-show] player=%d style=%d id=%d", playerid, style, 9800 + style);
+}
+
+// Inside the EXISTING OnDialogResponse, add this bounded marker without changing its existing printf/return.
+if(dialogid >= 9800 && dialogid <= 9805)
+{
+    printf("[cproof-response] player=%d id=%d resp=%d item=%d len=%d text=%s", playerid, dialogid, response, listitem, strlen(inputtext), inputtext);
+}

@@ -1,0 +1,3 @@
+== after install
+bf52df9a0c018a9142aaa0b6c258e32038c2ceb489734bf5c8b93202f9aac5e1  omp-server/gamemodes/derby.pwn
+a0c24f7d643f0881918cfaa4ee94cc2bcc73f5ac7a418bb3d1522e68815b857b  omp-server/gamemodes/derby.amx

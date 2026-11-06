@@ -1,0 +1,29 @@
+▶ negative cases
+  ✔ rejects unavailable, hidden and unfocused actions independently (0.64075ms)
+  ✔ rejects removed literal alpha/GTA/HTML text even with correct overall green colour (0.827125ms)
+  ✔ rejects actual injected HTML nodes and hidden/offscreen/zero-size DOM (0.736625ms)
+  ✔ rejects chat colour leaking into a later message (0.660791ms)
+  ✔ rejects tablist colour retained into a new column and dim header reset to body white (0.504125ms)
+  ✔ rejects wrong visible selection, unmasked password and modified raw input (0.225209ms)
+  ✔ rejects duplicate callbacks, wrong player/id/header index and raw all-column tablist responses (0.436208ms)
+  ✔ rejects stripping eight-digit literal tags and typed brace colours from native response text (0.163959ms)
+  ✔ rejects incorrect native strlen and a missing/unrelated incoming RPC receipt (0.261834ms)
+  ✔ rejects synthetic submit, missing row navigation and missing raw typing (0.474084ms)
+  ✔ rejects input becoming unavailable at the actual submit event (0.076334ms)
+  ✔ fails prelaunch for absent fixture markers or any unintegrated candidate file (0.161209ms)
+✔ negative cases (6.071542ms)
+▶ positive cases
+  ✔ checks all six style DOM contracts and exact accepted/cancelled native responses (0.228458ms)
+  ✔ preserves raw real-tab native text, zero-length MSGBOX text and Docker log prefixes (0.107166ms)
+  ✔ accepts exact native RPC fields and independent chat DOM segments (0.045291ms)
+  ✔ accepts trusted keyboard/mouse, actual row navigation and actual typing witnesses (0.050708ms)
+  ✔ accepts a fully matched nine-file candidate and all explicit fixture markers (0.051166ms)
+✔ positive cases (0.623333ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.554958

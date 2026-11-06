@@ -1,0 +1,3 @@
+== after restore v6 (regression)
+ccd0d426e46b0cdcf8946a10e2bdcdd6fe68b6d8d30f8b94b352d98b7324cf65  omp-server/gamemodes/derby.pwn
+39693c4bacaa12677648b3b0afd182b305092a4468822b4c7c2039d04ddbb927  omp-server/gamemodes/derby.amx

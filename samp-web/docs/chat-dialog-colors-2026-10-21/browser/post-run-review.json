@@ -1,0 +1,35 @@
+{
+  "utc": "2026-10-21T19:12:55.178453+00:00",
+  "commandExitCode": 0,
+  "completed": true,
+  "nativeCallbacks": 12,
+  "phases": 12,
+  "screenshots": 14,
+  "fullBeforeAfterCurrentArchiveHashes": 757,
+  "nativeParts": {
+    "cpa9912655": 1,
+    "cpb9921607": 1
+  },
+  "ownedProcessesRemaining": [],
+  "ownedProfiles": [
+    {
+      "path": "/var/folders/tb/pdk8ljy13ynfmhlww4x8gfjc0000gn/T/playwright_chromiumdev_profile-CH8Mf7",
+      "exists": false
+    }
+  ],
+  "closedSessions": [
+    {
+      "role": "owner",
+      "playerId": 0,
+      "closedSession": true
+    },
+    {
+      "role": "peer",
+      "playerId": 1,
+      "closedSession": true
+    }
+  ],
+  "browserAwaitedClose": true,
+  "errors": [],
+  "pixelReview": "pending independent all14 screenshot review"
+}

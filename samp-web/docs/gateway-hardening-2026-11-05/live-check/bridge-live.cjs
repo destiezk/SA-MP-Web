@@ -1,0 +1,14 @@
+const WebSocket=require('/Users/roman/Downloads/SA webasm/samp-web/node_modules/ws');
+const {spawn}=require('child_process');
+const port=18766;
+const srv=spawn('npx',['tsx','src/bridge/server.ts'],{cwd:'/Users/roman/Downloads/SA webasm/samp-web',env:{...process.env,BRIDGE_PORT:String(port),BRIDGE_ALLOW_TARGETS:'127.0.0.1:7777',BRIDGE_ACCESS_TOKEN:'s3cret',BRIDGE_MAX_SESSIONS_PER_IP:'2'},stdio:['ignore','pipe','pipe']});
+let log='';srv.stdout.on('data',d=>log+=d);srv.stderr.on('data',d=>log+=d);
+const open=(q)=>new Promise(res=>{const ws=new WebSocket(`ws://127.0.0.1:${port}/${q}`);const r={opened:false,close:null,msgs:[]};ws.on('open',()=>{r.opened=true;setTimeout(()=>ws.close(),600)});ws.on('message',m=>r.msgs.push(String(m).slice(0,80)));ws.on('unexpected-response',(q,s)=>{r.http=s.statusCode;res(r)});ws.on('close',(c)=>{r.close=c;res(r)});ws.on('error',e=>{r.err=e.message;});setTimeout(()=>res(r),4000);});
+(async()=>{await new Promise(r=>setTimeout(r,6000));
+ const out={};
+ out.noToken=await open('?target=127.0.0.1%3A7777');
+ out.allowed=await open('?target=127.0.0.1%3A7777&token=s3cret');
+ out.deniedTarget=await open('?target=8.8.8.8%3A7777&token=s3cret');
+ out.deniedPrivate=await open('?target=10.0.0.5%3A7777&token=s3cret');
+ console.log(JSON.stringify(out,null,1));console.log('--- server log tail');console.log(log.split('\n').slice(-12).join('\n').replace(/s3cret/g,'<TOKEN-LEAK>'));
+ srv.kill('SIGTERM');setTimeout(()=>process.exit(0),800);})();

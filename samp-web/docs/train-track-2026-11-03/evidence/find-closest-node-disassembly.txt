@@ -1,0 +1,80 @@
+
+GTA San Andreas/gta_sa.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  6f6bd0: 83 ec 20                     	sub	esp, 0x20
+  6f6bd3: 53                           	push	ebx
+  6f6bd4: 8b 5c 24 34                  	mov	ebx, dword ptr [esp + 0x34]
+  6f6bd8: 55                           	push	ebp
+  6f6bd9: 56                           	push	esi
+  6f6bda: 57                           	push	edi
+  6f6bdb: 8b 7c 24 14                  	mov	edi, dword ptr [esp + 0x14]
+  6f6bdf: c7 44 24 10 f3 4f c3 47      	mov	dword ptr [esp + 0x10], 0x47c34ff3
+  6f6be7: 33 f6                        	xor	esi, esi
+  6f6be9: 8d a4 24 00 00 00 00         	lea	esp, [esp]
+  6f6bf0: 8b 04 b5 14 80 c3 00         	mov	eax, dword ptr [4*esi + 0xc38014]
+  6f6bf7: 33 c9                        	xor	ecx, ecx
+  6f6bf9: 85 c0                        	test	eax, eax
+  6f6bfb: 0f 8e a5 00 00 00            	jle	0x6f6ca6 <.text+0x2f5ca6>
+  6f6c01: 33 d2                        	xor	edx, edx
+  6f6c03: 8b 04 b5 24 80 c3 00         	mov	eax, dword ptr [4*esi + 0xc38024]
+  6f6c0a: 0f bf 2c 10                  	movsx	ebp, word ptr [eax + edx]
+  6f6c0e: 03 c2                        	add	eax, edx
+  6f6c10: 89 6c 24 14                  	mov	dword ptr [esp + 0x14], ebp
+  6f6c14: 0f bf 68 02                  	movsx	ebp, word ptr [eax + 0x2]
+  6f6c18: db 44 24 14                  	fild	dword ptr [esp + 0x14]
+  6f6c1c: 0f bf 40 04                  	movsx	eax, word ptr [eax + 0x4]
+  6f6c20: d8 0d 48 8c 85 00            	fmul	dword ptr [0x858c48]
+  6f6c26: 89 6c 24 14                  	mov	dword ptr [esp + 0x14], ebp
+  6f6c2a: db 44 24 14                  	fild	dword ptr [esp + 0x14]
+  6f6c2e: 89 44 24 14                  	mov	dword ptr [esp + 0x14], eax
+  6f6c32: d8 0d 48 8c 85 00            	fmul	dword ptr [0x858c48]
+  6f6c38: db 44 24 14                  	fild	dword ptr [esp + 0x14]
+  6f6c3c: d8 0d 48 8c 85 00            	fmul	dword ptr [0x858c48]
+  6f6c42: d9 5c 24 2c                  	fstp	dword ptr [esp + 0x2c]
+  6f6c46: d9 44 24 34                  	fld	dword ptr [esp + 0x34]
+  6f6c4a: d8 e2                        	fsub	st, st(2)
+  6f6c4c: d9 5c 24 18                  	fstp	dword ptr [esp + 0x18]
+  6f6c50: d9 44 24 38                  	fld	dword ptr [esp + 0x38]
+  6f6c54: d8 e1                        	fsub	st, st(1)
+  6f6c56: dd da                        	fstp	st(2)
+  6f6c58: dd d8                        	fstp	st(0)
+  6f6c5a: d9 44 24 3c                  	fld	dword ptr [esp + 0x3c]
+  6f6c5e: d8 64 24 2c                  	fsub	dword ptr [esp + 0x2c]
+  6f6c62: d9 c0                        	fld	st(0)
+  6f6c64: d8 c9                        	fmul	st, st(1)
+  6f6c66: d9 c2                        	fld	st(2)
+  6f6c68: d8 cb                        	fmul	st, st(3)
+  6f6c6a: de c1                        	faddp	st(1), st
+  6f6c6c: d9 44 24 18                  	fld	dword ptr [esp + 0x18]
+  6f6c70: d8 4c 24 18                  	fmul	dword ptr [esp + 0x18]
+  6f6c74: de c1                        	faddp	st(1), st
+  6f6c76: d9 fa                        	fsqrt
+  6f6c78: dd da                        	fstp	st(2)
+  6f6c7a: dd d8                        	fstp	st(0)
+  6f6c7c: d8 54 24 10                  	fcom	dword ptr [esp + 0x10]
+  6f6c80: df e0                        	fnstsw	ax
+  6f6c82: f6 c4 05                     	test	ah, 0x5
+  6f6c85: 7a 0a                        	jp	0x6f6c91 <.text+0x2f5c91>
+  6f6c87: d9 5c 24 10                  	fstp	dword ptr [esp + 0x10]
+  6f6c8b: 8b f9                        	mov	edi, ecx
+  6f6c8d: 89 33                        	mov	dword ptr [ebx], esi
+  6f6c8f: eb 02                        	jmp	0x6f6c93 <.text+0x2f5c93>
+  6f6c91: dd d8                        	fstp	st(0)
+  6f6c93: 8b 04 b5 14 80 c3 00         	mov	eax, dword ptr [4*esi + 0xc38014]
+  6f6c9a: 41                           	inc	ecx
+  6f6c9b: 83 c2 0a                     	add	edx, 0xa
+  6f6c9e: 3b c8                        	cmp	ecx, eax
+  6f6ca0: 0f 8c 5d ff ff ff            	jl	0x6f6c03 <.text+0x2f5c03>
+  6f6ca6: 46                           	inc	esi
+  6f6ca7: 83 fe 04                     	cmp	esi, 0x4
+  6f6caa: 0f 8c 40 ff ff ff            	jl	0x6f6bf0 <.text+0x2f5bf0>
+  6f6cb0: 8b c7                        	mov	eax, edi
+  6f6cb2: 5f                           	pop	edi
+  6f6cb3: 5e                           	pop	esi
+  6f6cb4: 5d                           	pop	ebp
+  6f6cb5: 5b                           	pop	ebx
+  6f6cb6: 83 c4 20                     	add	esp, 0x20
+  6f6cb9: c3                           	ret

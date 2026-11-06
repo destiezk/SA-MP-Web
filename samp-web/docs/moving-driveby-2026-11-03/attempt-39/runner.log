@@ -1,0 +1,4 @@
+AssertionError [ERR_ASSERTION]: No long run or relocation in a short bounded coast gate
+    at assertCoast (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/moving-driveby-predicates.cjs:78:10)
+    at movingFire (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:855:18)
+    at async /Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:927:5

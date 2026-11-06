@@ -1,0 +1,239 @@
+gta_sa.exe sha256 a559aa772fd136379155efa71f00c47aad34bbfeae6196b0fe1047d0645cbd26
+
+== 1. vehicle dummy/frame name tables (exe ms_vehicleDescs @0x8A7740, 12 entries; rows {name*, id, flags} stride 12) ==
+ desc[0] @0x8A6468: 61 rows
+ desc[1] @0x8A6B80: 43 rows
+ desc[2] @0x8A6D90: 40 rows
+ desc[3] @0x8A6978: 42 rows
+ desc[4] @0x8A6750: 45 rows
+ desc[5] @0x8A6F80: 18 rows
+ desc[6] @0x8A7068: 27 rows
+ desc[7] @0x8A71B8: 7 rows
+ desc[8] @0x8A7218: 6 rows
+ desc[9] @0x8A7270: 28 rows
+ desc[10] @0x8A73D0: 28 rows
+ desc[11] @0x8A7530: 43 rows
+ row @0x8A65F4: name "hookup" id=9 flags=9
+ row @0x8A6AE0: name "hookup" id=9 flags=9
+ row @0x8A6CF4: name "hookup" id=9 flags=9
+ row @0x8A6EE0: name "hookup" id=9 flags=9
+ row @0x8A7348: name "hookup" id=9 flags=9
+ row @0x8A74A8: name "hookup" id=9 flags=9
+ row @0x8A76A4: name "hookup" id=9 flags=9
+ strings: "hookup"@0x85C3F0  "misc_a"@0x85C484  "misc_b"@0x85C47C  (DUMMY_TRAILER_ATTACH = 9 per gta-reversed VehicleModelInfo.h:39)
+
+== 2. DFF frames of tow-bar cabs and trailers (gta3.img; positions are LOCAL to the parent frame, metres) ==
+ model 403 linerun.dff [cab] frames=35
+   [3] wheel_lb_dummy   parent=0 local=(-1.116, -3.445, -0.950)
+   [4] wheel_lf_dummy   parent=0 local=(-1.116, 3.564, -0.950)
+   [5] wheel_lm_dummy   parent=0 local=(-1.116, -2.254, -0.950)
+   [6] wheel_rb_dummy   parent=0 local=(1.116, -3.445, -0.950)
+   [7] wheel_rf_dummy   parent=0 local=(1.116, 3.564, -0.950)
+   [8] wheel_rm_dummy   parent=0 local=(1.116, -2.254, -0.950)
+   [10] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [11] ped_frontseat    parent=0 local=(0.429, 1.452, 0.344)
+   [21] chassis          parent=10 local=(0.000, 0.000, 0.000)
+   [23] misc_a           parent=10 local=(0.000, -2.882, -0.185)
+   vertex bounds (all geometries) min=(-2.13,-4.29,-1.69) max=(1.60,4.50,2.49)
+ model 514 petro.dff [cab] frames=34
+   [1] wheel_lb_dummy   parent=0 local=(-1.229, -4.430, -0.947)
+   [4] wheel_lf_dummy   parent=0 local=(-1.229, 3.531, -0.947)
+   [5] wheel_lm_dummy   parent=0 local=(-1.229, -3.274, -0.947)
+   [6] wheel_rb_dummy   parent=0 local=(1.229, -4.430, -0.947)
+   [7] wheel_rf_dummy   parent=0 local=(1.229, 3.531, -0.947)
+   [8] wheel_rm_dummy   parent=0 local=(1.229, -3.274, -0.947)
+   [9] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [10] ped_frontseat    parent=0 local=(0.452, 1.597, 0.185)
+   [20] chassis          parent=9 local=(0.000, 0.000, 0.000)
+   [21] misc_a           parent=9 local=(0.000, -3.549, -0.185)
+   vertex bounds (all geometries) min=(-1.78,-5.17,-1.69) max=(1.60,4.35,2.27)
+ model 515 rdtrain.dff [cab] frames=36
+   [3] wheel_lf_dummy   parent=0 local=(-1.438, 3.487, -1.394)
+   [4] wheel_rb_dummy   parent=0 local=(1.437, -4.079, -1.394)
+   [5] wheel_rf_dummy   parent=0 local=(1.437, 3.487, -1.394)
+   [6] wheel_rm_dummy   parent=0 local=(1.437, -2.643, -1.394)
+   [7] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [8] wheel_lm_dummy   parent=0 local=(-1.438, -2.643, -1.394)
+   [9] wheel_lb_dummy   parent=0 local=(-1.438, -4.079, -1.394)
+   [10] misc_a           parent=0 local=(0.000, -3.327, -0.596)
+   [20] ped_frontseat    parent=7 local=(0.556, 1.338, 0.089)
+   [23] chassis          parent=7 local=(0.000, 0.000, 0.000)
+   vertex bounds (all geometries) min=(-1.83,-5.08,-2.63) max=(3.47,4.69,2.18)
+ model 525 towtruck.dff [towtruck] frames=33
+   [1] wheel_lb_dummy   parent=0 local=(-1.105, -2.098, -0.380)
+   [2] wheel_lf_dummy   parent=0 local=(-1.030, 2.086, -0.380)
+   [3] wheel_rb_dummy   parent=0 local=(1.105, -2.098, -0.380)
+   [4] wheel_rf_dummy   parent=0 local=(1.030, 2.086, -0.380)
+   [7] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [8] ped_frontseat    parent=0 local=(0.509, 0.256, 0.344)
+   [18] chassis          parent=7 local=(0.000, 0.000, 0.000)
+   [20] misc_a           parent=18 local=(0.000, -1.411, 0.532)
+   [21] misc_b           parent=20 local=(0.000, -2.230, 1.200)
+   vertex bounds (all geometries) min=(-2.28,-3.69,-1.26) max=(1.31,3.10,1.90)
+ model 531 tractor.dff [tractor] frames=20
+   [1] wheel_lf_dummy   parent=0 local=(-0.832, 1.430, -0.616)
+   [2] wheel_rf_dummy   parent=0 local=(0.832, 1.430, -0.616)
+   [3] wheel_lb_dummy   parent=0 local=(-0.711, -1.068, -0.301)
+   [4] wheel_rb_dummy   parent=0 local=(0.711, -1.068, -0.301)
+   [6] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [10] ped_frontseat    parent=6 local=(0.000, -0.465, 0.074)
+   [14] chassis          parent=6 local=(0.000, 0.000, -0.062)
+   [16] misc_a           parent=6 local=(0.000, -1.484, -0.319)
+   vertex bounds (all geometries) min=(-0.89,-2.44,-0.97) max=(0.89,1.85,1.21)
+ model 435 artict1.dff [trailer] frames=18
+   [2] wheel_lb_dummy   parent=0 local=(-1.012, -2.731, -0.954)
+   [3] wheel_lf_dummy   parent=0 local=(-1.012, -1.438, -0.954)
+   [4] wheel_rb_dummy   parent=0 local=(1.012, -2.731, -0.954)
+   [5] wheel_rf_dummy   parent=0 local=(1.012, -1.438, -0.954)
+   [6] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [7] hookup           parent=6 local=(0.000, 6.139, -0.096)
+   [8] chassis          parent=6 local=(0.000, 0.000, 0.000)
+   [10] misc_a           parent=6 local=(0.000, 3.219, -0.944)
+   vertex bounds (all geometries) min=(-6.79,-4.00,-1.44) max=(3.76,6.77,2.48)
+ model 450 artict2.dff [trailer] frames=13
+   [2] wheel_lb_dummy   parent=0 local=(-1.012, -2.731, -0.954)
+   [3] wheel_lf_dummy   parent=0 local=(-1.012, -1.438, -0.954)
+   [4] wheel_rb_dummy   parent=0 local=(1.012, -2.731, -0.954)
+   [5] wheel_rf_dummy   parent=0 local=(1.012, -1.438, -0.954)
+   [6] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [7] hookup           parent=6 local=(0.000, 6.139, -0.096)
+   [8] chassis          parent=6 local=(0.000, 0.000, 0.000)
+   [10] misc_a           parent=6 local=(0.000, 3.219, -0.949)
+   vertex bounds (all geometries) min=(-1.44,-4.00,-1.73) max=(1.44,6.79,1.96)
+ model 584 petrotr.dff [trailer] frames=13
+   [1] wheel_rf_dummy   parent=0 local=(1.133, -2.640, -1.449)
+   [3] wheel_lb_dummy   parent=0 local=(-1.133, -3.780, -1.449)
+   [4] wheel_rb_dummy   parent=0 local=(1.133, -3.780, -1.449)
+   [5] wheel_lf_dummy   parent=0 local=(-1.133, -2.640, -1.449)
+   [6] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [8] hookup           parent=6 local=(0.000, 6.818, -0.685)
+   [9] chassis          parent=6 local=(0.000, 0.000, 0.000)
+   [11] misc_a           parent=6 local=(-0.000, 3.217, -1.490)
+   vertex bounds (all geometries) min=(-1.40,-4.47,-4.47) max=(1.40,8.01,8.01)
+ model 591 artict3.dff [trailer] frames=13
+   [2] wheel_lb_dummy   parent=0 local=(-1.012, -2.731, -0.954)
+   [3] wheel_lf_dummy   parent=0 local=(-1.012, -1.438, -0.954)
+   [4] wheel_rb_dummy   parent=0 local=(1.012, -2.731, -0.954)
+   [5] wheel_rf_dummy   parent=0 local=(1.012, -1.438, -0.954)
+   [6] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [7] hookup           parent=6 local=(0.000, 6.139, -0.096)
+   [8] chassis          parent=6 local=(0.000, 0.000, 0.000)
+   [10] misc_a           parent=6 local=(0.000, 3.219, -0.951)
+   [11] misc_b           parent=6 local=(0.000, -2.866, -0.096)
+   vertex bounds (all geometries) min=(-6.79,-4.00,-1.44) max=(3.76,6.77,2.48)
+ model 610 farmtr1.dff [farmtr1] frames=11
+   [1] wheel_lf_dummy   parent=0 local=(-1.140, -0.409, -0.140)
+   [2] wheel_rf_dummy   parent=0 local=(1.140, -0.409, -0.140)
+   [3] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [4] hookup           parent=0 local=(0.000, 0.532, 0.379)
+   [5] wheel_lb_dummy   parent=0 local=(-1.140, -0.724, -0.140)
+   [6] wheel_rb_dummy   parent=0 local=(1.140, -0.724, -0.140)
+   [7] chassis          parent=3 local=(0.000, 0.000, 0.000)
+   [9] misc_b           parent=3 local=(0.006, -0.025, -0.004)
+   vertex bounds (all geometries) min=(-1.18,-0.82,-0.28) max=(1.18,0.59,0.79)
+ model 611 utiltr1.dff [utiltr1] frames=11
+   [1] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [2] wheel_rf_dummy   parent=0 local=(0.930, 0.343, -0.252)
+   [3] wheel_rb_dummy   parent=0 local=(0.930, -0.381, -0.252)
+   [4] wheel_lb_dummy   parent=0 local=(-0.930, -0.381, -0.252)
+   [5] wheel_lf_dummy   parent=0 local=(-0.930, 0.343, -0.252)
+   [7] chassis          parent=1 local=(0.000, 0.000, 0.000)
+   [8] hookup           parent=1 local=(0.003, 2.085, -0.252)
+   [10] misc_a           parent=1 local=(0.099, 1.739, -0.420)
+   vertex bounds (all geometries) min=(-1.06,-1.02,-0.66) max=(1.06,2.16,1.10)
+ model 405 sentinel.dff [plain car (sentinel)] frames=50
+   [1] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [4] ped_frontseat    parent=0 local=(0.427, -0.002, -0.194)
+   [7] wheel_lb_dummy   parent=0 local=(-0.837, -1.640, -0.450)
+   [8] wheel_lf_dummy   parent=0 local=(-0.837, 1.641, -0.450)
+   [9] wheel_rb_dummy   parent=0 local=(0.837, -1.640, -0.450)
+   [10] wheel_rf_dummy   parent=0 local=(0.837, 1.641, -0.450)
+   [18] chassis          parent=1 local=(0.000, 0.020, 0.000)
+   vertex bounds (all geometries) min=(-1.92,-2.86,-0.85) max=(1.96,2.52,0.92)
+ model 552 utility.dff [utility (misc_a with utiltr1)] frames=40
+   [1] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [3] ped_frontseat    parent=0 local=(0.618, 0.639, 0.328)
+   [5] wheel_rf_dummy   parent=0 local=(1.041, 2.264, -0.177)
+   [6] wheel_rb_dummy   parent=0 local=(1.041, -1.430, -0.177)
+   [8] wheel_lb_dummy   parent=0 local=(-1.041, -1.430, -0.177)
+   [9] wheel_lf_dummy   parent=0 local=(-1.041, 2.264, -0.177)
+   [21] chassis          parent=1 local=(0.000, 0.000, 0.000)
+   [25] misc_a           parent=1 local=(0.003, -3.218, -0.252)
+   vertex bounds (all geometries) min=(-2.17,-3.25,-0.76) max=(1.28,3.35,1.66)
+ model 485 baggage.dff [baggage] frames=30
+   [3] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [4] ped_frontseat    parent=0 local=(0.147, -0.451, 0.372)
+   [6] wheel_lf_dummy   parent=0 local=(-0.626, 1.316, -0.300)
+   [7] wheel_lb_dummy   parent=0 local=(-0.626, -0.986, -0.300)
+   [8] wheel_rf_dummy   parent=0 local=(0.626, 1.316, -0.300)
+   [9] wheel_rb_dummy   parent=0 local=(0.626, -0.986, -0.300)
+   [11] misc_a           parent=0 local=(0.000, -1.704, -0.158)
+   [15] chassis          parent=3 local=(0.000, 0.000, 0.000)
+   [20] misc_b           parent=3 local=(0.255, 1.127, 0.839)
+   vertex bounds (all geometries) min=(-1.43,-1.75,-0.59) max=(1.43,1.83,1.19)
+ model 583 tug.dff [tug] frames=39
+   [2] ped_frontseat    parent=0 local=(0.002, -1.015, 0.611)
+   [4] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [6] wheel_lb_dummy   parent=0 local=(-0.616, -1.118, -0.143)
+   [7] wheel_lf_dummy   parent=0 local=(-0.634, 1.125, -0.217)
+   [8] wheel_rb_dummy   parent=0 local=(0.616, -1.118, -0.143)
+   [9] wheel_rf_dummy   parent=0 local=(0.634, 1.125, -0.217)
+   [12] misc_b           parent=0 local=(0.000, -1.843, -0.065)
+   [16] chassis          parent=4 local=(0.000, 0.000, 0.000)
+   vertex bounds (all geometries) min=(-1.45,-1.88,-0.55) max=(0.84,1.59,1.67)
+ model 606 bagboxa.dff [bagboxa] frames=12
+   [1] wheel_rf_dummy   parent=0 local=(0.640, 1.174, -0.694)
+   [2] wheel_lf_dummy   parent=0 local=(-0.640, 1.174, -0.694)
+   [3] wheel_lb_dummy   parent=0 local=(-0.640, -1.166, -0.694)
+   [4] wheel_rb_dummy   parent=0 local=(0.640, -1.167, -0.694)
+   [5] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [7] chassis          parent=5 local=(0.000, 0.000, 0.000)
+   [8] misc_a           parent=5 local=(0.000, -1.640, -0.558)
+   [9] hookup           parent=5 local=(0.000, 2.247, -0.558)
+   [10] misc_b           parent=5 local=(0.000, 1.280, -0.563)
+   vertex bounds (all geometries) min=(-1.63,-1.68,-0.77) max=(1.60,1.63,1.10)
+ model 607 bagboxb.dff [bagboxb] frames=15
+   [1] chassis_dummy    parent=0 local=(0.000, 0.000, 0.000)
+   [2] wheel_lb_dummy   parent=0 local=(-0.640, -1.000, -0.700)
+   [3] wheel_lf_dummy   parent=0 local=(-0.640, 1.186, -0.700)
+   [4] wheel_rb_dummy   parent=0 local=(0.640, -1.000, -0.700)
+   [5] wheel_rf_dummy   parent=0 local=(0.640, 1.186, -0.700)
+   [7] misc_a           parent=1 local=(0.000, -1.640, -0.559)
+   [8] hookup           parent=1 local=(0.000, 2.247, -0.559)
+   [9] chassis          parent=1 local=(0.000, 0.000, -0.300)
+   [14] misc_b           parent=1 local=(0.000, 1.294, -0.563)
+   vertex bounds (all geometries) min=(-1.62,-1.68,-0.76) max=(1.53,1.58,0.76)
+ model 608 tugstair.dff [tugstair] frames=10
+   [1] chassis_dummy    parent=0 local=(0.000, 0.000, 0.900)
+   [2] wheel_lb_dummy   parent=0 local=(-0.743, -1.266, -1.173)
+   [3] wheel_lf_dummy   parent=0 local=(-0.743, 1.237, -1.173)
+   [4] wheel_rb_dummy   parent=0 local=(0.743, -1.266, -1.173)
+   [5] wheel_rf_dummy   parent=0 local=(0.743, 1.237, -1.173)
+   [6] hookup           parent=0 local=(0.000, 2.621, -0.965)
+   [8] chassis          parent=1 local=(0.000, 0.000, -0.900)
+   vertex bounds (all geometries) min=(-2.66,-1.24,-0.68) max=(1.64,3.18,0.68)
+
+== 3. runways: IPL placements + DFF bounds ==
+ Los Santos airport (LAs.ipl, names lasrnway*):
+   lasrnway2_LAS      at (1515.4,-2602.5,12.5) world x[1356.9,1674.0] y[-2695.8,-2509.3] z[11.56,25.61]
+   lasrnway1_LAS      at (1517.2,-2449.6,12.6) world x[1360.4,1674.0] y[-2512.6,-2386.7] z[12.23,12.57]
+   lasrnway3_LAS      at (1780.8,-2604.1,12.5) world x[1674.0,1887.7] y[-2695.8,-2512.5] z[12.55,12.55]
+   lasrnway8_LAS      at (1893.4,-2269.6,14.6) world x[1782.6,1983.7] y[-2362.7,-2176.5] z[12.44,16.78]
+   lasrnway4_LAS      at (1780.4,-2437.6,12.6) world x[1673.9,1886.8] y[-2512.6,-2362.7] z[11.37,12.55]
+   lasrnway5_LAS      at (2018.4,-2585.5,18.8) world x[1886.8,2150.1] y[-2695.7,-2475.3] z[11.37,25.03]
+   lasrnway6_LAS      at (2030.1,-2417.7,12.3) world x[1886.7,2173.6] y[-2477.6,-2357.8] z[12.09,12.55]
+   lasrnway7_LAS      at (2065.1,-2269.6,15.3) world x[1971.4,2158.8] y[-2362.7,-2176.5] z[12.34,16.33]
+ Las Venturas airport (vegasS.ipl, names vgsSairportland*):
+   vgsSairportland03  at (1637.4,1616.1,7.8) world x[1497.4,1777.4] y[1543.2,1689.1] z[4.16,9.85]
+   vgsSairportland02  at (1347.4,1564.7,7.9) world x[1237.4,1457.4] y[1463.2,1666.1] z[5.89,9.82]
+   vgsSairportland04  at (1637.4,1355.5,7.9) world x[1497.4,1777.4] y[1283.2,1427.7] z[5.89,9.91]
+   vgsSairportland05  at (1607.4,1223.9,7.9) world x[1437.4,1777.4] y[1143.2,1304.6] z[5.89,9.91]
+   vgsSairportland01  at (1347.4,1269.3,7.9) world x[1237.4,1457.4] y[1202.4,1336.2] z[5.89,9.98]
+   vgsSairportland06  at (1477.4,1586.6,9.8) world x[1457.4,1497.4] y[1517.5,1655.8] z[9.82,9.82]
+   vgsSairportland07  at (1477.4,1223.9,9.8) world x[1457.4,1497.4] y[1143.1,1304.6] z[9.82,9.91]
+   vgsSairportland09  at (1413.0,1704.1,9.8) world x[1368.8,1457.4] y[1655.8,1752.3] z[9.82,9.82]
+   vgsSairportland10  at (1413.2,1305.0,9.8) world x[1369.0,1457.4] y[1240.2,1369.9] z[9.82,9.82]
+   vgsSairportland11  at (1637.4,1773.1,7.9) world x[1497.4,1777.4] y[1683.0,1863.2] z[5.39,9.99]
+   vgsSairportland12  at (1367.4,1759.5,7.8) world x[1237.4,1497.4] y[1655.8,1863.2] z[-0.06,9.83]
+   vgsSairportland13  at (1347.4,1393.2,7.9) world x[1237.4,1457.4] y[1323.2,1463.2] z[5.89,9.82]
+   vgsSairportland14  at (1477.4,1411.1,9.8) world x[1457.4,1497.4] y[1304.6,1517.5] z[9.82,9.91]

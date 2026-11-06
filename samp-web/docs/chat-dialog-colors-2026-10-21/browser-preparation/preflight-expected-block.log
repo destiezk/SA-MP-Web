@@ -1,0 +1,8 @@
+{
+  "ready": false,
+  "errors": [
+    "Integrate/review candidate before launch: packages/game/src/textdraws/color-embedding.ts\n+ actual - expected\n\n+ undefined\n- 'a9c0c663f236928ba1cbc2391ce64cf1fc51f511f501260f5131e6163d18c802'\n",
+    "Future additive native fixture missing (no browser launched): /cproof"
+  ],
+  "protectedFiles": 753
+}

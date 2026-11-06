@@ -1,0 +1,218 @@
+/** Natural climb diagnostic with damped pitch: no physics-state writes. Prepared but not run.
+ * Captures completed Rapier steps, body pose, linear/angular velocity, controls,
+ * wheel contacts, externally-driven state and a downward surface ray. Refuses to
+ * call the bleed phase airborne unless clearance is established. Use a fresh
+ * ENGINE_PROOF_OUTPUT_DIR and caffeinate around the entire gate; inspect images.
+ */
+const { start, planar, yawOf, axesOf, assert } = require('./gate-common.cjs');
+const fs = require('node:fs');
+assert.ok(!fs.existsSync('/tmp/verify-public-run.lock'), 'public gate holds the environment');
+const MODEL = Number(process.env.PLANE_MODEL || 476);
+const h = start('plane-natural-climb-anticipatory', [
+  'opensa-main/apps/web/src/ui/canvas-host.tsx',
+  'opensa-main/packages/game/src/vehicle/plane-flight-model.ts',
+  'opensa-main/packages/game/src/vehicle/plane-control.ts',
+  'opensa-main/packages/game/src/physics/plane-dynamics.ts',
+  'opensa-main/packages/game/src/physics/physics-world.ts',
+  'samp-web/docs/trailers-planes-2026-10-30/browser/gate-common.cjs',
+  'samp-web/docs/trailers-planes-2026-10-30/browser/probe-natural-climb-anticipatory.cjs',
+  'omp-server/gamemodes/derby.pwn',
+  'omp-server/gamemodes/derby.amx', 'omp-server/config.json',
+], 1500000);
+const { result, save, oracleLine, command, screenshot, hold, wait, active } = h;
+const speed = (a) => Math.hypot(a.velocity[0], a.velocity[1]);
+/** active() with the gate's sampled() retry (run68: transiently a twin without wire fields). */
+const sampled = async (page) => {
+  for (let i = 0; i < 10; i++) {
+    const a = await active(page);
+    if (a?.velocity && a?.position && a?.quaternion && a?.dynamics) return a;
+    await page.waitForTimeout(120);
+  }
+  throw new Error('active() never produced a fully stamped twin snapshot');
+};
+(async () => {
+  let owner;
+  try {
+    ({ owner } = await h.launch());
+    const suffix = Date.now().toString().slice(-6);
+    result.ownerName = 'FrzP' + suffix;
+    await h.boot(owner, result.ownerName);
+    // Wait for the airfield to be clear-ish: this run shares the fixture with nothing else (lock held).
+    await command(owner, '/airfield ' + MODEL);
+    const m = await oracleLine(new RegExp(`\\[rpc\\] airfield ${result.ownerName} vehicle=(\\d+) model=${MODEL} at 1477.4 1650.0 (\\S+) heading=180`), '/airfield model');
+    const id = +m[1]; result.spawnZ = +m[2]; save();
+    await wait(owner, (v) => !!window.__opensaObjects.vehicleRootOf(v), id, 90000);
+    await wait(owner, () => window.__opensaMp.character().grounded);
+    await owner.waitForTimeout(1500);
+
+    // Seat: the gate's proven camera-bearing approach (walkKeyToward + pin sidesteps + Enter at <= 4.6).
+    const approachAndSeat = async (page, vid, budgetMs, label, trace) => {
+      const gapOf = async () => planar((await h.remote(page, vid)).gta, await page.evaluate(() => window.__opensaMp.character().position));
+      let stall = 0; let sideStep = null; let sideTaps = 0; let flips = 0; let nearEntryAttempts = 0;
+      const until = Date.now() + budgetMs;
+      for (;;) {
+        if (await page.evaluate(() => window.__opensaMp.enterState().seated && window.__opensaVehicles.snapshot().active !== null)) return;
+        if (Date.now() > until) throw new Error(`${label} never seated (${budgetMs / 1000} s, ${JSON.stringify(trace.slice(-6))})`);
+        if (await page.evaluate(() => window.__opensaMp.enterState().busy)) { await page.waitForTimeout(900); continue; }
+        const g = await gapOf();
+        if (g <= 4.6 || (g <= 5.6 && nearEntryAttempts < 2)) {
+          nearEntryAttempts++;
+          trace.push({ phase: 'enter', gap: +g.toFixed(2) });
+          await hold(page, ['Enter'], 120);
+          await page.waitForTimeout(900);
+          continue;
+        }
+        const before = await page.evaluate(() => window.__opensaMp.character().position);
+        let phase; let key;
+        if (sideStep) { phase = 'side'; key = sideStep; }
+        else {
+          const wk = await walkKeyToward(page, vid);
+          phase = 'walk'; key = wk?.key ?? 'KeyW';
+        }
+        await hold(page, [key], 400);
+        const after = await page.evaluate(() => window.__opensaMp.character().position);
+        const moved = +Math.hypot(after[0] - before[0], after[1] - before[1]).toFixed(2);
+        trace.push({ phase, gap: +g.toFixed(2), key, moved });
+        if (phase === 'side') {
+          sideTaps += 1;
+          if (moved < 0.1) { flips += 1; sideStep = flips % 2 === 0 ? 'KeyA' : 'KeyD'; sideTaps = 0; }
+          else if (sideTaps >= 4) { sideStep = null; sideTaps = 0; }
+        } else if (moved < 0.1) {
+          stall += 1;
+          sideStep = flips % 2 === 0 ? 'KeyA' : 'KeyD';
+        } else stall = 0;
+        await page.waitForTimeout(120);
+      }
+    };
+    const walkKeyToward = async (page, vid) => page.evaluate((vehicleId) => {
+      const v = window.__opensaMp.mp.vehiclesOf().get(vehicleId);
+      const snap = window.__opensaCamera?.snapshot?.();
+      const me = window.__opensaMp.character().position;
+      if (!v || !v.Position || !snap) return null;
+      const view = Math.atan2(snap.target[1] - snap.position[1], snap.target[0] - snap.position[0]);
+      const bearing = Math.atan2(v.Position.y - me[1], v.Position.x - me[0]);
+      const rel = Math.atan2(Math.sin(bearing - view), Math.cos(bearing - view));
+      const key = Math.abs(rel) <= Math.PI / 4 ? 'KeyW' : Math.abs(rel) >= 3 * Math.PI / 4 ? 'KeyS' : rel > 0 ? 'KeyA' : 'KeyD';
+      return { key, rel: +rel.toFixed(2) };
+    }, vid);
+    result.approach = [];
+    await approachAndSeat(owner, id, 60000, 'the plane', result.approach);
+    await owner.waitForTimeout(1500);
+    const seated = await active(owner);
+    assert.equal(seated.kind, 'plane'); assert.equal(seated.passenger, false);
+    assert.equal(seated.dynamics?.kind, 'plane'); assert.equal(seated.dynamics?.pilot, true);
+    assert.ok(seated.dynamics.contacts >= 3, `wheels on the runway at rest (${seated.dynamics.contacts})`);
+    result.seatedExternallyDriven = await owner.evaluate(() => window.__opensaVehicles.snapshot().active?.externallyDriven);
+    save();
+
+    // Snapshot is read-only: no injected velocity, gravity or pose changes.
+    const sample = () => owner.evaluate(() => {
+      const row = window.__opensaVehicles.snapshot().active;
+      if (!row) return null;
+      // A ray beginning five metres below the origin reduces self-intersections; it is
+      // a surface estimate, not a chassis-contact query. Null means no hit within 200 m.
+      const origin = [row.position[0], row.position[1], row.position[2] - 5];
+      const hit = window.__opensaMp.raycast(origin, [0, 0, -1], 200);
+      return {
+        t: Date.now(), physicsSteps: row.physicsSteps, body: row.body,
+        pos: row.position, quaternion: row.quaternion, vel: row.velocity,
+        angvel: row.angularVelocity, vi: Math.hypot(...row.velocity),
+        dynamics: row.dynamics, externallyDriven: row.externallyDriven,
+        passenger: row.passenger, groundedWheels: row.groundedWheels, bodyContacts: row.bodyContacts,
+        rayOrigin: origin, surface: hit ? { point: hit.point, toi: hit.toi } : null,
+      };
+    });
+
+    // [JUDGEMENT] Anticipatory held-key controller informed by attempt 21.
+    // Begin at first wheel-free observation, not after climbing 3 m. The smoothed
+    // stick receives bounded holds, and the measured angular rate projects pitch.
+    result.controller = {
+      kind: 'experimental-anticipatory-pitch-v1', predictedHorizonS: 0.8,
+      lowerForwardZ: 0.19, upperForwardZ: 0.24, sampleIntervalMs: 60,
+      successAltitudeM: 40, successRayToiM: 20,
+      limitations: 'Body contacts are a snapshot of the last solver step; contacts between samples can be missed. This controller is not native evidence.',
+    };
+    result.flightTrace = [];
+    result.outcome = 'running';
+    await owner.bringToFront();
+    await owner.locator('input').evaluateAll((inputs) => inputs.forEach((input) => input.blur()));
+    let throttleHeld = false, pressedElevator = null;
+    try {
+      await owner.keyboard.down('KeyW'); throttleHeld = true;
+      const until = Date.now() + 45000;
+      let tookOff = false, reached = false;
+      while (Date.now() < until) {
+        const state = await sample();
+        if (!state?.dynamics || !state.pos || !state.vel || !state.quaternion || !state.angvel) {
+          result.outcome = 'missing-snapshot'; break;
+        }
+        const axes = axesOf(state.quaternion);
+        const forwardZ = axes.forward[2], rightZ = axes.right[2];
+        const clearance = state.surface ? state.surface.toi + 5 : null;
+        // d(forward.z)/dt = (angular velocity × forward).z.
+        const pitchRate = state.angvel[0] * axes.forward[1] - state.angvel[1] * axes.forward[0];
+        const predictedForwardZ = forwardZ + 0.8 * pitchRate;
+        const height = state.pos[2] - result.spawnZ;
+        const roll = Math.abs(rightZ);
+        const speed = Math.hypot(...state.vel);
+        if (!tookOff && state.dynamics.contacts === 0 && speed >= 28) tookOff = true;
+        let decision = 'coast';
+        if (!state.dynamics.pilot || state.passenger || state.externallyDriven) decision = 'abort-authority';
+        else if (tookOff && state.bodyContacts?.length) decision = 'abort-body-contact';
+        else if (tookOff && (state.dynamics.contacts > 0 || state.groundedWheels > 0)) decision = 'abort-wheel-contact';
+        else if (tookOff && state.surface && state.surface.toi >= 20 && height >= 40) { decision = 'target-reached'; reached = true; }
+        else if (tookOff && (roll > 0.65 || (clearance !== null && clearance < 2))) decision = 'abort-attitude-or-clearance';
+        else if (tookOff) {
+          if (state.dynamics.stalling || predictedForwardZ > 0.24) decision = 'pitch-down';
+          else if (speed >= 28 && predictedForwardZ < 0.19) decision = 'pitch-up';
+        }
+        result.flightTrace.push({ state, forwardZ, rightZ, pitchRate, predictedForwardZ, height, clearance, speed, tookOff, decision, throttle: true });
+        // Preserve trace incrementally if the process fails during flight.
+        save();
+        if (decision.startsWith('abort-') || decision === 'target-reached') { result.outcome = decision; break; }
+        const desired = decision === 'pitch-up' ? 'ArrowDown' : decision === 'pitch-down' ? 'ArrowUp' : null;
+        if (pressedElevator !== desired) {
+          if (pressedElevator) await owner.keyboard.up(pressedElevator);
+          pressedElevator = desired;
+          if (pressedElevator) await owner.keyboard.down(pressedElevator);
+        }
+        await owner.waitForTimeout(60);
+      }
+      if (result.outcome === 'running') result.outcome = 'time-limit';
+      result.reachedMeasuredClearance = reached;
+      result.note = 'Experimental measurement only; no native flight, freeze, chassis-contact absence or C-F pass claimed.';
+      save();
+      await screenshot(owner, 'natural-climb-final');
+      if (reached) {
+        if (pressedElevator) { await owner.keyboard.up(pressedElevator); pressedElevator = null; }
+        await owner.keyboard.up('KeyW'); throttleHeld = false;
+        // Do not label this phase neutral until both actual dynamics axes
+        // confirm release. Keep every transition and stop at an observed contact.
+        result.releaseTrace = [];
+        let neutral = false;
+        for (let i = 0; i < 25; i++) {
+          const state = await sample(); result.releaseTrace.push(state); save();
+          if (!state || state.dynamics?.contacts > 0 || state.bodyContacts?.length || (state.surface && state.surface.toi < 5)) break;
+          if (state.dynamics.accelInput === 0 && Math.abs(state.dynamics.pitchInput) < 0.05 && Math.abs(state.dynamics.rollInput) < 0.05 && Math.abs(state.dynamics.rudderInput) < 0.05) { neutral = true; break; }
+          await owner.waitForTimeout(50);
+        }
+        result.releaseConfirmed = neutral; save();
+        result.bleedTrace = [];
+        if (neutral) for (let i = 0; i < 150; i++) {
+          const state = await sample(); result.bleedTrace.push(state); save();
+          if (!state || state.dynamics?.contacts > 0 || state.bodyContacts?.length || (state.surface && state.surface.toi < 5)) break;
+          await owner.waitForTimeout(100);
+        }
+        await screenshot(owner, 'bleed-final');
+      }
+      assert.equal(result.errors.length, 0, 'no browser page errors');
+      result.completed = true;
+    } finally {
+      if (pressedElevator) await owner.keyboard.up(pressedElevator).catch(() => {});
+      if (throttleHeld) await owner.keyboard.up('KeyW').catch(() => {});
+    }
+  } catch (error) {
+    result.failure = error.stack || String(error); process.exitCode = 1; console.error(result.failure);
+    if (owner) { try { await screenshot(owner, 'failure-owner'); } catch {} }
+  } finally { await h.finish([owner]); }
+})().catch((e) => { console.error(e); process.exitCode = 1; });

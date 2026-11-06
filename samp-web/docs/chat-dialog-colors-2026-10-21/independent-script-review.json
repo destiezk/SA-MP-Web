@@ -1,0 +1,31 @@
+{
+  "reviewedUtc": "2026-10-21T19:11:38.389469+00:00",
+  "reviewer": "gameplay_state independent read-only agent",
+  "status": "scripts reviewed; actual browser acceptance pending",
+  "scope": "RGB six-digit literal-safe chat/dialog display and12owner native dialog responses on styles0..5",
+  "scripts": {
+    "samp-web/scripts/verify-chat-dialog-colors-browser.cjs": {
+      "sha256": "6f835649fc88abbe5fd875872247acdd968b44832a76356562c8e51ca0514855",
+      "matchesPreparation": true
+    },
+    "samp-web/scripts/verify-chat-dialog-colors-predicates.cjs": {
+      "sha256": "b0db86a6c229c880d0904cce431784971a8efd33a8d5336a721825cfffb82b20",
+      "matchesPreparation": true
+    },
+    "samp-web/scripts/verify-chat-dialog-colors-browser.test.cjs": {
+      "sha256": "9fdc717631524ba3177d86f8c3ebc12549fcbdaa4fa69dde979c6ef29ad11d91",
+      "matchesPreparation": true
+    }
+  },
+  "offlinePredicatesPassed": 19,
+  "blockingScriptFindings": [],
+  "acceptanceQualifications": [
+    "Requires independent full source-at-start archive and matching source-before/after/current hashes; script itself only keeps hashes.",
+    "Requires externally retained caffeinate invocation and owned browser process cleanup evidence; awaited Playwright browser.close alone is not an exit-code0 witness.",
+    "All14screenshots require actual visual review for occlusion/legibility; computed styles/bounds do not independently establish pixels.",
+    "ASCII fixture strlen assertions do not establish arbitrary Unicode/native encoding compatibility.",
+    "Tested HTML-like and malformed/eight-digit tags remain literal; no arbitrary markup/rendering or full native pixel-equivalence claim."
+  ],
+  "runtimeEditsByReviewer": false,
+  "clientsLaunchedByReviewer": false
+}

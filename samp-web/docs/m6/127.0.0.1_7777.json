@@ -1,0 +1,222 @@
+{
+  "target": "127.0.0.1:7777",
+  "nick": "webprobe903",
+  "at": "2026-10-18T03:45:41.063Z",
+  "info": {
+    "passworded": false,
+    "players": 2,
+    "maxPlayers": 32,
+    "hostname": "dev",
+    "gamemode": "Neverending Derby",
+    "language": "EN",
+    "ping": 6
+  },
+  "rules": {
+    "allowed_clients": "0.3.7, 0.3.DL",
+    "artwork": "Yes",
+    "lagcomp": "On",
+    "mapname": "San Andreas",
+    "version": "omp 1.5.8.3079",
+    "weather": "18",
+    "weburl": "open.mp",
+    "worldtime": "20:00"
+  },
+  "join": {
+    "durationMs": 8155,
+    "finalState": "spawned",
+    "closeReason": "",
+    "deniedReason": null,
+    "timeline": [
+      {
+        "t": 55,
+        "state": "raknet connected"
+      },
+      {
+        "t": 56,
+        "state": "PlayerConnect sent"
+      },
+      {
+        "t": 156,
+        "state": "spawned"
+      },
+      {
+        "t": 8209,
+        "state": "raknet closed: probe done"
+      }
+    ],
+    "playerInit": {
+      "myId": 2,
+      "serverName": "dev",
+      "classCount": 6,
+      "onFootRate": 30,
+      "inCarRate": 30,
+      "weaponRate": 30,
+      "lagCompensation": 1,
+      "vehicleModelsBytes": 212,
+      "nameTags": true,
+      "playerMarkers": 1,
+      "weather": 18,
+      "worldTime": 20,
+      "gravity": 0.00800000037997961,
+      "zoneNames": false,
+      "usePlayerPedAnims": false
+    },
+    "classSpawn": {
+      "model": 0,
+      "position": {
+        "x": -279.93280029296875,
+        "y": 2166.99658203125,
+        "z": 106.68389892578125
+      },
+      "zAngle": 269.1424865722656
+    },
+    "classInfo": null,
+    "players": 2,
+    "playerNames": [
+      "0:vwf898",
+      "1:f6vera"
+    ],
+    "vehicles": 4,
+    "pickups": 0,
+    "labels": 0,
+    "zones": 0,
+    "textdraws": 0,
+    "gameTexts": [],
+    "worldCounts": {
+      "objects": 5,
+      "pickups": 0,
+      "explosions": 0,
+      "removedBuildings": 0,
+      "attached": 0
+    },
+    "dialogs": [],
+    "chat": [
+      "{AAAAAA}webprobe903 {FFFFFF}has joined the neverending derby!"
+    ],
+    "effects": [
+      "armedWeapon"
+    ],
+    "cameraEvents": [
+      "position",
+      "lookAt"
+    ],
+    "remoteUpdates": 0,
+    "remoteKinds": {},
+    "rpcHistogram": [
+      {
+        "id": 44,
+        "name": "CreateObject",
+        "count": 5
+      },
+      {
+        "id": 164,
+        "name": "StreamInVehicle",
+        "count": 4
+      },
+      {
+        "id": 147,
+        "name": "SetVehicleHealth",
+        "count": 3
+      },
+      {
+        "id": 137,
+        "name": "PlayerJoin",
+        "count": 2
+      },
+      {
+        "id": 60,
+        "name": "SendGameTimeUpdate",
+        "count": 2
+      },
+      {
+        "id": 93,
+        "name": "SendClientMessage",
+        "count": 1
+      },
+      {
+        "id": 139,
+        "name": "PlayerInit",
+        "count": 1
+      },
+      {
+        "id": 72,
+        "name": "SetPlayerColor",
+        "count": 1
+      },
+      {
+        "id": 69,
+        "name": "SetPlayerTeam",
+        "count": 1
+      },
+      {
+        "id": 157,
+        "name": "SetPlayerCameraPosition",
+        "count": 1
+      },
+      {
+        "id": 158,
+        "name": "SetPlayerCameraLookAt",
+        "count": 1
+      },
+      {
+        "id": 128,
+        "name": "PlayerRequestClass",
+        "count": 1
+      },
+      {
+        "id": 129,
+        "name": "PlayerRequestSpawn",
+        "count": 1
+      },
+      {
+        "id": 67,
+        "name": "SetPlayerArmedWeapon",
+        "count": 1
+      },
+      {
+        "id": 70,
+        "name": "PutPlayerInVehicle",
+        "count": 1
+      },
+      {
+        "id": 148,
+        "name": "AttachTrailer",
+        "count": 1
+      },
+      {
+        "id": 155,
+        "name": "SendPlayerScoresAndPings",
+        "count": 1
+      }
+    ],
+    "packetHistogram": {
+      "208": 4
+    },
+    "decodeFailures": [],
+    "logTail": [
+      "2026-10-18T03:45:41.139Z state=connecting",
+      "player join 0 \"vwf898\"",
+      "player join 1 \"f6vera\"",
+      "2026-10-18T03:45:41.153Z state=init",
+      "weather 18",
+      "world time 20:00",
+      "gravity 0.00800000037997961",
+      "class 0 requested",
+      "2026-10-18T03:45:41.153Z state=classSelection",
+      "team of 2 = 255",
+      "class 0: skin=0 team=255 selectable=1",
+      "2026-10-18T03:45:41.163Z state=spawnRequested",
+      "2026-10-18T03:45:41.174Z state=spawned",
+      "vehicle stream-in 3 model=573",
+      "forced into vehicle 3 seat 0",
+      "vehicle stream-in 6 model=435",
+      "vehicle stream-in 5 model=405",
+      "trailer 6 attached to 5",
+      "vehicle stream-in 1 model=489",
+      "vehicle 1 health -1.0",
+      "scores+ping for 3 players",
+      "vehicle 1 health -1.0",
+      "vehicle 1 health -1.0"
+    ]
+  }
+}

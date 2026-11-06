@@ -1,0 +1,49 @@
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  5df340: 56                           	pushl	%esi
+  5df341: 8b f1                        	movl	%ecx, %esi
+  5df343: 8b 86 f4 04 00 00            	movl	0x4f4(%esi), %eax
+  5df349: 85 c0                        	testl	%eax, %eax
+  5df34b: 0f 84 9b 00 00 00            	je	0x5df3ec <.text+0x1de3ec>
+  5df351: 8b 86 f8 04 00 00            	movl	0x4f8(%esi), %eax
+  5df357: 85 c0                        	testl	%eax, %eax
+  5df359: 0f 84 8d 00 00 00            	je	0x5df3ec <.text+0x1de3ec>
+  5df35f: 8a 44 24 0c                  	movb	0xc(%esp), %al
+  5df363: 84 c0                        	testb	%al, %al
+  5df365: 74 22                        	je	0x5df389 <.text+0x1de389>
+  5df367: 66 a1 70 13 8d 00            	movw	0x8d1370, %ax
+  5df36d: 66 89 86 08 05 00 00         	movw	%ax, 0x508(%esi)
+  5df374: 0f b7 05 70 13 8d 00         	movzwl	0x8d1370, %eax
+  5df37b: 99                           	cltd
+  5df37c: f7 7c 24 08                  	idivl	0x8(%esp)
+  5df380: 66 89 86 0a 05 00 00         	movw	%ax, 0x50a(%esi)
+  5df387: eb 21                        	jmp	0x5df3aa <.text+0x1de3aa>
+  5df389: 66 8b 0d 70 13 8d 00         	movw	0x8d1370, %cx
+  5df390: 66 89 8e 04 05 00 00         	movw	%cx, 0x504(%esi)
+  5df397: 0f b7 05 70 13 8d 00         	movzwl	0x8d1370, %eax
+  5df39e: 99                           	cltd
+  5df39f: f7 7c 24 08                  	idivl	0x8(%esp)
+  5df3a3: 66 89 86 06 05 00 00         	movw	%ax, 0x506(%esi)
+  5df3aa: e8 6f 27 24 00               	calll	0x821b1e <.text+0x420b1e>
+  5df3af: 8b 96 f8 04 00 00            	movl	0x4f8(%esi), %edx
+  5df3b5: 89 44 24 0c                  	movl	%eax, 0xc(%esp)
+  5df3b9: db 44 24 0c                  	fildl	0xc(%esp)
+  5df3bd: 6a 01                        	pushl	$0x1
+  5df3bf: 51                           	pushl	%ecx
+  5df3c0: 83 c2 10                     	addl	$0x10, %edx
+  5df3c3: d8 0d 7c 8c 85 00            	fmuls	0x858c7c
+  5df3c9: d8 0d f8 c2 86 00            	fmuls	0x86c2f8
+  5df3cf: d8 25 2c 9e 85 00            	fsubs	0x859e2c
+  5df3d5: d9 1c 24                     	fstps	(%esp)
+  5df3d8: 68 2c 23 8d 00               	pushl	$0x8d232c               # imm = 0x8D232C
+  5df3dd: 52                           	pushl	%edx
+  5df3de: e8 ed 2b 21 00               	calll	0x7f1fd0 <.text+0x3f0fd0>
+  5df3e3: 83 c4 10                     	addl	$0x10, %esp
+  5df3e6: b0 01                        	movb	$0x1, %al
+  5df3e8: 5e                           	popl	%esi
+  5df3e9: c2 08 00                     	retl	$0x8
+  5df3ec: 32 c0                        	xorb	%al, %al
+  5df3ee: 5e                           	popl	%esi
+  5df3ef: c2 08 00                     	retl	$0x8

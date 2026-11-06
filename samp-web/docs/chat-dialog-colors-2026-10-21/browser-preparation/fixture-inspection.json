@@ -1,0 +1,21 @@
+{
+  "pawn": "omp-server/gamemodes/derby.pwn",
+  "sha256": "5324713bc700c96e60db0fdb23881dea604e93003a87965694f68f27d506ebc0",
+  "findings": [
+    {
+      "lines": "246-254",
+      "feature": "OnPlayerConnect already broadcasts six-digit coloured join messages"
+    },
+    {
+      "lines": "1325-1333",
+      "feature": "/dlgi ID901 plainINPUT and /dlg ID900 plainLIST, no colour/countercases/TABLIST/password"
+    },
+    {
+      "lines": "2530-2534",
+      "feature": "Generic [dlg] id/response/item/text has no player/strlen identity"
+    }
+  ],
+  "fixtureEdited": false,
+  "fixtureCompiled": false,
+  "proposedOnly": "native-fixture-proposal.pwn.txt"
+}

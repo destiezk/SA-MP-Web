@@ -1,0 +1,97 @@
+/*
+ * SA-MP server menu look (RPC 76/77). Judgement throughout: neither gta-reversed nor open.mp contains the
+ * SA-MP client's menu drawing (open.mp only carries the wire), so the dark translucent box, orange title /
+ * headers, white rows, orange highlight and grey disabled rows follow how the stock menu appears, not a source.
+ * The position and column widths are CreateMenu's x / y / widths on the 640 x 448 HUD grid (native-units.css).
+ */
+.sa-menu {
+  position: absolute;
+  top: calc(var(--menu-y, 0) * var(--sa-uy));
+  left: calc(var(--menu-x, 0) * var(--sa-ux));
+  box-sizing: border-box;
+  max-width: 96vw;
+  padding: 6px 10px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.66);
+  color: #fff;
+  font:
+    bold max(12px, calc(11 * var(--sa-uy))) / 1.35 Arial,
+    'Trebuchet MS',
+    sans-serif;
+  pointer-events: auto;
+  text-shadow: 1px 1px 0 #000;
+  user-select: none;
+}
+
+.sa-menu-titlebar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sa-menu-close {
+  padding: 2px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.sa-menu-title {
+  padding: 0 4px 5px;
+  color: var(--sa-orange-1, #fd8709);
+  font-size: 1.2em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sa-menu-grid {
+  display: grid;
+  grid-template-columns: minmax(calc(var(--menu-col-1, 0) * var(--sa-ux)), auto);
+}
+
+.sa-menu-grid[data-columns='2'] {
+  grid-template-columns:
+    minmax(calc(var(--menu-col-1, 0) * var(--sa-ux)), auto)
+    minmax(calc(var(--menu-col-2, 0) * var(--sa-ux)), auto);
+}
+
+.sa-menu-header {
+  padding: 2px 6px 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--sa-orange-1, #fd8709);
+}
+
+.sa-menu-row {
+  display: contents;
+}
+
+.sa-menu-cell {
+  padding: 1px 6px;
+  overflow: hidden;
+  color: #fff;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sa-menu-cell[data-selected='true'] {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--sa-orange-1, #fd8709);
+}
+
+.sa-menu-cell[data-disabled='true'] {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: default;
+}
+
+/* Full-screen anchor for the menu (above the HUD textdraws, below the class panel 35 and the dialog 40). */
+.sa-menu-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  pointer-events: none;
+}

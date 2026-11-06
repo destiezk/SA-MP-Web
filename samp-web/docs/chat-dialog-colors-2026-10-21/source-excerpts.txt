@@ -1,0 +1,154 @@
+
+open.mp-master/Server/Source/player_pool.hpp:536-545
+536: 			if (*filterText)
+537: 			{
+538: 				// Filters ~k, ~K (uppercase). Replace with #.
+539: 				std::regex filter = std::regex("~(k|K)|%");
+540: 				// Filters 6 characters between { and }, keeping out coloring. Replace with whitespace
+541: 				std::regex filterColourNodes = std::regex("\\{[0-9a-fA-F]{6}\\}", std::regex::egrep);
+542: 				filteredMessage = std::regex_replace(String(StringView(playerChatMessageRequest.message)), filter, "#");
+543: 				filteredMessage = std::regex_replace(filteredMessage, filterColourNodes, " ");
+544: 			}
+545: 			else
+
+open.mp-master/Server/Source/player_pool.hpp:610-619
+610: 			{
+611: 				// Filters ~k, ~K (uppercase), %. Replace with #.
+612: 				std::regex filter = std::regex("~(k|K)|%");
+613: 				// Filters 6 characters between { and }, keeping out coloring. Replace with whitespace
+614: 				std::regex filterColourNodes = std::regex("\\{[0-9a-fA-F]{6}\\}", std::regex::egrep);
+615: 				filteredMessage = std::regex_replace(String(StringView(playerRequestCommandMessage.message)), filter, "#");
+616: 				filteredMessage = std::regex_replace(filteredMessage, filterColourNodes, " ");
+617: 			}
+618: 			else
+619: 			{
+
+open.mp-master/Server/Components/Dialogs/dialog.cpp:80-103
+80: 		style_ = style;
+81: 		title_ = String(title);
+82: 		body_ = String(body);
+83: 		button1_ = String(button1);
+84: 		button2_ = String(button2);
+85: 
+86: 		NetCode::RPC::ShowDialog showDialog;
+87: 		showDialog.ID = id;
+88: 		showDialog.Style = static_cast<uint8_t>(style);
+89: 		// We don't have to truncate title to be less than 64 client sided size limit.
+90: 		// Client won't crash or show any undefined behavior, it simply doesn't render.
+91: 		// 64 char limit is without counting embedded colors, let client handle then.
+92: 		showDialog.Title = title_;
+93: 		showDialog.Body = body;
+94: 		showDialog.FirstButton = button1;
+95: 		showDialog.SecondButton = button2;
+96: 		PacketHelper::send(showDialog, player);
+97: 
+98: 		// set player's active dialog id to keep track of its validity later on response
+99: 		activeId = id;
+100: 	}
+101: 
+102: 	void get(int& id, DialogStyle& style, StringView& title, StringView& body, StringView& button1, StringView& button2) override
+103: 	{
+
+open.mp-master/Server/Components/Dialogs/dialog.cpp:168-230
+168: 			if ((data->style_ == DialogStyle_LIST || data->style_ == DialogStyle_TABLIST || data->style_ == DialogStyle_TABLIST_HEADERS) && data->body_.length() > 0)
+169: 			{
+170: 				unsigned int lines = 0;
+171: 
+172: 				for (unsigned int i = 0; i < data->body_.length() - 1; i++)
+173: 				{
+174: 					if (data->body_[i] == '\n')
+175: 					{
+176: 						lines++;
+177: 					}
+178: 				}
+179: 
+180: 				if (data->style_ == DialogStyle_TABLIST_HEADERS && lines > 0)
+181: 				{
+182: 					lines--;
+183: 				}
+184: 
+185: 				if (sendDialogResponse.ListItem < 0 || sendDialogResponse.ListItem > lines)
+186: 				{
+187: 					return false;
+188: 				}
+189: 			}
+190: 
+191: 			data->activeId = INVALID_DIALOG_ID;
+192: 
+193: 			self.eventDispatcher.dispatch(
+194: 				&PlayerDialogEventHandler::onDialogResponse,
+195: 				peer,
+196: 				sendDialogResponse.ID,
+197: 				static_cast<DialogResponse>(sendDialogResponse.Response),
+198: 				sendDialogResponse.ListItem,
+199: 				sendDialogResponse.Text);
+200: 
+201: 			return true;
+202: 		}
+203: 	} dialogResponseHandler;
+204: 
+205: public:
+206: 	void onPoolEntryCreated(IPlayer& player) override
+207: 	{
+208: 		player.addExtension(new PlayerDialogData(), true);
+209: 	}
+210: 
+211: 	StringView componentName() const override
+212: 	{
+213: 		return "Dialogs";
+214: 	}
+215: 
+216: 	SemanticVersion componentVersion() const override
+217: 	{
+218: 		return SemanticVersion(OMP_VERSION_MAJOR, OMP_VERSION_MINOR, OMP_VERSION_PATCH, BUILD_NUMBER);
+219: 	}
+220: 
+221: 	DialogsComponent()
+222: 		: dialogResponseHandler(*this)
+223: 	{
+224: 	}
+225: 
+226: 	void onLoad(ICore* c) override
+227: 	{
+228: 		core = c;
+229: 		core->getPlayers().getPoolEventDispatcher().addEventHandler(this);
+230: 		NetCode::RPC::OnPlayerDialogResponse::addEventHandler(*core, &dialogResponseHandler);
+
+omp-server/qawno/include/omp_dialog.inc:80-100
+80: */
+81: 
+82: /**
+83:  * <library>omp_dialog</library>
+84:  * <summary>Shows the player a synchronous (only one at a time) dialog box.</summary>
+85:  * <param name="playerid">The ID of the player to show the dialog to</param>
+86:  * <param name="dialogid">An ID to assign this dialog to, so responses can be processed.  Max dialogid
+87:  * is <b><c>32767</c></b>.  Using negative values will close any open dialog</param>
+88:  * <param name="style">The style of the dialog</param>
+89:  * <param name="title">The title at the top of the dialog.  The length of the title can not exceed
+90:  * more than 64 characters before it starts to cut off</param>
+91:  * <param name="body">The text to display in the main dialog.  Use <b><c>\n</c></b> to start a new line
+92:  * and <b><c>\t</c></b> to tabulate.  May be optionally formatted.</param>
+93:  * <param name="button1">The text on the left button</param>
+94:  * <param name="button2">The text on the right button.  Leave it blank ( "" ) to hide it</param>
+95:  * <seealso name="TextDrawShowForPlayer" />
+96:  * <seealso name="OnDialogResponse" />
+97:  * <remarks>Use colour embedding for multiple colours in the text. </remarks>
+98:  * <remarks>Using <b><c>-1</c></b> as dialogid closes all dialogs currently shown on the client's screen.
+99:  * </remarks>
+100:  * <returns>
+
+omp-server/qawno/include/omp_player.inc:1552-1565
+1552:  * whole line in the chatbox will be in the set colour unless colour embedding is used (since <b><c>0.3c</c></b>).</summary>
+1553:  * <param name="playerid">The ID of the player to display the message to</param>
+1554:  * <param name="colour">The colour of the message (<b>RGBA</b>)</param>
+1555:  * <param name="format">The text that will be displayed <b>(max 144 characters).  Optionally formatted.</b></param>
+1556:  * <seealso name="SendClientMessageToAll" />
+1557:  * <seealso name="SendPlayerMessageToPlayer" />
+1558:  * <seealso name="SendPlayerMessageToAll" />
+1559:  * <remarks>If a message is longer than 144 characters, it will not be sent.  Truncation can be used
+1560:  * to prevent this.  Displaying a message on multiple lines will also solve this issue. </remarks>
+1561:  * <remarks>Avoid using the percent sign (or format specifiers) in the actual message text without properly
+1562:  * escaping it (like <b><c>%%</c></b>).  It will result in crashes otherwise. </remarks>
+1563:  * <remarks>You can use colour embedding for multiple colours in the message. </remarks>
+1564:  * <returns>
+1565:  *   <b><c>1</c></b>: The function executed successfully.  Success is reported when the string is over

@@ -1,0 +1,75 @@
+/*
+ * SA-MP TAB list look. Judgement throughout: neither gta-reversed nor open.mp contains the SA-MP client's
+ * scoreboard drawing, so the layout (hostname + "Players: N" title row, ID / Name / Score / Ping columns,
+ * dark translucent panel, names in the player colour) follows how the stock client appears, not a source.
+ */
+.sa-scoreboard {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  z-index: 25;
+  min-width: min(360px, 94vw);
+  max-width: min(520px, 94vw);
+  padding: 8px 12px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font: 13px/1.25 Arial, 'Trebuchet MS', sans-serif;
+  pointer-events: none;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+.sa-scoreboard-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px 6px;
+  font-weight: bold;
+  text-shadow: 1px 1px 0 #000;
+}
+.sa-scoreboard-title-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-scoreboard-title-count { flex: none; color: rgba(255, 255, 255, 0.8); }
+
+.sa-scoreboard table { width: 100%; border-collapse: collapse; }
+.sa-scoreboard th {
+  padding: 2px 6px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: bold;
+  text-align: left;
+}
+.sa-scoreboard td { padding: 2px 6px; white-space: nowrap; }
+.sa-scoreboard .sa-scoreboard-id { width: 38px; color: rgba(255, 255, 255, 0.75); }
+.sa-scoreboard .sa-scoreboard-number { width: 64px; text-align: right; }
+.sa-scoreboard .sa-scoreboard-name { text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.9); }
+.sa-scoreboard-local { background: rgba(255, 255, 255, 0.1); }
+.sa-scoreboard .sa-scoreboard-gap td { padding: 0 6px; color: rgba(255, 255, 255, 0.5); text-align: center; line-height: 0.8; }
+.sa-scoreboard-more { padding: 4px 6px 0; color: rgba(255, 255, 255, 0.6); font-size: 12px; text-align: center; }
+
+/*
+ * Judgement (layout only): the connect box + chat column (ui/mp/multiplayer-panel.css, z 30, dev build) occupies
+ * about x 12..392 from the top-left and paints above this board. A centred board therefore only clears it from
+ * about 1180px wide; between 780 and 1179px it sits at the right edge in the remaining width; narrower than
+ * 780px it becomes a full-width sheet at the bottom. The panel still never receives pointer events.
+ */
+@media (max-width: 1179px) {
+  .sa-scoreboard {
+    right: 12px;
+    left: auto;
+    min-width: 360px;
+    max-width: calc(100vw - 404px);
+    transform: none;
+  }
+}
+
+@media (max-width: 779px) {
+  .sa-scoreboard {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    min-width: 0;
+    max-width: none;
+  }
+}

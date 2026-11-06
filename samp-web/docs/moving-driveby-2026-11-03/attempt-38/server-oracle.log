@@ -1,0 +1,374 @@
+[2026-11-06T09:44:21+0000] [Info] [connection] incoming connection: 192.168.65.1:20666 id: 0
+[2026-11-06T09:44:21+0000] [Info] [join] mdD228727 has joined the server (0:192.168.65.1)
+[2026-11-06T09:44:21+0000] [Info] [cls] 0 class=0
+[2026-11-06T09:44:21+0000] [Info] [connection] incoming connection: 192.168.65.1:23221 id: 1
+[2026-11-06T09:44:21+0000] [Info] [join] mdV228727 has joined the server (1:192.168.65.1)
+[2026-11-06T09:44:21+0000] [Info] [cls] 1 class=0
+[2026-11-06T09:44:22+0000] [Info] [connection] incoming connection: 192.168.65.1:56560 id: 2
+[2026-11-06T09:44:22+0000] [Info] [join] mdP228727 has joined the server (2:192.168.65.1)
+[2026-11-06T09:44:22+0000] [Info] [cls] 2 class=0
+[2026-11-06T09:44:22+0000] [Info] [cls] 0 class=0
+[2026-11-06T09:44:22+0000] [Info] [spawn] 0 skin=0
+[2026-11-06T09:44:28+0000] [Info] [cls] 1 class=0
+[2026-11-06T09:44:28+0000] [Info] [spawn] 1 skin=0
+[2026-11-06T09:44:28+0000] [Info] [cls] 2 class=0
+[2026-11-06T09:44:28+0000] [Info] [spawn] 2 skin=0
+[2026-11-06T09:44:30+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:44:34+0000] [Info] [enter] 1 vehicle=2 passenger=0
+[2026-11-06T09:44:35+0000] [Info] [enter] 2 vehicle=3 passenger=0
+[2026-11-06T09:44:44+0000] [Info] [cmd] /weather 0
+[2026-11-06T09:44:44+0000] [Info] [weather] mdD228727 set weather 0
+[2026-11-06T09:44:44+0000] [Info] [cmd] /wtime 12
+[2026-11-06T09:44:44+0000] [Info] [wtime] mdD228727 set world time 12
+[2026-11-06T09:44:44+0000] [Info] [cmd] /vcpeer
+[2026-11-06T09:44:45+0000] [Info] [cmd] /vcpeer
+[2026-11-06T09:44:46+0000] [Info] [cmd] /voinit
+[2026-11-06T09:44:46+0000] [Info] [voinit] player=1
+[2026-11-06T09:44:48+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:44:48+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:44:50+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:44:50+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:44:50+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:44:50+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:44:50+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:44:53+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:44:56+0000] [Info] [cmd] /resetw
+[2026-11-06T09:44:56+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:44:56+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:44:56+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:44:57+0000] [Info] [cmd] /vitals 100 20
+[2026-11-06T09:44:57+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=20.0
+[2026-11-06T09:44:58+0000] [Info] [cmd] /vcblock 1
+[2026-11-06T09:44:58+0000] [Info] [vcblock] player=2 blocked=1
+[2026-11-06T09:44:58+0000] [Info] [cmd] /vccheck md-moving-native-veto-0-before
+[2026-11-06T09:44:58+0000] [Info] [vccheck] player=0 tag=md-moving-native-veto-0-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.46655,-1655.12683,13.05331
+[2026-11-06T09:44:59+0000] [Info] [cmd] /vocheck md-moving-native-veto-0-driver-before
+[2026-11-06T09:44:59+0000] [Info] [vocheck] player=0 tag=md-moving-native-veto-0-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:45:01+0000] [Info] [cmd] /vocheck md-moving-native-veto-0-passenger-before
+[2026-11-06T09:45:01+0000] [Info] [vocheck] player=2 tag=md-moving-native-veto-0-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:45:26+0000] [Info] [cmd] /ocside 1
+[2026-11-06T09:45:26+0000] [Info] [ocside] player=1 side=1 requested=2450.00000,-1655.00000,13.30000 pos=2447.00000,-1647.00000,13.30000 angle=180.00000
+[2026-11-06T09:45:42+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:45:42+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:45:42+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T09:45:45+0000] [Info] [cmd] /vpheading
+[2026-11-06T09:45:45+0000] [Info] [vpcheck] player=0 tag=clear-road-heading180 vehicle=1 model=424 engine=-1 lights=-1 alarm=-1 doors=-1 bonnet=-1 boot=-1 objective=-1 state=1 seat=-1
+[2026-11-06T09:45:45+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:45:45+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:45:45+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:45:45+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:45:45+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:45:45+0000] [Info] [enter] 2 vehicle=1 passenger=1
+[2026-11-06T09:45:45+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:45:46+0000] [Info] [cmd] /resetw
+[2026-11-06T09:45:46+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:45:46+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:45:46+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:45:47+0000] [Info] [cmd] /vitals 100 20
+[2026-11-06T09:45:47+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=20.0
+[2026-11-06T09:45:48+0000] [Info] [cmd] /vcblock 1
+[2026-11-06T09:45:48+0000] [Info] [vcblock] player=2 blocked=1
+[2026-11-06T09:45:48+0000] [Info] [cmd] /vccheck md-moving-native-veto-1-before
+[2026-11-06T09:45:48+0000] [Info] [vccheck] player=0 tag=md-moving-native-veto-1-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.05541,-1654.99975,13.05520
+[2026-11-06T09:45:49+0000] [Info] [cmd] /vocheck md-moving-native-veto-1-driver-before
+[2026-11-06T09:45:49+0000] [Info] [vocheck] player=0 tag=md-moving-native-veto-1-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:45:49+0000] [Info] [cmd] /vocheck md-moving-native-veto-1-passenger-before
+[2026-11-06T09:45:49+0000] [Info] [vocheck] player=2 tag=md-moving-native-veto-1-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:45:54+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:45:54+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2449.61181,-1654.77111,13.22478 angle=213.22235
+[2026-11-06T09:47:27+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:47:27+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:47:27+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T09:47:27+0000] [Info] [cmd] /vproad
+[2026-11-06T09:47:27+0000] [Info] [vproad] player=0 vehicle=1 pos=2443.00000,-1660.00000,12.89999 angle=90.00000
+[2026-11-06T09:47:27+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:47:27+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:47:28+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:47:28+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:47:28+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:47:28+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:47:30+0000] [Info] [cmd] /resetw
+[2026-11-06T09:47:30+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:47:30+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:47:30+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:47:31+0000] [Info] [cmd] /vitals 100 20
+[2026-11-06T09:47:31+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=20.0
+[2026-11-06T09:47:31+0000] [Info] [cmd] /vcblock 1
+[2026-11-06T09:47:31+0000] [Info] [vcblock] player=2 blocked=1
+[2026-11-06T09:47:32+0000] [Info] [cmd] /vccheck md-moving-native-veto-2-before
+[2026-11-06T09:47:32+0000] [Info] [vccheck] player=0 tag=md-moving-native-veto-2-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.13085,-1660.00000,13.05578
+[2026-11-06T09:47:32+0000] [Info] [cmd] /vocheck md-moving-native-veto-2-driver-before
+[2026-11-06T09:47:32+0000] [Info] [vocheck] player=0 tag=md-moving-native-veto-2-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:47:34+0000] [Info] [cmd] /vocheck md-moving-native-veto-2-passenger-before
+[2026-11-06T09:47:34+0000] [Info] [vocheck] player=2 tag=md-moving-native-veto-2-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:49:43+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:49:43+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2436.42236,-1656.01379,13.29779 angle=100.06878
+[2026-11-06T09:49:51+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:49:51+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2436.00000,-1655.00000,13.30000 angle=270.00000
+[2026-11-06T09:49:52+0000] [Info] [hornkey] player=1 new=2 old=0 state=1 vehicle=0 seat=-1
+[2026-11-06T09:49:52+0000] [Info] [hornkey] player=1 new=0 old=2 state=1 vehicle=0 seat=-1
+[2026-11-06T09:50:05+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:50:05+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:50:05+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T09:50:06+0000] [Info] [cmd] /vproad
+[2026-11-06T09:50:06+0000] [Info] [vproad] player=0 vehicle=1 pos=2443.00000,-1660.00000,12.89999 angle=90.00000
+[2026-11-06T09:50:06+0000] [Info] [cmd] /vpheading
+[2026-11-06T09:50:06+0000] [Info] [vpcheck] player=0 tag=clear-road-heading180 vehicle=1 model=424 engine=-1 lights=-1 alarm=-1 doors=-1 bonnet=-1 boot=-1 objective=-1 state=1 seat=-1
+[2026-11-06T09:50:06+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:50:06+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:50:08+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:50:11+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:50:11+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:50:11+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:50:13+0000] [Info] [cmd] /resetw
+[2026-11-06T09:50:13+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:50:13+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:50:13+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:50:14+0000] [Info] [cmd] /vitals 100 20
+[2026-11-06T09:50:14+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=20.0
+[2026-11-06T09:50:14+0000] [Info] [cmd] /vcblock 1
+[2026-11-06T09:50:14+0000] [Info] [vcblock] player=2 blocked=1
+[2026-11-06T09:50:14+0000] [Info] [cmd] /vccheck md-moving-native-veto-3-before
+[2026-11-06T09:50:14+0000] [Info] [vccheck] player=0 tag=md-moving-native-veto-3-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.05566,-1659.94799,13.05570
+[2026-11-06T09:50:15+0000] [Info] [cmd] /vocheck md-moving-native-veto-3-driver-before
+[2026-11-06T09:50:15+0000] [Info] [vocheck] player=0 tag=md-moving-native-veto-3-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:50:16+0000] [Info] [cmd] /vocheck md-moving-native-veto-3-passenger-before
+[2026-11-06T09:50:16+0000] [Info] [vocheck] player=2 tag=md-moving-native-veto-3-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:50:41+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:50:41+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2436.00000,-1655.00000,13.30000 angle=270.00000
+[2026-11-06T09:54:32+0000] [Info] [cmd] /pmtrace
+[2026-11-06T09:54:32+0000] [Info] [pmcheck] player=0 tag=trace-start state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00246,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=0,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:32+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00246,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=1,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:32+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00245,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=11,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:32+0000] [Info] [cmd] /pmtrace
+[2026-11-06T09:54:32+0000] [Info] [pmcheck] player=2 tag=trace-start state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00245,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,0,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:32+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00245,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,1,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:32+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00245,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=21,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00244,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,11,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00244,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=31,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [cmd] /pmtrace
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=1 tag=trace-start state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,0 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,1 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00244,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,21,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00244,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=41,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,11 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [cmd] /pmcheck md-start-moving-native-veto-3
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=0 tag=md-start-moving-native-veto-3 state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00244,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=44,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00243,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,31,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00243,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=51,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:33+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,21 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00243,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,41,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:34+0000] [Info] [cmd] /pmcheck db-start-moving-native-veto-3
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=2 tag=db-start-moving-native-veto-3 state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00243,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,42,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00243,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=61,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,31 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00242,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=128 ud=0 lr=0 updates=0,51,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1659.94799,13.05570 car=2443.05541,-1659.94799,13.05570 quat=0.00242,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=71,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,41 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1659.95446,13.05569 car=2443.05541,-1659.95446,13.05569 quat=0.00241,-0.00404,0.01022,-0.99993 velocity=0.00000,-0.00348,-0.00119 keys=128 ud=0 lr=0 updates=0,61,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1660.00305,13.05574 car=2443.05541,-1660.00305,13.05574 quat=0.00238,-0.00405,0.00791,-0.99995 velocity=-0.00004,-0.01528,-0.00117 keys=8 ud=0 lr=0 updates=81,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:34+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,51 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1660.27978,13.05579 car=2443.05541,-1660.27978,13.05579 quat=0.00232,-0.00405,0.00868,-0.99995 velocity=-0.00013,-0.03292,-0.00126 keys=128 ud=0 lr=0 updates=0,71,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1660.41235,13.05572 car=2443.05541,-1660.41235,13.05572 quat=0.00233,-0.00404,0.01064,-0.99993 velocity=-0.00013,-0.03085,-0.00127 keys=0 ud=0 lr=0 updates=91,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,61 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1660.66906,13.05567 car=2443.05541,-1660.66906,13.05567 quat=0.00234,-0.00404,0.01186,-0.99991 velocity=-0.00010,-0.02569,-0.00122 keys=128 ud=0 lr=0 updates=0,81,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1660.82775,13.05567 car=2443.05541,-1660.82775,13.05567 quat=0.00234,-0.00404,0.01190,-0.99991 velocity=-0.00009,-0.02247,-0.00122 keys=0 ud=0 lr=0 updates=101,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,71 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:35+0000] [Info] [vcshot] player=2 weapon=29 type=1 hit=1 offset=0.05696,0.07189,0.73455
+[2026-11-06T09:54:35+0000] [Info] [dmg] give 2 to 1 amount=8.2 weapon=29 bodypart=9
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1660.96740,13.05568 car=2443.05541,-1660.96740,13.05568 quat=0.00235,-0.00404,0.01183,-0.99991 velocity=-0.00008,-0.01965,-0.00122 keys=132 ud=0 lr=0 updates=0,91,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.07495,13.05568 car=2443.05541,-1661.07495,13.05568 quat=0.00235,-0.00404,0.01176,-0.99991 velocity=-0.00007,-0.01748,-0.00122 keys=0 ud=0 lr=0 updates=111,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,81 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.27758,13.05568 car=2443.05541,-1661.27758,13.05568 quat=0.00235,-0.00404,0.01162,-0.99992 velocity=-0.00005,-0.01337,-0.00122 keys=132 ud=0 lr=0 updates=0,101,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=1
+[2026-11-06T09:54:35+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.33032,13.05568 car=2443.05541,-1661.33032,13.05568 quat=0.00235,-0.00404,0.01158,-0.99992 velocity=-0.00004,-0.01229,-0.00122 keys=0 ud=0 lr=0 updates=121,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,91 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.42407,13.05568 car=2443.05541,-1661.42407,13.05568 quat=0.00236,-0.00404,0.01151,-0.99992 velocity=-0.00003,-0.01039,-0.00122 keys=132 ud=0 lr=0 updates=0,111,0 health=100.00000 armour=0.00000 aimMode=53 weapon=29 ammo=0
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.47290,13.05569 car=2443.05541,-1661.47290,13.05569 quat=0.00236,-0.00404,0.01148,-0.99992 velocity=-0.00003,-0.00940,-0.00122 keys=0 ud=0 lr=0 updates=131,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,101 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.53833,13.05569 car=2443.05541,-1661.53833,13.05569 quat=0.00236,-0.00404,0.01143,-0.99992 velocity=-0.00002,-0.00808,-0.00122 keys=0 ud=0 lr=0 updates=0,121,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.58276,13.05569 car=2443.05541,-1661.58276,13.05569 quat=0.00236,-0.00404,0.01140,-0.99992 velocity=-0.00002,-0.00719,-0.00122 keys=0 ud=0 lr=0 updates=141,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,111 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.65209,13.05569 car=2443.05541,-1661.65209,13.05569 quat=0.00236,-0.00404,0.01135,-0.99992 velocity=-0.00001,-0.00578,-0.00122 keys=0 ud=0 lr=0 updates=0,131,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.67944,13.05569 car=2443.05541,-1661.67944,13.05569 quat=0.00236,-0.00404,0.01133,-0.99992 velocity=-0.00001,-0.00522,-0.00122 keys=0 ud=0 lr=0 updates=151,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:36+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,121 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.70825,13.05569 car=2443.05541,-1661.70825,13.05569 quat=0.00236,-0.00404,0.01131,-0.99992 velocity=-0.00000,-0.00464,-0.00122 keys=0 ud=0 lr=0 updates=0,141,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.70825,13.05569 car=2443.05541,-1661.70825,13.05569 quat=0.00236,-0.00404,0.01131,-0.99992 velocity=-0.00000,-0.00464,-0.00122 keys=0 ud=0 lr=0 updates=161,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,131 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.70825,13.05569 car=2443.05541,-1661.70825,13.05569 quat=0.00236,-0.00404,0.01131,-0.99992 velocity=-0.00000,-0.00464,-0.00122 keys=0 ud=0 lr=0 updates=0,151,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.70825,13.05569 car=2443.05541,-1661.70825,13.05569 quat=0.00236,-0.00404,0.01131,-0.99992 velocity=-0.00000,-0.00464,-0.00122 keys=0 ud=0 lr=0 updates=171,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,141 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.70825,13.05569 car=2443.05541,-1661.70825,13.05569 quat=0.00236,-0.00404,0.01131,-0.99992 velocity=-0.00000,-0.00464,-0.00122 keys=0 ud=0 lr=0 updates=0,161,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.70825,13.05569 car=2443.05541,-1661.70825,13.05569 quat=0.00236,-0.00404,0.01131,-0.99992 velocity=-0.00000,-0.00464,-0.00122 keys=0 ud=0 lr=0 updates=181,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:37+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,151 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.75903,13.05569 car=2443.05541,-1661.75903,13.05569 quat=0.00235,-0.00404,0.01127,-0.99992 velocity=-0.00000,-0.00361,-0.00122 keys=0 ud=0 lr=0 updates=0,171,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.78149,13.05569 car=2443.05541,-1661.78149,13.05569 quat=0.00235,-0.00404,0.01125,-0.99992 velocity=-0.00000,-0.00316,-0.00122 keys=0 ud=0 lr=0 updates=191,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,161 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.81176,13.05569 car=2443.05541,-1661.81176,13.05569 quat=0.00235,-0.00404,0.01123,-0.99992 velocity=0.00000,-0.00254,-0.00122 keys=0 ud=0 lr=0 updates=0,181,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.81372,13.05569 car=2443.05541,-1661.81372,13.05569 quat=0.00235,-0.00404,0.01123,-0.99992 velocity=0.00000,-0.00249,-0.00122 keys=0 ud=0 lr=0 updates=201,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,171 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.84399,13.05569 car=2443.05541,-1661.84399,13.05569 quat=0.00235,-0.00404,0.01121,-0.99992 velocity=0.00000,-0.00187,-0.00122 keys=0 ud=0 lr=0 updates=0,191,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.84692,13.05569 car=2443.05541,-1661.84692,13.05569 quat=0.00235,-0.00404,0.01121,-0.99992 velocity=0.00000,-0.00181,-0.00122 keys=0 ud=0 lr=0 updates=211,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,181 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.86743,13.05569 car=2443.05541,-1661.86743,13.05569 quat=0.00234,-0.00404,0.01119,-0.99992 velocity=0.00000,-0.00141,-0.00122 keys=0 ud=0 lr=0 updates=0,201,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:38+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.87329,13.05569 car=2443.05541,-1661.87329,13.05569 quat=0.00234,-0.00404,0.01119,-0.99992 velocity=0.00000,-0.00127,-0.00122 keys=0 ud=0 lr=0 updates=221,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,191 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.88305,13.05569 car=2443.05541,-1661.88305,13.05569 quat=0.00234,-0.00404,0.01118,-0.99992 velocity=0.00000,-0.00107,-0.00122 keys=0 ud=0 lr=0 updates=0,211,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.89086,13.05569 car=2443.05541,-1661.89086,13.05569 quat=0.00234,-0.00404,0.01118,-0.99992 velocity=0.00000,-0.00094,-0.00122 keys=0 ud=0 lr=0 updates=231,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,201 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.89819,13.05569 car=2443.05541,-1661.89819,13.05569 quat=0.00233,-0.00404,0.01117,-0.99992 velocity=0.00000,-0.00078,-0.00122 keys=0 ud=0 lr=0 updates=0,221,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=0 tag=received-sync state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.90112,13.05569 car=2443.05541,-1661.90112,13.05569 quat=0.00233,-0.00404,0.01117,-0.99992 velocity=0.00000,-0.00070,-0.00122 keys=0 ud=0 lr=0 updates=241,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,211 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.90698,13.05569 car=2443.05541,-1661.90698,13.05569 quat=0.00233,-0.00404,0.01116,-0.99992 velocity=0.00000,-0.00057,-0.00122 keys=0 ud=0 lr=0 updates=0,231,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:39+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,221 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:40+0000] [Info] [pmcheck] player=2 tag=received-sync state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.91577,13.05569 car=2443.05541,-1661.91577,13.05569 quat=0.00233,-0.00404,0.01116,-0.99992 velocity=0.00000,-0.00042,-0.00122 keys=0 ud=0 lr=0 updates=0,241,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:40+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,231 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:40+0000] [Info] [pmcheck] player=1 tag=received-sync state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,241 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:48+0000] [Info] [cmd] /pmcheck db-end-moving-native-veto-3
+[2026-11-06T09:54:48+0000] [Info] [pmcheck] player=2 tag=db-end-moving-native-veto-3 state=3 vehicle=1 seat=1 interior=0 pos=2443.05541,-1661.92651,13.05569 car=2443.05541,-1661.92651,13.05569 quat=0.00218,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=0,250,0 health=100.00000 armour=0.00000 aimMode=4 weapon=29 ammo=0
+[2026-11-06T09:54:49+0000] [Info] [cmd] /pmcheck md-end-moving-native-veto-3
+[2026-11-06T09:54:49+0000] [Info] [pmcheck] player=0 tag=md-end-moving-native-veto-3 state=2 vehicle=1 seat=0 interior=0 pos=2443.05541,-1661.92651,13.05569 car=2443.05541,-1661.92651,13.05569 quat=0.00217,-0.00404,0.01114,-0.99992 velocity=0.00001,0.00000,-0.00122 keys=0 ud=0 lr=0 updates=250,0,0 health=100.00000 armour=0.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:50+0000] [Info] [cmd] /vccheck md-moving-native-veto-3-after
+[2026-11-06T09:54:50+0000] [Info] [vccheck] player=0 tag=md-moving-native-veto-3-after state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.05541,-1661.92651,13.05569
+[2026-11-06T09:54:51+0000] [Info] [cmd] /vocheck md-moving-native-veto-3
+[2026-11-06T09:54:51+0000] [Info] [vocheck] player=1 tag=md-moving-native-veto-3 state=1 vehicle=0 seat=-1 vehicleHealth=0.00000 health=100.00000 armour=20.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:54:51+0000] [Info] [cmd] /pmcheck md-victim-moving-native-veto-3
+[2026-11-06T09:54:51+0000] [Info] [pmcheck] player=1 tag=md-victim-moving-native-veto-3 state=1 vehicle=0 seat=-1 interior=0 pos=2437.20727,-1661.09704,13.29007 car=0.00000,0.00000,0.00000 quat=0.00000,0.00000,0.00000,0.00000 velocity=0.00000,0.00000,0.00000 keys=0 ud=0 lr=0 updates=0,0,250 health=100.00000 armour=20.00000 aimMode=0 weapon=22 ammo=100
+[2026-11-06T09:54:52+0000] [Info] [cmd] /vocheck md-moving-native-veto-3-driver-after
+[2026-11-06T09:54:52+0000] [Info] [vocheck] player=0 tag=md-moving-native-veto-3-driver-after state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:54:53+0000] [Info] [cmd] /vocheck md-moving-native-veto-3-passenger-after
+[2026-11-06T09:54:53+0000] [Info] [vocheck] player=2 tag=md-moving-native-veto-3-passenger-after state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:54:57+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:54:57+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:54:57+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T09:54:57+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:54:57+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:54:58+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:54:58+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:54:58+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:54:58+0000] [Info] [enter] 2 vehicle=1 passenger=1
+[2026-11-06T09:54:58+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:54:59+0000] [Info] [cmd] /resetw
+[2026-11-06T09:54:59+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:55:00+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:55:00+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:55:01+0000] [Info] [cmd] /vitals 100 3
+[2026-11-06T09:55:01+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=3.0
+[2026-11-06T09:55:01+0000] [Info] [cmd] /vcblock 0
+[2026-11-06T09:55:01+0000] [Info] [vcblock] player=2 blocked=0
+[2026-11-06T09:55:02+0000] [Info] [cmd] /vccheck md-moving-accepted-ped-0-before
+[2026-11-06T09:55:02+0000] [Info] [vccheck] player=0 tag=md-moving-accepted-ped-0-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.05297,-1655.04565,13.05523
+[2026-11-06T09:55:03+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-0-driver-before
+[2026-11-06T09:55:03+0000] [Info] [vocheck] player=0 tag=md-moving-accepted-ped-0-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:55:04+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-0-passenger-before
+[2026-11-06T09:55:04+0000] [Info] [vocheck] player=2 tag=md-moving-accepted-ped-0-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:55:14+0000] [Info] [cmd] /ocside 1
+[2026-11-06T09:55:14+0000] [Info] [ocside] player=1 side=1 requested=2450.00000,-1655.00000,13.30000 pos=2437.20727,-1661.09704,13.29007 angle=135.31492
+[2026-11-06T09:55:55+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:55:55+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:55:55+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T09:55:55+0000] [Info] [cmd] /vpheading
+[2026-11-06T09:55:55+0000] [Info] [vpcheck] player=0 tag=clear-road-heading180 vehicle=1 model=424 engine=-1 lights=-1 alarm=-1 doors=-1 bonnet=-1 boot=-1 objective=-1 state=1 seat=-1
+[2026-11-06T09:55:56+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:55:56+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:55:56+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:55:57+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:55:57+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:55:57+0000] [Info] [enter] 2 vehicle=1 passenger=1
+[2026-11-06T09:55:57+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:55:58+0000] [Info] [cmd] /resetw
+[2026-11-06T09:55:58+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:55:58+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:55:58+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:56:00+0000] [Info] [cmd] /vitals 100 3
+[2026-11-06T09:56:00+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=3.0
+[2026-11-06T09:56:00+0000] [Info] [cmd] /vcblock 0
+[2026-11-06T09:56:00+0000] [Info] [vcblock] player=2 blocked=0
+[2026-11-06T09:56:01+0000] [Info] [cmd] /vccheck md-moving-accepted-ped-1-before
+[2026-11-06T09:56:01+0000] [Info] [vccheck] player=0 tag=md-moving-accepted-ped-1-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.05541,-1654.99975,13.05519
+[2026-11-06T09:56:02+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-1-driver-before
+[2026-11-06T09:56:02+0000] [Info] [vocheck] player=0 tag=md-moving-accepted-ped-1-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:56:02+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-1-passenger-before
+[2026-11-06T09:56:02+0000] [Info] [vocheck] player=2 tag=md-moving-accepted-ped-1-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:56:15+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:56:15+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2449.36767,-1654.68713,13.22468 angle=73.14047
+[2026-11-06T09:56:47+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:56:47+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:56:47+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T09:56:49+0000] [Info] [cmd] /vproad
+[2026-11-06T09:56:49+0000] [Info] [vproad] player=0 vehicle=1 pos=2443.00000,-1660.00000,12.89999 angle=90.00000
+[2026-11-06T09:56:49+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:56:49+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:56:49+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:56:50+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:56:50+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:56:50+0000] [Info] [enter] 2 vehicle=1 passenger=1
+[2026-11-06T09:56:50+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:56:51+0000] [Info] [cmd] /resetw
+[2026-11-06T09:56:51+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:56:52+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:56:52+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:56:54+0000] [Info] [cmd] /vitals 100 3
+[2026-11-06T09:56:54+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=3.0
+[2026-11-06T09:56:54+0000] [Info] [cmd] /vcblock 0
+[2026-11-06T09:56:54+0000] [Info] [vcblock] player=2 blocked=0
+[2026-11-06T09:56:55+0000] [Info] [cmd] /vccheck md-moving-accepted-ped-2-before
+[2026-11-06T09:56:55+0000] [Info] [vccheck] player=0 tag=md-moving-accepted-ped-2-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.25292,-1660.00000,13.05515
+[2026-11-06T09:56:56+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-2-driver-before
+[2026-11-06T09:56:56+0000] [Info] [vocheck] player=0 tag=md-moving-accepted-ped-2-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:56:56+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-2-passenger-before
+[2026-11-06T09:56:56+0000] [Info] [vocheck] player=2 tag=md-moving-accepted-ped-2-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:57:45+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:57:45+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2436.00000,-1655.00000,13.30000 angle=270.00000
+[2026-11-06T09:57:53+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:57:53+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2436.00000,-1655.00000,13.30000 angle=270.00000
+[2026-11-06T09:57:54+0000] [Info] [hornkey] player=1 new=2 old=0 state=1 vehicle=0 seat=-1
+[2026-11-06T09:57:54+0000] [Info] [hornkey] player=1 new=0 old=2 state=1 vehicle=0 seat=-1
+[2026-11-06T09:58:23+0000] [Info] [cmd] /vcsetupopen
+[2026-11-06T09:58:23+0000] [Info] [vcsetup] player=0 vehicle=1 model=424
+[2026-11-06T09:58:23+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T09:58:25+0000] [Info] [cmd] /vproad
+[2026-11-06T09:58:25+0000] [Info] [vproad] player=0 vehicle=1 pos=2443.00000,-1660.00000,12.89999 angle=90.00000
+[2026-11-06T09:58:26+0000] [Info] [cmd] /vpheading
+[2026-11-06T09:58:26+0000] [Info] [vpcheck] player=0 tag=clear-road-heading180 vehicle=1 model=424 engine=-1 lights=-1 alarm=-1 doors=-1 bonnet=-1 boot=-1 objective=-1 state=1 seat=-1
+[2026-11-06T09:58:27+0000] [Info] [cmd] /vcdriver 0
+[2026-11-06T09:58:27+0000] [Info] [vcdriver] player=0 owner=0 vehicle=1
+[2026-11-06T09:58:27+0000] [Info] [enter] 0 vehicle=1 passenger=0
+[2026-11-06T09:58:28+0000] [Info] [cmd] /vopass 0
+[2026-11-06T09:58:28+0000] [Info] [vopass] player=2 owner=0 vehicle=1 seat=1
+[2026-11-06T09:58:28+0000] [Info] [pstate] 2 passenger (from 1)
+[2026-11-06T09:58:29+0000] [Info] [cmd] /resetw
+[2026-11-06T09:58:29+0000] [Info] [rpc] resetw mdP228727
+[2026-11-06T09:58:30+0000] [Info] [cmd] /erwep 29 1
+[2026-11-06T09:58:30+0000] [Info] [rpc] erwep mdP228727 weapon=29 ammo=1
+[2026-11-06T09:58:31+0000] [Info] [cmd] /vitals 100 3
+[2026-11-06T09:58:31+0000] [Info] [rpc] vitals mdV228727 health=100.0 armour=3.0
+[2026-11-06T09:58:32+0000] [Info] [cmd] /vcblock 0
+[2026-11-06T09:58:32+0000] [Info] [vcblock] player=2 blocked=0
+[2026-11-06T09:58:33+0000] [Info] [cmd] /vccheck md-moving-accepted-ped-3-before
+[2026-11-06T09:58:33+0000] [Info] [vccheck] player=0 tag=md-moving-accepted-ped-3-before state=2 vehicle=1 health=1000.00000 playerHealth=100.00000 pos=2443.05566,-1659.94799,13.05570
+[2026-11-06T09:58:34+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-3-driver-before
+[2026-11-06T09:58:34+0000] [Info] [vocheck] player=0 tag=md-moving-accepted-ped-3-driver-before state=2 vehicle=1 seat=0 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:58:35+0000] [Info] [cmd] /vocheck md-moving-accepted-ped-3-passenger-before
+[2026-11-06T09:58:35+0000] [Info] [vocheck] player=2 tag=md-moving-accepted-ped-3-passenger-before state=3 vehicle=1 seat=1 vehicleHealth=1000.00000 health=100.00000 armour=0.00000 deaths=0 cause=0 killer=65535
+[2026-11-06T09:58:53+0000] [Info] [cmd] /ocside 0
+[2026-11-06T09:58:53+0000] [Info] [ocside] player=1 side=0 requested=2436.00000,-1655.00000,13.30000 pos=2436.00000,-1655.00000,13.30000 angle=270.00000
+[2026-11-06T10:01:41+0000] [Info] [cmd] /weather 18
+[2026-11-06T10:01:41+0000] [Info] [weather] mdD228727 set weather 18
+[2026-11-06T10:01:42+0000] [Info] [cmd] /wtime 20
+[2026-11-06T10:01:42+0000] [Info] [wtime] mdD228727 set world time 20
+[2026-11-06T10:01:55+0000] [Info] [cmd] /unfreeze
+[2026-11-06T10:01:55+0000] [Info] [rpc] unfreeze mdV228727
+[2026-11-06T10:02:04+0000] [Info] [cmd] /playclear
+[2026-11-06T10:02:06+0000] [Info] [cmd] /voclear
+[2026-11-06T10:02:08+0000] [Info] [part] mdV228727 has left the server (1:1)
+[2026-11-06T10:02:08+0000] [Info] [cmd] /unfreeze
+[2026-11-06T10:02:08+0000] [Info] [rpc] unfreeze mdP228727
+[2026-11-06T10:02:10+0000] [Info] [cmd] /playclear
+[2026-11-06T10:02:10+0000] [Info] [pstate] 2 passenger -> 1
+[2026-11-06T10:02:11+0000] [Info] [cmd] /voclear
+[2026-11-06T10:02:13+0000] [Info] [part] mdP228727 has left the server (2:1)
+[2026-11-06T10:02:13+0000] [Info] [cmd] /unfreeze
+[2026-11-06T10:02:13+0000] [Info] [rpc] unfreeze mdD228727
+[2026-11-06T10:02:14+0000] [Info] [cmd] /playclear
+[2026-11-06T10:02:15+0000] [Info] [cmd] /voclear
+[2026-11-06T10:02:16+0000] [Info] [part] mdD228727 has left the server (0:1)

@@ -1,0 +1,149 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "a8e9493a6de73828ca86ecd9f09c3fb178dfc99a31c3a76f3e36f3275882acba",
+      "bytes": 5880
+    },
+    {
+      "path": "baseline-dom-test.ts.txt",
+      "sha256": "ff38c90e38f44948d4830347dbbb30450299a63dd017f6aa59c340d0dc4c2353",
+      "bytes": 6162
+    },
+    {
+      "path": "baseline-lint.log",
+      "sha256": "cd67413dc231b6e5a354d7585ac00134757cfea4b6977bf6b4a147930b4b8db1",
+      "bytes": 2728
+    },
+    {
+      "path": "baseline-red.log",
+      "sha256": "753ba14fcf192686ab3eb38dd8dc975582e23678aa6abde30bb74711d4896593",
+      "bytes": 22202
+    },
+    {
+      "path": "build.log",
+      "sha256": "c9c95c93127bc9467a08dfaef73e7de75c901575ab83821a97bd344113a8de4a",
+      "bytes": 3169
+    },
+    {
+      "path": "candidate-manifest.json",
+      "sha256": "67809bfa5b0801180608abf62289834bbdd7d37fd3e395f3e780c7cc9693e8c1",
+      "bytes": 2403
+    },
+    {
+      "path": "candidate-source/apps/web/src/ui/colored-text.tsx",
+      "sha256": "9828e0aab5de80ea0ae0271aded681960798296df1eec9dddd405c09a5becd91",
+      "bytes": 847
+    },
+    {
+      "path": "candidate-source/apps/web/src/ui/embedded-colors.test.ts",
+      "sha256": "71ae3b8aa6e6f358174962fa8b16e8fe63773dceb6f43f7f7d081af22a5b6aa7",
+      "bytes": 6500
+    },
+    {
+      "path": "candidate-source/apps/web/src/ui/hud/dialog-panel.tsx",
+      "sha256": "ba3532e1eaa9de9bf4875a17cd6e906ac31958e5fb3c97d5d88e70197e0453fc",
+      "bytes": 7610
+    },
+    {
+      "path": "candidate-source/apps/web/src/ui/mp/multiplayer-panel.tsx",
+      "sha256": "296e2c8c6e71f0deb52b78ee7ad65d2e6108f842b65b8b0f3fa2f36f4fff1191",
+      "bytes": 9305
+    },
+    {
+      "path": "candidate-source/packages/game/src/plugins/mp/dialog-ui.test.ts",
+      "sha256": "8286c1eecd8ea62bb8b633f20bdf44886e8495237e4980011185099dd65399ad",
+      "bytes": 7190
+    },
+    {
+      "path": "candidate-source/packages/game/src/plugins/mp/dialog-ui.ts",
+      "sha256": "e187b2f20029f307f2ac6247fa37e674a3d94b2a8f47ea2fe9c535617bdb73e1",
+      "bytes": 6627
+    },
+    {
+      "path": "candidate-source/packages/game/src/textdraws/color-embedding.test.ts",
+      "sha256": "d6b29f760488408d28ba22db485fa1645d4507be2e3a71dcd562a5f5d2d63620",
+      "bytes": 2766
+    },
+    {
+      "path": "candidate-source/packages/game/src/textdraws/color-embedding.ts",
+      "sha256": "a9c0c663f236928ba1cbc2391ce64cf1fc51f511f501260f5131e6163d18c802",
+      "bytes": 1685
+    },
+    {
+      "path": "candidate-source/packages/game/src/textdraws/textdraw-model.ts",
+      "sha256": "75ad0abc4cf0baa907f9bc660f91b92b757b67d7bc6ef1815694aee24988b706",
+      "bytes": 10476
+    },
+    {
+      "path": "candidate.patch",
+      "sha256": "3b7fe9678f333c0b5162b6f99f3674f25e3b28a9e9a3b80670cf2041bdbba831",
+      "bytes": 20193
+    },
+    {
+      "path": "checks.json",
+      "sha256": "6370c77be11f3e060ac7792f52296d7d1f4e11a3655cead0c24a8927eee23abd",
+      "bytes": 2092
+    },
+    {
+      "path": "first-green.log",
+      "sha256": "263315c959b00a27cd865cb162160fc04f2a22cd849518233ae114b791bf6afe",
+      "bytes": 436
+    },
+    {
+      "path": "first-lint.log",
+      "sha256": "70f3795e490c96c2d78fb4f52e05d8ed6644317370216fb29bba2c38b9223a38",
+      "bytes": 15808
+    },
+    {
+      "path": "focused-tests.log",
+      "sha256": "437731214c1056d2793a6d9844d0264cb9320def438ac99347d86145ede3eaaf",
+      "bytes": 13607
+    },
+    {
+      "path": "format-lint.log",
+      "sha256": "5e6a694041b49fd92c54e2fda91e0ae15dfef16f034a74166a21272ae4b76ce3",
+      "bytes": 3366
+    },
+    {
+      "path": "format.log",
+      "sha256": "f3b04d7b97880053dff727a5df950de6f3c9bb0a4d3c7f26b4842ff5c6a2cf88",
+      "bytes": 190
+    },
+    {
+      "path": "lint.log",
+      "sha256": "4b96978b21b737d423745c4921654ac2f7e6459398e0c8c0258b608fc031ef46",
+      "bytes": 4007
+    },
+    {
+      "path": "scoped-lint.log",
+      "sha256": "f16a35068b09d78b0de38022e18f18bde2d7013888602004d10024b408162d6d",
+      "bytes": 3336
+    },
+    {
+      "path": "source-comparison.json",
+      "sha256": "72abdec6a5d534f8c2038c7b9241e6a5b8f546798417c4f506e8278ecabbfc59",
+      "bytes": 665
+    },
+    {
+      "path": "source-excerpts.txt",
+      "sha256": "3c8ebaf66cd169be5e15d727e00ead555ccdd6d9ee5a486034fbd6826667efe7",
+      "bytes": 6766
+    },
+    {
+      "path": "source-provenance.json",
+      "sha256": "aa080194c8144ff61cc38877b0e7877362a251c940fe0d6e05760dea1f4db8dc",
+      "bytes": 1553
+    },
+    {
+      "path": "stage-path.txt",
+      "sha256": "ec3cb050bd6ec4180ff2ddd398a4b82a640fb85ae3f2f97a0296ed2724c305df",
+      "bytes": 69
+    },
+    {
+      "path": "typecheck.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

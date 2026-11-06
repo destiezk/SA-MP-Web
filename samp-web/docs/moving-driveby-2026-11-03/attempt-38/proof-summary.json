@@ -1,0 +1,2237 @@
+{
+ "startedAt": "2026-11-06T09:43:46.098Z",
+ "scope": "PREPARED short straight real W/release/coast, three-client fixed-side MP5 only; no sustained/full steering/freeaim acceptance.",
+ "approved": {
+  "ready": true,
+  "approvalPath": "/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/approval-reviewed-23.json",
+  "files": 922
+ },
+ "commands": [
+  {
+   "who": "driver",
+   "text": "/weather 0",
+   "at": "2026-11-06T09:44:44.405Z"
+  },
+  {
+   "who": "driver",
+   "text": "/wtime 12",
+   "at": "2026-11-06T09:44:44.680Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcpeer",
+   "at": "2026-11-06T09:44:44.975Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vcpeer",
+   "at": "2026-11-06T09:44:45.331Z"
+  },
+  {
+   "who": "victim",
+   "text": "/voinit",
+   "at": "2026-11-06T09:44:46.496Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:44:48.462Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:44:50.099Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:44:50.340Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:44:56.026Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:44:56.440Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 20",
+   "at": "2026-11-06T09:44:57.965Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 1",
+   "at": "2026-11-06T09:44:58.239Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-native-veto-0-before",
+   "at": "2026-11-06T09:44:58.657Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-native-veto-0-driver-before",
+   "at": "2026-11-06T09:44:59.605Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-native-veto-0-passenger-before",
+   "at": "2026-11-06T09:45:01.388Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 1",
+   "at": "2026-11-06T09:45:26.991Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:45:42.708Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vpheading",
+   "at": "2026-11-06T09:45:45.219Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:45:45.488Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:45:45.711Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:45:46.644Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:45:46.872Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 20",
+   "at": "2026-11-06T09:45:47.966Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 1",
+   "at": "2026-11-06T09:45:48.345Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-native-veto-1-before",
+   "at": "2026-11-06T09:45:48.621Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-native-veto-1-driver-before",
+   "at": "2026-11-06T09:45:49.535Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-native-veto-1-passenger-before",
+   "at": "2026-11-06T09:45:49.986Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:45:54.858Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:47:27.363Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vproad",
+   "at": "2026-11-06T09:47:27.625Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:47:27.909Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:47:28.226Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:47:30.124Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:47:30.444Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 20",
+   "at": "2026-11-06T09:47:31.481Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 1",
+   "at": "2026-11-06T09:47:31.912Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-native-veto-2-before",
+   "at": "2026-11-06T09:47:32.268Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-native-veto-2-driver-before",
+   "at": "2026-11-06T09:47:32.965Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-native-veto-2-passenger-before",
+   "at": "2026-11-06T09:47:34.663Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:49:43.730Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:49:51.968Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:50:05.953Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vproad",
+   "at": "2026-11-06T09:50:06.232Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vpheading",
+   "at": "2026-11-06T09:50:06.522Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:50:06.756Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:50:11.473Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:50:13.066Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:50:13.343Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 20",
+   "at": "2026-11-06T09:50:14.397Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 1",
+   "at": "2026-11-06T09:50:14.731Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-native-veto-3-before",
+   "at": "2026-11-06T09:50:15.013Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-native-veto-3-driver-before",
+   "at": "2026-11-06T09:50:15.794Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-native-veto-3-passenger-before",
+   "at": "2026-11-06T09:50:16.325Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:50:41.042Z"
+  },
+  {
+   "who": "driver",
+   "text": "/pmtrace",
+   "at": "2026-11-06T09:54:32.367Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/pmtrace",
+   "at": "2026-11-06T09:54:32.911Z"
+  },
+  {
+   "who": "victim",
+   "text": "/pmtrace",
+   "at": "2026-11-06T09:54:33.312Z"
+  },
+  {
+   "who": "driver",
+   "text": "/pmcheck md-start-moving-native-veto-3",
+   "at": "2026-11-06T09:54:33.700Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/pmcheck db-start-moving-native-veto-3",
+   "at": "2026-11-06T09:54:34.171Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/pmcheck db-end-moving-native-veto-3",
+   "at": "2026-11-06T09:54:48.557Z"
+  },
+  {
+   "who": "driver",
+   "text": "/pmcheck md-end-moving-native-veto-3",
+   "at": "2026-11-06T09:54:49.669Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-native-veto-3-after",
+   "at": "2026-11-06T09:54:50.380Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vocheck md-moving-native-veto-3",
+   "at": "2026-11-06T09:54:51.078Z"
+  },
+  {
+   "who": "victim",
+   "text": "/pmcheck md-victim-moving-native-veto-3",
+   "at": "2026-11-06T09:54:51.794Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-native-veto-3-driver-after",
+   "at": "2026-11-06T09:54:52.488Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-native-veto-3-passenger-after",
+   "at": "2026-11-06T09:54:53.191Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:54:57.215Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:54:57.787Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:54:58.828Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:54:59.440Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:55:00.013Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 3",
+   "at": "2026-11-06T09:55:01.308Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 0",
+   "at": "2026-11-06T09:55:01.904Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-accepted-ped-0-before",
+   "at": "2026-11-06T09:55:02.550Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-accepted-ped-0-driver-before",
+   "at": "2026-11-06T09:55:03.251Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-accepted-ped-0-passenger-before",
+   "at": "2026-11-06T09:55:04.032Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 1",
+   "at": "2026-11-06T09:55:14.846Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:55:55.140Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vpheading",
+   "at": "2026-11-06T09:55:55.731Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:55:56.783Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:55:57.353Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:55:58.045Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:55:58.763Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 3",
+   "at": "2026-11-06T09:56:00.128Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 0",
+   "at": "2026-11-06T09:56:00.708Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-accepted-ped-1-before",
+   "at": "2026-11-06T09:56:01.402Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-accepted-ped-1-driver-before",
+   "at": "2026-11-06T09:56:02.116Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-accepted-ped-1-passenger-before",
+   "at": "2026-11-06T09:56:02.814Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:56:15.707Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:56:47.921Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vproad",
+   "at": "2026-11-06T09:56:49.055Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:56:49.765Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:56:50.404Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:56:51.703Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:56:52.473Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 3",
+   "at": "2026-11-06T09:56:54.093Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 0",
+   "at": "2026-11-06T09:56:54.765Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-accepted-ped-2-before",
+   "at": "2026-11-06T09:56:55.425Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-accepted-ped-2-driver-before",
+   "at": "2026-11-06T09:56:56.170Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-accepted-ped-2-passenger-before",
+   "at": "2026-11-06T09:56:56.926Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:57:45.083Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:57:53.935Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcsetupopen",
+   "at": "2026-11-06T09:58:23.781Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vproad",
+   "at": "2026-11-06T09:58:25.484Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vpheading",
+   "at": "2026-11-06T09:58:26.556Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vcdriver 0",
+   "at": "2026-11-06T09:58:27.464Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vopass 0",
+   "at": "2026-11-06T09:58:28.303Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/resetw",
+   "at": "2026-11-06T09:58:29.402Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/erwep 29 1",
+   "at": "2026-11-06T09:58:30.142Z"
+  },
+  {
+   "who": "victim",
+   "text": "/vitals 100 3",
+   "at": "2026-11-06T09:58:31.804Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vcblock 0",
+   "at": "2026-11-06T09:58:32.621Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vccheck md-moving-accepted-ped-3-before",
+   "at": "2026-11-06T09:58:33.816Z"
+  },
+  {
+   "who": "driver",
+   "text": "/vocheck md-moving-accepted-ped-3-driver-before",
+   "at": "2026-11-06T09:58:34.731Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/vocheck md-moving-accepted-ped-3-passenger-before",
+   "at": "2026-11-06T09:58:35.604Z"
+  },
+  {
+   "who": "victim",
+   "text": "/ocside 0",
+   "at": "2026-11-06T09:58:53.617Z"
+  },
+  {
+   "who": "driver",
+   "text": "/weather 18",
+   "at": "2026-11-06T10:01:41.079Z"
+  },
+  {
+   "who": "driver",
+   "text": "/wtime 20",
+   "at": "2026-11-06T10:01:42.502Z"
+  },
+  {
+   "who": "victim",
+   "text": "/unfreeze",
+   "at": "2026-11-06T10:01:55.468Z"
+  },
+  {
+   "who": "victim",
+   "text": "/playclear",
+   "at": "2026-11-06T10:02:04.348Z"
+  },
+  {
+   "who": "victim",
+   "text": "/voclear",
+   "at": "2026-11-06T10:02:06.290Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/unfreeze",
+   "at": "2026-11-06T10:02:08.326Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/playclear",
+   "at": "2026-11-06T10:02:10.067Z"
+  },
+  {
+   "who": "passenger",
+   "text": "/voclear",
+   "at": "2026-11-06T10:02:11.369Z"
+  },
+  {
+   "who": "driver",
+   "text": "/unfreeze",
+   "at": "2026-11-06T10:02:13.274Z"
+  },
+  {
+   "who": "driver",
+   "text": "/playclear",
+   "at": "2026-11-06T10:02:14.274Z"
+  },
+  {
+   "who": "driver",
+   "text": "/voclear",
+   "at": "2026-11-06T10:02:15.072Z"
+  }
+ ],
+ "misses": [],
+ "native": [
+  {
+   "tag": "moving-native-veto-3",
+   "rows": [
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1659.94799,
+      13.0557
+     ],
+     "car": [
+      2443.05541,
+      -1659.94799,
+      13.0557
+     ],
+     "velocity": [
+      1e-05,
+      0,
+      -0.00122
+     ],
+     "keys": 128,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 51,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 53,
+     "weapon": 29,
+     "ammo": 1
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1659.95446,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1659.95446,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00348,
+      -0.00119
+     ],
+     "keys": 128,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 61,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 53,
+     "weapon": 29,
+     "ammo": 1
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1660.27978,
+      13.05579
+     ],
+     "car": [
+      2443.05541,
+      -1660.27978,
+      13.05579
+     ],
+     "velocity": [
+      -0.00013,
+      -0.03292,
+      -0.00126
+     ],
+     "keys": 128,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 71,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 53,
+     "weapon": 29,
+     "ammo": 1
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1660.66906,
+      13.05567
+     ],
+     "car": [
+      2443.05541,
+      -1660.66906,
+      13.05567
+     ],
+     "velocity": [
+      -0.0001,
+      -0.02569,
+      -0.00122
+     ],
+     "keys": 128,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 81,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 53,
+     "weapon": 29,
+     "ammo": 1
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1660.9674,
+      13.05568
+     ],
+     "car": [
+      2443.05541,
+      -1660.9674,
+      13.05568
+     ],
+     "velocity": [
+      -8e-05,
+      -0.01965,
+      -0.00122
+     ],
+     "keys": 132,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 91,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 53,
+     "weapon": 29,
+     "ammo": 1
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.27758,
+      13.05568
+     ],
+     "car": [
+      2443.05541,
+      -1661.27758,
+      13.05568
+     ],
+     "velocity": [
+      -5e-05,
+      -0.01337,
+      -0.00122
+     ],
+     "keys": 132,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 101,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 53,
+     "weapon": 29,
+     "ammo": 1
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.42407,
+      13.05568
+     ],
+     "car": [
+      2443.05541,
+      -1661.42407,
+      13.05568
+     ],
+     "velocity": [
+      -3e-05,
+      -0.01039,
+      -0.00122
+     ],
+     "keys": 132,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 111,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 53,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.53833,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.53833,
+      13.05569
+     ],
+     "velocity": [
+      -2e-05,
+      -0.00808,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 121,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.65209,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.65209,
+      13.05569
+     ],
+     "velocity": [
+      -1e-05,
+      -0.00578,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 131,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.70825,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.70825,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00464,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 141,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.70825,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.70825,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00464,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 151,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.70825,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.70825,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00464,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 161,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.75903,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.75903,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00361,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 171,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.81176,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.81176,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00254,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 181,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.84399,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.84399,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00187,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 191,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.86743,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.86743,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00141,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 201,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.88305,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.88305,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00107,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 211,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.89819,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.89819,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00078,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 221,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.90698,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.90698,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00057,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 231,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "received-sync",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.91577,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.91577,
+      13.05569
+     ],
+     "velocity": [
+      0,
+      -0.00042,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 241,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    },
+    {
+     "playerId": 2,
+     "tag": "db-end-moving-native-veto-3",
+     "state": 3,
+     "vehicleId": 1,
+     "seat": 1,
+     "position": [
+      2443.05541,
+      -1661.92651,
+      13.05569
+     ],
+     "car": [
+      2443.05541,
+      -1661.92651,
+      13.05569
+     ],
+     "velocity": [
+      1e-05,
+      0,
+      -0.00122
+     ],
+     "keys": 0,
+     "upDown": 0,
+     "leftRight": 0,
+     "driverUpdates": 0,
+     "passengerUpdates": 250,
+     "footUpdates": 0,
+     "health": 100,
+     "armour": 0,
+     "aimMode": 4,
+     "weapon": 29,
+     "ammo": 0
+    }
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "tag": "moving-native-veto-3",
+   "completed": true
+  }
+ ],
+ "screenshots": [
+  "unsupported-native-barrel-geometry-driver.png",
+  "unsupported-native-barrel-geometry-passenger.png",
+  "unsupported-native-barrel-geometry-victim.png",
+  "moving-native-veto-3-accepted-driver.png",
+  "moving-native-veto-3-accepted-passenger.png",
+  "moving-native-veto-3-accepted-victim.png",
+  "unsupported-native-barrel-geometry-driver.png",
+  "unsupported-native-barrel-geometry-passenger.png",
+  "unsupported-native-barrel-geometry-victim.png"
+ ],
+ "errors": [],
+ "ownedBrowserPid": 81044,
+ "browserLifecycle": [
+  {
+   "type": "boot-complete",
+   "at": 1793958264148,
+   "name": "driver"
+  },
+  {
+   "type": "boot-complete",
+   "at": 1793958270115,
+   "name": "victim"
+  },
+  {
+   "type": "boot-complete",
+   "at": 1793958272449,
+   "name": "passenger"
+  },
+  {
+   "type": "page-close",
+   "at": 1793959337129,
+   "name": "victim"
+  },
+  {
+   "type": "page-close",
+   "at": 1793959337679,
+   "name": "passenger"
+  },
+  {
+   "type": "process-exit",
+   "at": 1793959338202,
+   "code": 0,
+   "signal": null
+  },
+  {
+   "type": "page-close",
+   "at": 1793959339557,
+   "name": "driver"
+  },
+  {
+   "type": "cdp-disconnected",
+   "at": 1793959340063
+  }
+ ],
+ "launchCommand": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser --headless=new --remote-debugging-port=0 --no-first-run --no-default-browser-check --no-sandbox --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows --window-size=1280,900 --user-data-dir=/var/folders/tb/pdk8ljy13ynfmhlww4x8gfjc0000gn/T/samp-moving-driveby-1oekl6 about:blank",
+ "driverId": 0,
+ "passengerId": 2,
+ "victimId": 1,
+ "vehicleId": 1,
+ "clockCalibrations": [
+  {
+   "tag": "moving-native-veto-3",
+   "at": 1793958872108,
+   "samples": [
+    [
+     {
+      "epoch": 1793958872069.2,
+      "perf": 643329.7000000179,
+      "timeOrigin": 1793958228739.5,
+      "wallMs": 1793958872071
+     },
+     {
+      "epoch": 1793958872069.2,
+      "perf": 643329.7000000179,
+      "timeOrigin": 1793958228739.5,
+      "wallMs": 1793958872071
+     },
+     {
+      "epoch": 1793958872069.2,
+      "perf": 643329.7000000179,
+      "timeOrigin": 1793958228739.5,
+      "wallMs": 1793958872071
+     },
+     {
+      "epoch": 1793958872069.2,
+      "perf": 643329.7000000179,
+      "timeOrigin": 1793958228739.5,
+      "wallMs": 1793958872071
+     },
+     {
+      "epoch": 1793958872069.2,
+      "perf": 643329.7000000179,
+      "timeOrigin": 1793958228739.5,
+      "wallMs": 1793958872071
+     }
+    ],
+    [
+     {
+      "epoch": 1793958872064.9,
+      "perf": 643314.1999999881,
+      "timeOrigin": 1793958228750.7,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872064.9,
+      "perf": 643314.1999999881,
+      "timeOrigin": 1793958228750.7,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872064.9,
+      "perf": 643314.1999999881,
+      "timeOrigin": 1793958228750.7,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872065,
+      "perf": 643314.2999999821,
+      "timeOrigin": 1793958228750.7,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872065,
+      "perf": 643314.2999999821,
+      "timeOrigin": 1793958228750.7,
+      "wallMs": 1793958872066
+     }
+    ],
+    [
+     {
+      "epoch": 1793958872065,
+      "perf": 643310.1999999881,
+      "timeOrigin": 1793958228754.8,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872065,
+      "perf": 643310.1999999881,
+      "timeOrigin": 1793958228754.8,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872065,
+      "perf": 643310.1999999881,
+      "timeOrigin": 1793958228754.8,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872065,
+      "perf": 643310.1999999881,
+      "timeOrigin": 1793958228754.8,
+      "wallMs": 1793958872066
+     },
+     {
+      "epoch": 1793958872065,
+      "perf": 643310.1999999881,
+      "timeOrigin": 1793958228754.8,
+      "wallMs": 1793958872066
+     }
+    ]
+   ],
+   "reference": 1.10009765625
+  }
+ ],
+ "wTraces": [
+  {
+   "tag": "moving-native-veto-3",
+   "start": {
+    "epoch": 1793958874623.1,
+    "perf": 645883.6000000238,
+    "timeOrigin": 1793958228739.5,
+    "input": {
+     "available": true,
+     "focused": true,
+     "hidden": false
+    },
+    "active": {
+     "authoredCollision": true,
+     "bikeHandling": null,
+     "boatHandling": null,
+     "body": 3.6073928450807e-311,
+     "aircraft": null,
+     "aircraftDamage": null,
+     "angularVelocity": [
+      -1.4218021533451974e-06,
+      -7.987561730260495e-06,
+      3.2442621886730194e-05
+     ],
+     "bodyContacts": [],
+     "dynamics": null,
+     "externallyDriven": false,
+     "groundedWheels": 4,
+     "handling": {
+      "collisionDamageMultiplier": 0.4,
+      "brakeDecel": 6,
+      "centerOfMass": [
+       0,
+       -0.1,
+       -0.1
+      ],
+      "dragMultiplier": 4,
+      "engineAccel": 30,
+      "mass": 1200,
+      "maxVelocity": 170,
+      "percentSubmerged": 80,
+      "steeringLock": 35,
+      "suspensionLowerLimit": -0.15,
+      "suspensionUpperLimit": 0.2,
+      "tractionMultiplier": 0.75,
+      "turnMass": 2000
+     },
+     "kind": "car",
+     "model": "bfinject",
+     "passenger": false,
+     "pedals": null,
+     "position": [
+      2443.055419921875,
+      -1659.947998046875,
+      13.055703163146973
+     ],
+     "physicsSteps": 33969,
+     "quaternion": [
+      0.004043081775307655,
+      -0.01114611141383648,
+      0.9999268054962158,
+      0.0024249611888080835
+     ],
+     "riderPoseDuration": 0.03333333507180214,
+     "ridingClip": "car_sit",
+     "seated": true,
+     "vehicleId": 1,
+     "velocity": [
+      0.0005914551438763738,
+      0.00023559168039355427,
+      -0.061246950179338455
+     ],
+     "waterHeight": null,
+     "waterSurface": null,
+     "wheelCount": 4,
+     "wheels": [
+      {
+       "connection": [
+        -0.9980000257492065,
+        1.0897016525268555,
+        -0.2772262990474701
+       ],
+       "front": true,
+       "radius": 0.4569233831021847
+      },
+      {
+       "connection": [
+        0.9977613091468811,
+        1.0897016525268555,
+        -0.2772262990474701
+       ],
+       "front": true,
+       "radius": 0.4569233831021847
+      },
+      {
+       "connection": [
+        -1.003000020980835,
+        -1.0829689502716064,
+        -0.28028228878974915
+       ],
+       "front": false,
+       "radius": 0.5004398957785833
+      },
+      {
+       "connection": [
+        1.003000020980835,
+        -1.0829689502716064,
+        -0.28028228878974915
+       ],
+       "front": false,
+       "radius": 0.5004398957785833
+      }
+     ]
+    }
+   },
+   "polls": [
+    {
+     "epoch": 1793958874758.1,
+     "perf": 646018.6000000238,
+     "timeOrigin": 1793958228739.5,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "authoredCollision": true,
+      "bikeHandling": null,
+      "boatHandling": null,
+      "body": 3.6073928450807e-311,
+      "aircraft": null,
+      "aircraftDamage": null,
+      "angularVelocity": [
+       -0.04660535231232643,
+       0.00027807822334580123,
+       0.0008689079550094903
+      ],
+      "bodyContacts": [],
+      "dynamics": null,
+      "externallyDriven": false,
+      "groundedWheels": 4,
+      "handling": {
+       "collisionDamageMultiplier": 0.4,
+       "brakeDecel": 6,
+       "centerOfMass": [
+        0,
+        -0.1,
+        -0.1
+       ],
+       "dragMultiplier": 4,
+       "engineAccel": 30,
+       "mass": 1200,
+       "maxVelocity": 170,
+       "percentSubmerged": 80,
+       "steeringLock": 35,
+       "suspensionLowerLimit": -0.15,
+       "suspensionUpperLimit": 0.2,
+       "tractionMultiplier": 0.75,
+       "turnMass": 2000
+      },
+      "kind": "car",
+      "model": "bfinject",
+      "passenger": false,
+      "pedals": null,
+      "position": [
+       2443.055419921875,
+       -1659.9794921875,
+       13.055730819702148
+      ],
+      "physicsSteps": 33979,
+      "quaternion": [
+       0.0040499866008758545,
+       -0.008761626668274403,
+       0.9999505877494812,
+       0.0023954936768859625
+      ],
+      "riderPoseDuration": 0.03333333507180214,
+      "ridingClip": "car_sit",
+      "seated": true,
+      "vehicleId": 1,
+      "velocity": [
+       -0.0012909480137750506,
+       -0.5215373635292053,
+       -0.058949846774339676
+      ],
+      "waterHeight": null,
+      "waterSurface": null,
+      "wheelCount": 4,
+      "wheels": [
+       {
+        "connection": [
+         -0.9980000257492065,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         0.9977613091468811,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         -1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       },
+       {
+        "connection": [
+         1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       }
+      ]
+     }
+    },
+    {
+     "epoch": 1793958874788.6,
+     "perf": 646049.1000000238,
+     "timeOrigin": 1793958228739.5,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "authoredCollision": true,
+      "bikeHandling": null,
+      "boatHandling": null,
+      "body": 3.6073928450807e-311,
+      "aircraft": null,
+      "aircraftDamage": null,
+      "angularVelocity": [
+       -0.050233762711286545,
+       0.00026025352417491376,
+       0.0010280797723680735
+      ],
+      "bodyContacts": [],
+      "dynamics": null,
+      "externallyDriven": false,
+      "groundedWheels": 4,
+      "handling": {
+       "collisionDamageMultiplier": 0.4,
+       "brakeDecel": 6,
+       "centerOfMass": [
+        0,
+        -0.1,
+        -0.1
+       ],
+       "dragMultiplier": 4,
+       "engineAccel": 30,
+       "mass": 1200,
+       "maxVelocity": 170,
+       "percentSubmerged": 80,
+       "steeringLock": 35,
+       "suspensionLowerLimit": -0.15,
+       "suspensionUpperLimit": 0.2,
+       "tractionMultiplier": 0.75,
+       "turnMass": 2000
+      },
+      "kind": "car",
+      "model": "bfinject",
+      "passenger": false,
+      "pedals": null,
+      "position": [
+       2443.055419921875,
+       -1660.0030517578125,
+       13.05574893951416
+      ],
+      "physicsSteps": 33981,
+      "quaternion": [
+       0.0040525030344724655,
+       -0.007910688407719135,
+       0.9999576210975647,
+       0.0023819259367883205
+      ],
+      "riderPoseDuration": 0.03333333507180214,
+      "ridingClip": "car_sit",
+      "seated": true,
+      "vehicleId": 1,
+      "velocity": [
+       -0.0023287825752049685,
+       -0.7641918659210205,
+       -0.05883125215768814
+      ],
+      "waterHeight": null,
+      "waterSurface": null,
+      "wheelCount": 4,
+      "wheels": [
+       {
+        "connection": [
+         -0.9980000257492065,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         0.9977613091468811,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         -1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       },
+       {
+        "connection": [
+         1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       }
+      ]
+     }
+    }
+   ],
+   "frames": [
+    {
+     "epoch": 1793958874637.5,
+     "perf": 645898,
+     "timeOrigin": 1793958228739.5,
+     "wallMs": 1793958874639,
+     "clockOffset": 1.10009765625,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "position": [
+       2443.055419921875,
+       -1659.947998046875,
+       13.055703163146973
+      ],
+      "velocity": [
+       0.0005914551438763738,
+       0.00023559168039355427,
+       -0.061246950179338455
+      ],
+      "groundedWheels": 4,
+      "bodyContacts": []
+     }
+    },
+    {
+     "epoch": 1793958874676,
+     "perf": 645936.5,
+     "timeOrigin": 1793958228739.5,
+     "wallMs": 1793958874677,
+     "clockOffset": 1.10009765625,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "position": [
+       2443.055419921875,
+       -1659.949462890625,
+       13.055692672729492
+      ],
+      "velocity": [
+       0.00043130191625095904,
+       -0.06955987215042114,
+       -0.060474004596471786
+      ],
+      "groundedWheels": 4,
+      "bodyContacts": []
+     }
+    },
+    {
+     "epoch": 1793958874741.9,
+     "perf": 646002.400000006,
+     "timeOrigin": 1793958228739.5,
+     "wallMs": 1793958874743,
+     "clockOffset": 1.10009765625,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "position": [
+       2443.055419921875,
+       -1659.9544677734375,
+       13.05569839477539
+      ],
+      "velocity": [
+       7.923089287942275e-05,
+       -0.17406800389289856,
+       -0.05969986692070961
+      ],
+      "groundedWheels": 4,
+      "bodyContacts": []
+     }
+    },
+    {
+     "epoch": 1793958874774,
+     "perf": 646034.5,
+     "timeOrigin": 1793958228739.5,
+     "wallMs": 1793958874775,
+     "clockOffset": 1.10009765625,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "position": [
+       2443.055419921875,
+       -1659.9794921875,
+       13.055730819702148
+      ],
+      "velocity": [
+       -0.0012909480137750506,
+       -0.5215373635292053,
+       -0.058949846774339676
+      ],
+      "groundedWheels": 4,
+      "bodyContacts": []
+     }
+    }
+   ],
+   "keys": [
+    {
+     "epoch": 1793958874630.5,
+     "perf": 645891,
+     "timeOrigin": 1793958228739.5,
+     "wallMs": 1793958874632,
+     "clockOffset": 1.10009765625,
+     "type": "keydown",
+     "code": "KeyW",
+     "trusted": true,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     }
+    },
+    {
+     "epoch": 1793958874790.2,
+     "perf": 646050.7000000179,
+     "timeOrigin": 1793958228739.5,
+     "wallMs": 1793958874792,
+     "clockOffset": 1.10009765625,
+     "type": "keyup",
+     "code": "KeyW",
+     "trusted": true,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     }
+    }
+   ],
+   "host": {
+    "downReturnedAt": 1793958874632,
+    "polls": [
+     {
+      "startedAt": 1793958874759,
+      "returnedAt": 1793958874761,
+      "pageEpoch": 1793958874758.1
+     },
+     {
+      "startedAt": 1793958874781,
+      "returnedAt": 1793958874791,
+      "pageEpoch": 1793958874788.6
+     }
+    ],
+    "downEpochReadAt": 1793958874638,
+    "minWaitDoneAt": 1793958874759,
+    "upReturnedAt": 1793958874792
+   },
+   "downEpoch": 1793958874630.5,
+   "capturedAt": 1793958874791,
+   "finishedAt": 1793958874803,
+   "coastPolls": [
+    {
+     "poll": 0,
+     "epoch": 1793958875121.3,
+     "sinceStartMs": 498.199951171875,
+     "travel": 0.46435546926805427,
+     "speed": 1.542852083438436,
+     "viewEpoch": 1793958875118.2,
+     "reason": "no-ped"
+    },
+    {
+     "poll": 1,
+     "epoch": 1793958875210,
+     "sinceStartMs": 586.89990234375,
+     "travel": 0.6103515630431473,
+     "speed": 1.3968462251043323,
+     "viewEpoch": 1793958875170.0999,
+     "reason": "no-ped"
+    },
+    {
+     "poll": 2,
+     "epoch": 1793958875321.6,
+     "sinceStartMs": 698.5,
+     "travel": 0.7830810552101439,
+     "speed": 1.2221123748831206,
+     "viewEpoch": 1793958875311.4,
+     "reason": "no-ped"
+    },
+    {
+     "poll": 3,
+     "epoch": 1793958875359.2,
+     "sinceStartMs": 736.099853515625,
+     "travel": 0.7830810552101439,
+     "speed": 1.2221123748831206,
+     "viewEpoch": 1793958875355,
+     "reason": "no-ped"
+    },
+    {
+     "poll": 4,
+     "epoch": 1793958875425.5,
+     "sinceStartMs": 802.39990234375,
+     "travel": 0.9163818362992605,
+     "speed": 1.0869416868526645,
+     "viewEpoch": 1793958875409.5,
+     "reason": "no-ped"
+    }
+   ],
+   "postShot": {
+    "fireDownAt": 1793958875464,
+    "shotObservedAt": 1793958875827,
+    "intentReadAt": 1793958876294,
+    "end": {
+     "epoch": 1793958876310.4,
+     "perf": 647570.900000006,
+     "timeOrigin": 1793958228739.5,
+     "input": {
+      "available": true,
+      "focused": true,
+      "hidden": false
+     },
+     "active": {
+      "authoredCollision": true,
+      "bikeHandling": null,
+      "boatHandling": null,
+      "body": 3.6073928450807e-311,
+      "aircraft": null,
+      "aircraftDamage": null,
+      "angularVelocity": [
+       -0.0006235343753360212,
+       -2.0270736058591865e-06,
+       -4.148929747316288e-06
+      ],
+      "bodyContacts": [],
+      "dynamics": null,
+      "externallyDriven": false,
+      "groundedWheels": 4,
+      "handling": {
+       "collisionDamageMultiplier": 0.4,
+       "brakeDecel": 6,
+       "centerOfMass": [
+        0,
+        -0.1,
+        -0.1
+       ],
+       "dragMultiplier": 4,
+       "engineAccel": 30,
+       "mass": 1200,
+       "maxVelocity": 170,
+       "percentSubmerged": 80,
+       "steeringLock": 35,
+       "suspensionLowerLimit": -0.15,
+       "suspensionUpperLimit": 0.2,
+       "tractionMultiplier": 0.75,
+       "turnMass": 2000
+      },
+      "kind": "car",
+      "model": "bfinject",
+      "passenger": false,
+      "pedals": null,
+      "position": [
+       2443.055419921875,
+       -1661.495849609375,
+       13.05569076538086
+      ],
+      "physicsSteps": 34072,
+      "quaternion": [
+       0.004043469671159983,
+       -0.011464973911643028,
+       0.9999233484268188,
+       0.0023620056454092264
+      ],
+      "riderPoseDuration": 0.03333333507180214,
+      "ridingClip": "car_sit",
+      "seated": true,
+      "vehicleId": 1,
+      "velocity": [
+       -0.001512675080448389,
+       -0.44709983468055725,
+       -0.06116420030593872
+      ],
+      "waterHeight": null,
+      "waterSurface": null,
+      "wheelCount": 4,
+      "wheels": [
+       {
+        "connection": [
+         -0.9980000257492065,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         0.9977613091468811,
+         1.0897016525268555,
+         -0.2772262990474701
+        ],
+        "front": true,
+        "radius": 0.4569233831021847
+       },
+       {
+        "connection": [
+         -1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       },
+       {
+        "connection": [
+         1.003000020980835,
+         -1.0829689502716064,
+         -0.28028228878974915
+        ],
+        "front": false,
+        "radius": 0.5004398957785833
+       }
+      ]
+     }
+    },
+    "endReadAt": 1793958876324,
+    "driverFrameEpochs": [
+     1793958874637.5,
+     1793958874676,
+     1793958874741.9,
+     1793958874774,
+     1793958874835.3,
+     1793958874866.3,
+     1793958874940.4,
+     1793958874974.6,
+     1793958875034.6,
+     1793958875066.3,
+     1793958875129.7,
+     1793958875163.4,
+     1793958875246.6,
+     1793958875291.4,
+     1793958875371.8,
+     1793958875406.9,
+     1793958875475.8,
+     1793958875509.6,
+     1793958875608.3,
+     1793958875633.4,
+     1793958875690.7,
+     1793958875710.3,
+     1793958875755.1,
+     1793958875771.5,
+     1793958875817.7,
+     1793958875834.6,
+     1793958875884.9,
+     1793958875914.6,
+     1793958875970.3,
+     1793958876000.6,
+     1793958876061.8,
+     1793958876093.1,
+     1793958876157.8,
+     1793958876189.4,
+     1793958876258.7,
+     1793958876290.5
+    ]
+   }
+  }
+ ],
+ "failureAt": 1793959173921,
+ "failure": "AssertionError [ERR_ASSERTION]: Placement search exhausted: no orientation candidate placed a strictly exposed victim with a collider-clear coast-window corridor inside the poll-timing band (candidates tried: 4/4; last failure: Actual obstacle/nonconvergent movement refuses the geometry search)\n    at movingFire (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:710:14)\n    at async /Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:927:51",
+ "browserCloseRequestedAt": 1793959336464,
+ "teardown": {
+  "ownedPid": 81044,
+  "exitCode": 0,
+  "signalCode": null,
+  "profileRemoved": true
+ },
+ "finishedAt": "2026-11-06T10:02:19.005Z",
+ "_omittedLargeFields": {
+  "sourceHashesBefore": 922,
+  "samples": 3,
+  "positioning": 216,
+  "shots": 1,
+  "geometry": 63,
+  "sourceHashesAfter": 922
+ },
+ "_note": "proof.json (175134652 bytes) slimmed on 2026-11-06: large sample arrays omitted, counts kept"
+}

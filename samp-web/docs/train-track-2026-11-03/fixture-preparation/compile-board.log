@@ -1,0 +1,5 @@
+Pawn compiler 3.10.11	 	 	Copyright (c) 1997-2006, ITB CompuPhase
+
+
+Command: docker exec omp-server sh -c 'cd /opt/open.mp && LD_LIBRARY_PATH=/opt/open.mp/qawno ./qawno/pawncc gamemodes/train-board-temp.pwn -i./qawno/include -ogamemodes/train-board-temp.amx'
+Exit code: 0

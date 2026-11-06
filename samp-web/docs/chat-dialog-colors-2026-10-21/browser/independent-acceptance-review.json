@@ -1,0 +1,148 @@
+{
+  "reviewedUtc": "2026-10-21T19:14:35.644452+00:00",
+  "reviewer": "gameplay_state independent read-only agent",
+  "verdict": "PASS within bounded chat/dialog colour/literal and response acceptance",
+  "completed": true,
+  "productionEditsByReviewer": false,
+  "clientsLaunchedByReviewer": false,
+  "sourceHashesBeforeAfterCurrentArchiveVerified": 757,
+  "sourceMapsMatchReport": true,
+  "sourceArchiveSha256": "510195ba28553200c5a813087d6248ac6c461a5123eaee1a55fc9531d1d6d894",
+  "proofJsonSha256": "f68ec85f1f02c5d071fb563a7d28ac3c9a73c572125ded021fb237a3aeeaed96",
+  "independentlyRevalidated": {
+    "nativeChatRecipients": 2,
+    "broadcastReceiptsPerRecipient": 2,
+    "ownerId": 0,
+    "peerId": 1,
+    "distinctStyleResponsePhases": 12,
+    "styles": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "nativeResponses": 12,
+    "peerNativeResponses": 0,
+    "nativeShows": 12,
+    "trustedEvents": 138,
+    "keyboardSubmits": 6,
+    "mouseSubmits": 6,
+    "exactAsciiTextAndNativeStrlen": true,
+    "passiveRPC61And93Fields": true,
+    "literalSafeVisibleDomAndComputedColours": true,
+    "nativePartsPerOwnedClient": 1,
+    "closedFacadeSessions": 2,
+    "listenerDetach": 2,
+    "pageErrors": 0
+  },
+  "cleanup": {
+    "ownedProcessesAtStart": [
+      11918,
+      11919,
+      11920
+    ],
+    "independentPsAfterNoSuchPids": true,
+    "ownedProfile": "/var/folders/tb/pdk8ljy13ynfmhlww4x8gfjc0000gn/T/playwright_chromiumdev_profile-CH8Mf7",
+    "independentOwnedProfileAbsent": true,
+    "awaitedBrowserClose": true,
+    "ownerCommandExitCode": 0,
+    "browserProcessExitCodeSeparatelyObserved": false,
+    "caffeinateAtStartVerified": true
+  },
+  "images": [
+    {
+      "file": "owner-native-coloured-chat.png",
+      "sha256": "7a21d401d63e5936149b02d15e308951218dae01b2db073df2667da6b870156a",
+      "visuallyInspected": true,
+      "observation": "Actual native broadcast displays RGB embedded spans and literal countercases; following message returns to base color."
+    },
+    {
+      "file": "peer-native-coloured-chat.png",
+      "sha256": "217f0aab3c08812ae0194640d261a65081d3d020efcd970ed629fe6ad88ba779",
+      "visuallyInspected": true,
+      "observation": "Actual native broadcast displays RGB embedded spans and literal countercases; following message returns to base color."
+    },
+    {
+      "file": "style0-accept.png",
+      "sha256": "5b74ea9a22dd617e6bada37c1ccbc3d7d08b9aee576a8ad005ae17e3745c274f",
+      "visuallyInspected": true,
+      "observation": "Visible red caption, blue/gray buttons, multiline base/green/red body; literal HTML-like, GTA, malformed and8digit tokens preserved."
+    },
+    {
+      "file": "style0-cancel.png",
+      "sha256": "3d406cc5133e96e8deaeeb3b2f05b0c90f0c5dd292640d07dffd194306f2fe39",
+      "visuallyInspected": true,
+      "observation": "Visible red caption, blue/gray buttons, multiline base/green/red body; literal HTML-like, GTA, malformed and8digit tokens preserved."
+    },
+    {
+      "file": "style1-accept.png",
+      "sha256": "8285936fe37df73e4750e4708f9a9b9e27eea54ed60c85ecf36efc388b93b28d",
+      "visuallyInspected": true,
+      "observation": "Same visible body; raw typed six-digit braces and literal countercases remain visible in ordinary text input."
+    },
+    {
+      "file": "style1-cancel.png",
+      "sha256": "95a4aa7a43b74d5da59710d273c921648d6fe42529605c9c9fff84e26552e9d4",
+      "visuallyInspected": true,
+      "observation": "Same visible body; raw typed six-digit braces and literal countercases remain visible in ordinary text input."
+    },
+    {
+      "file": "style2-accept.png",
+      "sha256": "ed1deb775e9e351d1852b6a310633db8d928c872b559aaa9f6bfdb3dfd7164f2",
+      "visuallyInspected": true,
+      "observation": "Actual second LIST row Race/Track selected in green; first DM/Arena red, literal8digit token retained."
+    },
+    {
+      "file": "style2-cancel.png",
+      "sha256": "d877711f8e6d5e2ee5383613e41e461b43e8ea50756673949c51a5be83548ae7",
+      "visuallyInspected": true,
+      "observation": "Actual second LIST row Race/Track selected in green; first DM/Arena red, literal8digit token retained."
+    },
+    {
+      "file": "style3-accept.png",
+      "sha256": "8f4a7a182fa867b34e2cf3db6c3bd1dafa7fcde76a8a71975b0611dc0e3ad027",
+      "visuallyInspected": true,
+      "observation": "Password field visibly masked in both screenshots; exact raw ASCII remains independently established by native callbacks."
+    },
+    {
+      "file": "style3-cancel.png",
+      "sha256": "c8d0b32783f0d52200819fbc55663f210c4e39cfaf965495d8cebfca299d1b2d",
+      "visuallyInspected": true,
+      "observation": "Password field visibly masked in both screenshots; exact raw ASCII remains independently established by native callbacks."
+    },
+    {
+      "file": "style4-accept.png",
+      "sha256": "53f136d1b178d27e54a3553a9072afde48f98a94c9d8fc2729546d60cd3f378c",
+      "visuallyInspected": true,
+      "observation": "TABLIST first Name/Price row remains selectable data; MP5/$500 is selected at native item1, first-cell response MP5."
+    },
+    {
+      "file": "style4-cancel.png",
+      "sha256": "197bc6a92d61677a2da1aae60237e2a199c9dc37e5e7752fe27abd044a834665",
+      "visuallyInspected": true,
+      "observation": "TABLIST first Name/Price row remains selectable data; MP5/$500 is selected at native item1, first-cell response MP5."
+    },
+    {
+      "file": "style5-accept.png",
+      "sha256": "c90cc23014a6b8eb403400dcbe99beea276ff684135aae39888b772b69b514d7",
+      "visuallyInspected": true,
+      "observation": "Header Name/Price separate/dim; Pistol second data row highlighted at native item1, first-cell literal8digit token retained."
+    },
+    {
+      "file": "style5-cancel.png",
+      "sha256": "0a0bed2baa24f3d55377493e106b1123949e79da84a5f91356410f3e82dd0882",
+      "visuallyInspected": true,
+      "observation": "Header Name/Price separate/dim; Pistol second data row highlighted at native item1, first-cell literal8digit token retained."
+    }
+  ],
+  "blockingFindings": [],
+  "nonblockingLimits": [
+    "The translucent modal shows the existing world nametag behind its content. Tested text/controls remain visible; general layering/native pixel appearance is not accepted.",
+    "In style4/5 screenshots the longer Pistol first cell pushes its $100 cell to a later tab stop than $500. This slice accepts exact colour/literal display and first-cell/index response, not native fixed cross-row column layout.",
+    "The peer chat screenshot shows the existing derby under-world/falling scene; these UI proofs do not accept default spawn/support/render gameplay.",
+    "Dark server-specified colors remain dark by design; no broad legibility or arbitrary theme/contrast acceptance.",
+    "Native byte-length checks use this ASCII fixture only; arbitrary Unicode/native encoding remains separate."
+  ]
+}

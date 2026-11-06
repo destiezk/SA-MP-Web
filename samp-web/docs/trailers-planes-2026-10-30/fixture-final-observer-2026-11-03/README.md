@@ -1,0 +1,3 @@
+# Final aircraft observer fixture
+
+`/planeobserve <pilot id>` reads the server's current position of the piloted Rustler, moves only the caller (observer) nearby, and aims the caller's camera at that position. It does not move or alter the aircraft. The initial and updated Pawn/AMX files and full SHA-256, plus the config hash, are preserved here. Pawn 3.10.11 compiled with exit 0 using `docker exec omp-server sh -c 'cd /opt/open.mp/gamemodes && LD_LIBRARY_PATH=/opt/open.mp/qawno /opt/open.mp/qawno/pawncc derby.pwn -o/tmp/derby_planeobserve.amx'`; only then was the resulting AMX installed. Browser evidence and screenshots must still establish streaming and view.

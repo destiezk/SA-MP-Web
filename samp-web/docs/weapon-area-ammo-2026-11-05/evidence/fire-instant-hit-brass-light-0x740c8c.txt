@@ -1,0 +1,116 @@
+
+/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  740c8c: d9 43 44                     	flds	0x44(%ebx)
+  740c8f: d8 63 40                     	fsubs	0x40(%ebx)
+  740c92: d8 0d 78 89 85 00            	fmuls	0x858978
+  740c98: e8 a3 0e 0e 00               	calll	0x821b40 <.text+0x420b40>
+  740c9d: 83 f8 32                     	cmpl	$0x32, %eax
+  740ca0: 7d 14                        	jge	0x740cb6 <.text+0x33fcb6>
+  740ca2: a0 0c a8 c8 00               	movb	0xc8a80c, %al
+  740ca7: fe c0                        	incb	%al
+  740ca9: a8 01                        	testb	$0x1, %al
+  740cab: a2 0c a8 c8 00               	movb	%al, 0xc8a80c
+  740cb0: 0f 85 84 01 00 00            	jne	0x740e3a <.text+0x33fe3a>
+  740cb6: c7 44 24 1c 66 66 26 3f      	movl	$0x3f266666, 0x1c(%esp) # imm = 0x3F266666
+  740cbe: c7 44 24 20 00 00 80 3e      	movl	$0x3e800000, 0x20(%esp) # imm = 0x3E800000
+  740cc6: eb 34                        	jmp	0x740cfc <.text+0x33fcfc>
+  740cc8: c7 44 24 1c cd cc 4c 3e      	movl	$0x3e4ccccd, 0x1c(%esp) # imm = 0x3E4CCCCD
+  740cd0: c7 44 24 20 9a 99 99 3e      	movl	$0x3e99999a, 0x20(%esp) # imm = 0x3E99999A
+  740cd8: eb 22                        	jmp	0x740cfc <.text+0x33fcfc>
+  740cda: c7 44 24 1c cd cc 4c 3e      	movl	$0x3e4ccccd, 0x1c(%esp) # imm = 0x3E4CCCCD
+  740ce2: c7 44 24 20 00 00 80 3e      	movl	$0x3e800000, 0x20(%esp) # imm = 0x3E800000
+  740cea: eb 10                        	jmp	0x740cfc <.text+0x33fcfc>
+  740cec: c7 44 24 1c 9a 99 99 3e      	movl	$0x3e99999a, 0x1c(%esp) # imm = 0x3E99999A
+  740cf4: c7 44 24 20 66 66 e6 3e      	movl	$0x3ee66666, 0x20(%esp) # imm = 0x3EE66666
+  740cfc: 6a 00                        	pushl	$0x0
+  740cfe: 6a 00                        	pushl	$0x0
+  740d00: 6a 00                        	pushl	$0x0
+  740d02: 6a 00                        	pushl	$0x0
+  740d04: 68 ae 47 61 3e               	pushl	$0x3e6147ae             # imm = 0x3E6147AE
+  740d09: 68 00 00 80 3e               	pushl	$0x3e800000             # imm = 0x3E800000
+  740d0e: 68 00 00 40 40               	pushl	$0x40400000             # imm = 0x40400000
+  740d13: 83 ec 0c                     	subl	$0xc, %esp
+  740d16: 8b c4                        	movl	%esp, %eax
+  740d18: c7 44 24 60 00 00 00 00      	movl	$0x0, 0x60(%esp)
+  740d20: 8b 4c 24 60                  	movl	0x60(%esp), %ecx
+  740d24: 89 08                        	movl	%ecx, (%eax)
+  740d26: c7 44 24 64 00 00 00 00      	movl	$0x0, 0x64(%esp)
+  740d2e: 8b 54 24 64                  	movl	0x64(%esp), %edx
+  740d32: 89 50 04                     	movl	%edx, 0x4(%eax)
+  740d35: c7 44 24 68 00 00 00 00      	movl	$0x0, 0x68(%esp)
+  740d3d: 8b 4c 24 68                  	movl	0x68(%esp), %ecx
+  740d41: 89 48 08                     	movl	%ecx, 0x8(%eax)
+  740d44: 8b 84 24 a0 00 00 00         	movl	0xa0(%esp), %eax
+  740d4b: 8b 8c 24 a4 00 00 00         	movl	0xa4(%esp), %ecx
+  740d52: 83 ec 0c                     	subl	$0xc, %esp
+  740d55: 8b d4                        	movl	%esp, %edx
+  740d57: 89 02                        	movl	%eax, (%edx)
+  740d59: 8b 84 24 b4 00 00 00         	movl	0xb4(%esp), %eax
+  740d60: 89 4a 04                     	movl	%ecx, 0x4(%edx)
+  740d63: 6a 00                        	pushl	$0x0
+  740d65: 89 42 08                     	movl	%eax, 0x8(%edx)
+  740d68: e8 73 f3 fb ff               	calll	0x7000e0 <.text+0x2ff0e0>
+  740d6d: 8a 4f 36                     	movb	0x36(%edi), %cl
+  740d70: 80 e1 07                     	andb	$0x7, %cl
+  740d73: 83 c4 38                     	addl	$0x38, %esp
+  740d76: 80 f9 03                     	cmpb	$0x3, %cl
+  740d79: c6 44 24 24 01               	movb	$0x1, 0x24(%esp)
+  740d7e: 75 0f                        	jne	0x740d8f <.text+0x33fd8f>
+  740d80: 8b 87 f8 04 00 00            	movl	0x4f8(%edi), %eax
+  740d86: 85 c0                        	testl	%eax, %eax
+  740d88: 74 05                        	je	0x740d8f <.text+0x33fd8f>
+  740d8a: c6 44 24 24 00               	movb	$0x0, 0x24(%esp)
+  740d8f: 8b 54 24 24                  	movl	0x24(%esp), %edx
+  740d93: 52                           	pushl	%edx
+  740d94: 8d 44 24 70                  	leal	0x70(%esp), %eax
+  740d98: 50                           	pushl	%eax
+  740d99: 8d 8c 24 80 00 00 00         	leal	0x80(%esp), %ecx
+  740da0: 51                           	pushl	%ecx
+  740da1: 57                           	pushl	%edi
+  740da2: b9 00 ae a9 00               	movl	$0xa9ae00, %ecx         # imm = 0xA9AE00
+  740da7: e8 34 00 d6 ff               	calll	0x4a0de0 <.text+0x9fde0>
+  740dac: d9 44 24 6c                  	flds	0x6c(%esp)
+  740db0: d8 4c 24 1c                  	fmuls	0x1c(%esp)
+  740db4: 8b 54 24 78                  	movl	0x78(%esp), %edx
+  740db8: 8b 44 24 7c                  	movl	0x7c(%esp), %eax
+  740dbc: 8b 8c 24 80 00 00 00         	movl	0x80(%esp), %ecx
+  740dc3: d8 6c 24 78                  	fsubrs	0x78(%esp)
+  740dc7: 89 54 24 44                  	movl	%edx, 0x44(%esp)
+  740dcb: 89 44 24 48                  	movl	%eax, 0x48(%esp)
+  740dcf: 8b 47 14                     	movl	0x14(%edi), %eax
+  740dd2: 85 c0                        	testl	%eax, %eax
+  740dd4: d9 5c 24 44                  	fstps	0x44(%esp)
+  740dd8: d9 44 24 70                  	flds	0x70(%esp)
+  740ddc: 89 4c 24 4c                  	movl	%ecx, 0x4c(%esp)
+  740de0: d8 4c 24 1c                  	fmuls	0x1c(%esp)
+  740de4: d8 6c 24 48                  	fsubrs	0x48(%esp)
+  740de8: d9 5c 24 48                  	fstps	0x48(%esp)
+  740dec: d9 44 24 74                  	flds	0x74(%esp)
+  740df0: d8 4c 24 1c                  	fmuls	0x1c(%esp)
+  740df4: d8 6c 24 4c                  	fsubrs	0x4c(%esp)
+  740df8: d9 5c 24 4c                  	fstps	0x4c(%esp)
+  740dfc: 75 13                        	jne	0x740e11 <.text+0x33fe11>
+  740dfe: 8b cf                        	movl	%edi, %ecx
+  740e00: e8 5b e7 e0 ff               	calll	0x54f560 <.text+0x14e560>
+  740e05: 8b 57 14                     	movl	0x14(%edi), %edx
+  740e08: 52                           	pushl	%edx
+  740e09: 8d 4f 04                     	leal	0x4(%edi), %ecx
+  740e0c: e8 9f e3 e0 ff               	calll	0x54f1b0 <.text+0x14e1b0>
+  740e11: 8b 47 14                     	movl	0x14(%edi), %eax
+  740e14: d9 40 04                     	flds	0x4(%eax)
+  740e17: 8b 00                        	movl	(%eax), %eax
+  740e19: 8b 4c 24 20                  	movl	0x20(%esp), %ecx
+  740e1d: d9 5c 24 58                  	fstps	0x58(%esp)
+  740e21: 51                           	pushl	%ecx
+  740e22: 8b 4c 24 54                  	movl	0x54(%esp), %ecx
+  740e26: 8d 54 24 58                  	leal	0x58(%esp), %edx
+  740e2a: 89 44 24 58                  	movl	%eax, 0x58(%esp)
+  740e2e: 52                           	pushl	%edx
+  740e2f: 8d 44 24 4c                  	leal	0x4c(%esp), %eax
+  740e33: 50                           	pushl	%eax
+  740e34: 57                           	pushl	%edi
+  740e35: e8 a6 95 ff ff               	calll	0x73a3e0 <.text+0x3393e0>

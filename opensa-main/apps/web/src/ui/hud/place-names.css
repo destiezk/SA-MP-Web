@@ -1,0 +1,35 @@
+/*
+ * Area name and vehicle name, bottom-right (gta-reversed, units from native-units.css).
+ *
+ * Native-evidenced:
+ *  - area name: right edge 32 from the right, text BOTTOM edge at 448 - 104 + 76 = 28 units above the screen
+ *    bottom (CFont::PrintStringFromBottom, Hud.cpp:542, Font.cpp:721-728), right-justified with a 180-unit wrap
+ *    (Hud.cpp:530), HUD_COLOUR_LIGHT_BLUE 172,203,241 (Hud.cpp:539), black edge 2 (Hud.cpp:528).
+ *  - vehicle name: right edge 32, text TOP at 448 - 104 = 344 units from the top (Hud.cpp:1337-1341), no wrap
+ *    (Hud.cpp:1331), HUD_COLOUR_GREEN 54,104,44 (Hud.cpp:1334), black edge 2 (Hud.cpp:1333).
+ * Judgement: font size. Native scales are 1.9 (area) and 1.5 (vehicle) against 1.1 for the clock/money, which
+ * are 22 units here (vitals.css: the native line cell 19.8 units x 10/9), so the sizes keep that ratio: 38 and 30 units (native cells 1.9 x 18 = 34.2 and 1.5 x 18 = 27). The native faces (Gothic, Menu)
+ * are not bundled; the configured HUD zone font stands in.
+ */
+.sa-hud-zone,
+.sa-hud-vehicle {
+  position: absolute;
+  right: var(--sa-margin);
+  opacity: 0;
+  line-height: 1;
+  text-align: right;
+  user-select: none;
+  pointer-events: none;
+}
+.sa-hud-zone {
+  bottom: calc(28 * var(--sa-uy));
+  max-width: calc(180 * var(--sa-ux));
+  color: #accbf1;
+  font-size: calc(38 * var(--sa-uy));
+}
+.sa-hud-vehicle {
+  top: calc(344 * var(--sa-uy));
+  color: #36682c;
+  font-size: calc(30 * var(--sa-uy));
+  white-space: nowrap;
+}

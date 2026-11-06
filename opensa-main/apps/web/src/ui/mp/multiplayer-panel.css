@@ -1,0 +1,31 @@
+/* The connect box and the chat are ONE grid column, so the chat always starts below the connect box
+   (whatever its height: labels, error line, settings) instead of at a hard-coded `top`. The wrapper
+   itself is click-through; only the boxes catch the pointer (the free area stays clickable for
+   click-to-play). */
+.sa-mp-column { position: absolute; top: 12px; left: 12px; z-index: 30; display: grid; grid-template-rows: auto auto; row-gap: 8px; justify-items: start; align-items: start; pointer-events: none; }
+.sa-mp-column > * { pointer-events: auto; }
+.sa-mp-connect { width: 240px; }
+/* max-height reserves ~410px of viewport for the connect box above and the lower-left radar below (estimate, unmeasured). */
+.sa-mp-chat-log { max-height: clamp(0px, calc(100vh - 410px), 180px); scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.35) transparent; }
+/* Thin, low-contrast scrollbar: history stays reachable by wheel/drag; PageUp/PageDown scroll it while typing. */
+.sa-mp-chat-log::-webkit-scrollbar { width: 6px; }
+.sa-mp-chat-log::-webkit-scrollbar-track { background: transparent; }
+.sa-mp-chat-log::-webkit-scrollbar-thumb { border-radius: 3px; background: rgba(255, 255, 255, 0.35); }
+
+/* "Connection settings" is an optional, advanced disclosure: a muted toggle above a
+   boxed, slightly recessed section so it reads as secondary to address/nickname/Connect. */
+.sa-mp-settings-toggle { width: 100%; margin-top: 8px; padding: 6px 0 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); background: none; color: #bbb; font: 10px 'Courier New', monospace; text-align: left; cursor: pointer; }
+.sa-mp-settings-toggle:hover { color: #ddd; }
+.sa-mp-settings { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding: 8px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 3px; background: rgba(255, 255, 255, 0.03); color: #bbb; font: 11px 'Courier New', monospace; }
+.sa-mp-settings-heading { margin-bottom: 1px; color: #888; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; }
+.sa-mp-settings label { color: #999; font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+.sa-mp-settings input, .sa-mp-settings select { min-width: 0; width: 100%; padding: 5px; border: 1px solid #555; border-radius: 3px; background: #181818; color: #fff; font: 11px 'Courier New', monospace; }
+.sa-mp-error { margin-top: 7px; color: #ffb28b; overflow-wrap: anywhere; font: 11px/1.4 'Courier New', monospace; }
+
+/* Tall narrow screens reserve the right HUD column and keep chat below wanted stars. */
+@media (max-width: 480px) and (min-height: 500px) {
+  .sa-mp-connect { width: min(220px, calc(100vw - 160px)); }
+  /* First row is at least 240px tall so the chat starts at >= ~260px (12 + 240 + 8 gap), clear of the right-hand HUD column (wanted stars); a taller connect box pushes it further down. */
+  .sa-mp-column { grid-template-rows: minmax(240px, auto) auto; }
+  .sa-mp-chat-log { max-height: clamp(0px, calc(100vh - 450px), 140px); }
+}

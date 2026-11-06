@@ -1,0 +1,19 @@
+/*
+ * gta-reversed's SCREEN_STRETCH_X/Y (source/game_sa/common.h:38-43): HUD coordinates are authored on a
+ * 640 x 448 reference screen and stretched to the real resolution. One native unit in CSS:
+ * (judgement) small windows fall back to 1px per unit so the HUD stays clear of the connect panel.
+ */
+:root {
+  --sa-ux: calc(100vw / 640);
+  --sa-uy: calc(100vh / 448);
+  /* The HUD's 32-unit right margin (Hud.cpp:1478). */
+  --sa-margin: calc(32 * var(--sa-ux));
+}
+
+@media (max-width: 719px), (max-height: 419px) {
+  :root {
+    --sa-ux: 1px;
+    --sa-uy: 1px;
+    --sa-margin: 16px;
+  }
+}

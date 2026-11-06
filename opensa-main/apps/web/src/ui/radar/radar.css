@@ -1,0 +1,40 @@
+/*
+ * Native placement (gta-reversed): the map ellipse is 94 x 76 units at x=40 from the left, bottom edge
+ * 28 units above the screen bottom (Radar.cpp:409-433); the ring is centred on it. The canvas adds
+ * 12 units of padding around the ellipse (see RADAR_CANVAS_UNITS) so rim blips never clip:
+ * centre = (87, 66 from bottom) -> left = 87 - 59, bottom = 66 - 50. Units come from native-units.css.
+ */
+.sa-radar {
+  position: absolute;
+  bottom: calc(16 * var(--sa-uy));
+  left: calc(28 * var(--sa-ux));
+  width: calc(118 * var(--sa-ux));
+  height: calc(100 * var(--sa-uy));
+  pointer-events: none;
+}
+
+.sa-radar canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sa-radar-interior {
+  position: absolute;
+  bottom: 22%;
+  width: 100%;
+  color: #ddd;
+  font: 10px sans-serif;
+  text-align: center;
+  text-shadow: 1px 1px #000;
+}
+
+/* Judgement: below the native-unit breakpoint the radar keeps a usable size, same aspect ratio. */
+@media (max-width: 719px), (max-height: 419px) {
+  .sa-radar {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    left: max(6px, env(safe-area-inset-left));
+    width: 140px;
+    height: 119px;
+  }
+}

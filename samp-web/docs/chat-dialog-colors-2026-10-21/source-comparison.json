@@ -1,0 +1,18 @@
+{
+  "comparedAt": "2026-10-21T18:30:55.405239+00:00",
+  "originalSourceFiles": 820,
+  "candidateSourceFiles": 824,
+  "differences": [
+    "apps/web/src/ui/colored-text.tsx",
+    "apps/web/src/ui/embedded-colors.test.ts",
+    "apps/web/src/ui/hud/dialog-panel.tsx",
+    "apps/web/src/ui/mp/multiplayer-panel.tsx",
+    "packages/game/src/plugins/mp/dialog-ui.test.ts",
+    "packages/game/src/plugins/mp/dialog-ui.ts",
+    "packages/game/src/textdraws/color-embedding.test.ts",
+    "packages/game/src/textdraws/color-embedding.ts",
+    "packages/game/src/textdraws/textdraw-model.ts"
+  ],
+  "exactDeclaredScope": true,
+  "originalDeclaredBaseHashesStillMatch": true
+}

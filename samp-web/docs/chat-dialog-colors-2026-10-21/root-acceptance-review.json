@@ -1,0 +1,20 @@
+{
+  "reviewedUtc": "2026-10-21T19:15:56.358167+00:00",
+  "acceptance": "bounded native/browser accepted before subsequent reviewed8-file integration",
+  "sourceBeforeAfterCurrentArchiveVerified": 757,
+  "sourceCurrentCheck": "Verified against active runtime before script-compat-integration-2026-10-21 copied8files; accepted archive remains exact independent evidence.",
+  "phases": 12,
+  "nativeCallbacks": 12,
+  "screenshots": 14,
+  "errors": 0,
+  "rootImagesInspected": [
+    "owner-native-coloured-chat.png",
+    "style0-accept.png",
+    "style3-accept.png",
+    "style5-accept.png"
+  ],
+  "independentAllImagesReview": "browser/independent-acceptance-review.json",
+  "cleanup": "Two closed sessions/native parts, detached listeners, awaited browser close, commandexit0, owned PIDs/profile absent. Browser process exit code itself not exposed.",
+  "scope": "RGB spans/literal countercases and exact style0..5 accept/cancel native responses, ASCII native strlen, raw input/password, first TABLIST cell/header indexing.",
+  "limits": "No native pixel-equivalence, arbitrary markup/Unicode, fixed column alignment, modal layering, default spawn/world gameplay or sustained-server acceptance."
+}

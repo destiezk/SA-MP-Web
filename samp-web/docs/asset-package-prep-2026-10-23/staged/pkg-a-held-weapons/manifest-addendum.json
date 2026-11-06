@@ -1,0 +1,248 @@
+{
+  "_note": "STAGED ADDENDUM ONLY \u2014 NOT APPLIED. Zip hashes/offsets are from the staging zip built by scripts/stage.py; the real importer re-packs and re-hashes at apply time. Package A: 29 non-firearm weapon ids, held-model DFFs (TXDs already served).",
+  "chunks": {
+    "models": [
+      {
+        "bytes": 138878,
+        "cached": true,
+        "entries": 29,
+        "file": "models-61efd7465a58.zip",
+        "hash": "61efd7465a58"
+      }
+    ]
+  },
+  "entries": {
+    "bat.dff": {
+      "bytes": 3021,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 1459096976,
+      "method": 8,
+      "offset": 37,
+      "size": 6144
+    },
+    "bomb.dff": {
+      "bytes": 1051,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3832225619,
+      "method": 8,
+      "offset": 3096,
+      "size": 4096
+    },
+    "brassknuckle.dff": {
+      "bytes": 1181,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2766970106,
+      "method": 8,
+      "offset": 4193,
+      "size": 4096
+    },
+    "camera.dff": {
+      "bytes": 9086,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 921283283,
+      "method": 8,
+      "offset": 5414,
+      "size": 24576
+    },
+    "chnsaw.dff": {
+      "bytes": 10368,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3903390083,
+      "method": 8,
+      "offset": 14540,
+      "size": 24576
+    },
+    "fire_ex.dff": {
+      "bytes": 5847,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2301886711,
+      "method": 8,
+      "offset": 24949,
+      "size": 10240
+    },
+    "flame.dff": {
+      "bytes": 18041,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 84408043,
+      "method": 8,
+      "offset": 30835,
+      "size": 38912
+    },
+    "flowera.dff": {
+      "bytes": 7730,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 220324020,
+      "method": 8,
+      "offset": 48917,
+      "size": 18432
+    },
+    "golfclub.dff": {
+      "bytes": 1990,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 1826809579,
+      "method": 8,
+      "offset": 56689,
+      "size": 6144
+    },
+    "grenade.dff": {
+      "bytes": 2437,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2942446720,
+      "method": 8,
+      "offset": 58720,
+      "size": 6144
+    },
+    "gun_cane.dff": {
+      "bytes": 2691,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3107996571,
+      "method": 8,
+      "offset": 61199,
+      "size": 6144
+    },
+    "gun_dildo1.dff": {
+      "bytes": 3165,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3669191743,
+      "method": 8,
+      "offset": 63934,
+      "size": 6144
+    },
+    "gun_dildo2.dff": {
+      "bytes": 1619,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3377621053,
+      "method": 8,
+      "offset": 67143,
+      "size": 4096
+    },
+    "gun_para.dff": {
+      "bytes": 3262,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 1048523393,
+      "method": 8,
+      "offset": 68804,
+      "size": 6144
+    },
+    "gun_vibe1.dff": {
+      "bytes": 2242,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2271795988,
+      "method": 8,
+      "offset": 72109,
+      "size": 4096
+    },
+    "gun_vibe2.dff": {
+      "bytes": 1652,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2851677106,
+      "method": 8,
+      "offset": 74394,
+      "size": 4096
+    },
+    "heatseek.dff": {
+      "bytes": 9073,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2208332374,
+      "method": 8,
+      "offset": 76088,
+      "size": 22528
+    },
+    "irgoggles.dff": {
+      "bytes": 7525,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3922628302,
+      "method": 8,
+      "offset": 85204,
+      "size": 14336
+    },
+    "katana.dff": {
+      "bytes": 2673,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3760357047,
+      "method": 8,
+      "offset": 92769,
+      "size": 6144
+    },
+    "knifecur.dff": {
+      "bytes": 3341,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3353546793,
+      "method": 8,
+      "offset": 95484,
+      "size": 8192
+    },
+    "molotov.dff": {
+      "bytes": 2279,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2706246702,
+      "method": 8,
+      "offset": 98866,
+      "size": 6144
+    },
+    "nitestick.dff": {
+      "bytes": 2209,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2518011559,
+      "method": 8,
+      "offset": 101188,
+      "size": 4096
+    },
+    "nvgoggles.dff": {
+      "bytes": 7524,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 2524978803,
+      "method": 8,
+      "offset": 103440,
+      "size": 14336
+    },
+    "poolcue.dff": {
+      "bytes": 2344,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3418446612,
+      "method": 8,
+      "offset": 111005,
+      "size": 8192
+    },
+    "rocketla.dff": {
+      "bytes": 10201,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3719760595,
+      "method": 8,
+      "offset": 113391,
+      "size": 26624
+    },
+    "satchel.dff": {
+      "bytes": 2157,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3036094800,
+      "method": 8,
+      "offset": 123633,
+      "size": 6144
+    },
+    "shovel.dff": {
+      "bytes": 5843,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 356379614,
+      "method": 8,
+      "offset": 125830,
+      "size": 12288
+    },
+    "spraycan.dff": {
+      "bytes": 1826,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3703946265,
+      "method": 8,
+      "offset": 131715,
+      "size": 4096
+    },
+    "teargas.dff": {
+      "bytes": 3606,
+      "chunk": "models-61efd7465a58.zip",
+      "crc": 3050022936,
+      "method": 8,
+      "offset": 133582,
+      "size": 12288
+    }
+  }
+}

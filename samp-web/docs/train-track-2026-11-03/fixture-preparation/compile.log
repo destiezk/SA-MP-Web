@@ -1,0 +1,7 @@
+Recorded from the successful tool invocation:
+$ docker exec -e LD_LIBRARY_PATH=/opt/open.mp/qawno omp-server /opt/open.mp/qawno/pawncc /tmp/derby-train-proposed.pwn -i/opt/open.mp/qawno/include -o/tmp/derby-train-proposed.amx
+Pawn compiler 3.10.11            Copyright (c) 1997-2006, ITB CompuPhase
+
+Process exit code: 0
+The resulting AMX was copied from /tmp/derby-train-proposed.amx and has SHA-256 33be896dfc9b631839f4797729985c05889a4d16811d064e551a83e7dc654598.
+An initial attempt without LD_LIBRARY_PATH exited 127 because libpawnc.so was not found; it produced no accepted output. A later attempt to repeat the successful command for a directly captured log hung in docker exec and was terminated; it targeted a separate /tmp/derby-train-verified.amx and did not change the accepted AMX.

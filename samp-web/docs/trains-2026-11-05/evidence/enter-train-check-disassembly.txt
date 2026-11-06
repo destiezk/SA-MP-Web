@@ -1,0 +1,10 @@
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  643adc:      	movl	0xc(%esi), %eax
+  643adf:      	movl	0x590(%eax), %ecx
+  643ae5:      	cmpl	$0x6, %ecx
+  643ae8:      	jne	0x643af7 <.text+0x242af7>
+  643aea:      	testb	$0x1, 0x5b9(%eax)
+  643af1:      	jne	0x643c3c <.text+0x242c3c>

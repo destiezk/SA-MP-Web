@@ -1,0 +1,36 @@
+--- samp-web/docs/train-track-2026-11-03/fixture-preparation/derby-train-no-reseat.pwn	2026-11-04 08:10:36
++++ samp-web/docs/train-track-2026-11-03/fixture-preparation/derby-train-station.pwn	2026-11-04 08:14:28
+@@ -2105,7 +2105,7 @@
+     }
+     // Tuning-visual fixture (docs/tuning-visual-2026-10-30): these three LEAVE the change on a server vehicle so an
+     // observer client can look at it. Target = the player's /vcsetup vehicle (gVcVehicle), else the derby car.
+-    // Train initial-placement proof: one locomotive at midpoint of track0 nodes 0-1.
++    // Train initial-placement proof: one locomotive at midpoint of track0 nodes 330-331.
+     else if(strcmp("/trainsetup ", cmdtext, true, 12) == 0)
+     {
+         new model = strval(cmdtext[12]);
+@@ -2115,10 +2115,10 @@
+         RemovePlayerFromVehicle(playerid);
+         SetPlayerInterior(playerid, 0);
+         SetPlayerVirtualWorld(playerid, 0);
+-        SetPlayerPos(playerid, 2545.0, 2285.0, 5.0);
+-        SetPlayerFacingAngle(playerid, 270.0);
++        SetPlayerPos(playerid, 1705.0, -1942.0, 13.8);
++        SetPlayerFacingAngle(playerid, 180.0);
+         SetCameraBehindPlayer(playerid);
+-        gVcVehicle[playerid] = AddStaticVehicleEx(model, 2557.25, 2285.125, 2.0625, 0.0, 1, 1, -1);
++        gVcVehicle[playerid] = AddStaticVehicleEx(model, 1711.0, -1953.75, 12.55, 0.0, 1, 1, -1);
+         new Float:x, Float:y, Float:z, Float:a;
+         GetVehiclePos(gVcVehicle[playerid], x, y, z);
+         GetVehicleZAngle(gVcVehicle[playerid], a);
+@@ -2131,8 +2131,8 @@
+         RemovePlayerFromVehicle(playerid);
+         SetPlayerInterior(playerid, 0);
+         SetPlayerVirtualWorld(playerid, 0);
+-        SetPlayerPos(playerid, 2545.0, 2285.0, 5.0);
+-        SetPlayerFacingAngle(playerid, 270.0);
++        SetPlayerPos(playerid, 1710.0, -1942.0, 13.8);
++        SetPlayerFacingAngle(playerid, 180.0);
+         SetCameraBehindPlayer(playerid);
+         printf("[trainwatch] player=%d", playerid);
+         return 1;

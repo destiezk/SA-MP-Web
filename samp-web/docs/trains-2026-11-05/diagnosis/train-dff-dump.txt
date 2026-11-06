@@ -1,0 +1,333 @@
+
+=== freight.dff  217002 bytes  sha256 0892099c69d650cb49ce7b942f5149e2da7512dda01c2ac51da57c3a6f071a09
+frames 27  atomics 6  geometries 6
+  frame[0] "freight" parent=-1 pos=0,0,0
+  frame[1] "chassis_dummy" parent=0 pos=0,0,0
+  frame[2] "exhaust" parent=0 pos=0.659,-7.83,-1.904
+  frame[3] "headlights" parent=0 pos=0.664,7.727,0.628
+  frame[4] "ped_frontseat" parent=0 pos=0.463,5.131,0.534
+  frame[5] "taillights" parent=0 pos=0.69,-8.857,-0.89
+  frame[6] "chassis_vlo" parent=1 pos=0,0,0
+  frame[7] "chassis" parent=1 pos=0,0,0
+  frame[8] "bogie_front" parent=1 pos=0,5.247,-1.92
+  frame[9] "bogie_rear" parent=1 pos=0,-5.246,-1.92
+  frame[10] "door_lf_dummy" parent=1 pos=-1.54,5.534,0.539
+  frame[11] "door_rf_dummy" parent=1 pos=1.54,5.534,0.539
+  frame[12] "door_rf_ok" parent=11 pos=0,0,0
+  frame[13] "door_lf_ok" parent=10 pos=0,0,0
+  frame[14] "wheel_lb1_dummy" parent=9 pos=-0.834,1.7,0
+  frame[15] "wheel_lb2_dummy" parent=9 pos=-0.834,0,0
+  frame[16] "wheel_lb3_dummy" parent=9 pos=-0.834,-1.7,0
+  frame[17] "wheel_rb1_dummy" parent=9 pos=0.834,1.7,0
+  frame[18] "wheel_rb2_dummy" parent=9 pos=0.834,0,0
+  frame[19] "wheel_rb3_dummy" parent=9 pos=0.834,-1.7,0
+  frame[20] "wheel_lf1_dummy" parent=8 pos=-0.834,1.7,0
+  frame[21] "wheel_lf2_dummy" parent=8 pos=-0.834,0,0
+  frame[22] "wheel_lf3_dummy" parent=8 pos=-0.834,-1.7,0
+  frame[23] "wheel_rf1_dummy" parent=8 pos=0.834,1.7,0
+  frame[24] "wheel_rf2_dummy" parent=8 pos=0.834,0,0
+  frame[25] "wheel_rf3_dummy" parent=8 pos=0.834,-1.7,0
+  frame[26] "wheel" parent=23 pos=0,0,0
+  atomic[0] frame=6 "chassis_vlo" geom=0 v=82 t=44 bbox(x,y,z)=[[-8.52,8.93],[-2.36,2.02],[-1.54,1.54]] flags=0x77
+      mat rgba=60,255,0,255 tex=freightbody256 mask=null
+      mat rgba=255,0,175,255 tex=freightbody256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freighttexpage2 mask=null
+      mat rgba=255,255,255,255 tex=freighttexpage mask=null
+  atomic[1] frame=7 "chassis" geom=1 v=3172 t=2582 bbox(x,y,z)=[[-1.64,1.64],[-9.07,9.08],[-2.52,2.25]] flags=0x77
+      mat rgba=60,255,0,255 tex=freightbody256 mask=null
+      mat rgba=255,0,175,255 tex=freightbody256 mask=null
+      mat rgba=116,116,116,255 tex=freighttexpage mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclelights128 mask=null
+      mat rgba=0,0,0,127 tex=null mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freighttexpage2 mask=null
+      mat rgba=255,255,255,255 tex=freighttexpage mask=null
+      mat rgba=255,255,255,255 tex=freight92window64 mask=null
+  atomic[2] frame=8 "bogie_front" geom=2 v=840 t=518 bbox(x,y,z)=[[-1.17,1.17],[-2.41,2.36],[-0.43,0.6]] flags=0x77
+      mat rgba=116,116,116,255 tex=freighttexpage mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freighttexpage mask=null
+  atomic[3] frame=26 "wheel" geom=3 v=86 t=82 bbox(x,y,z)=[[-0.13,0.13],[-0.58,0.58],[-0.58,0.58]] flags=0x37
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freighttexpage mask=null
+  atomic[4] frame=13 "door_lf_ok" geom=4 v=60 t=38 bbox(x,y,z)=[[0,0.07],[-1,-0.01],[-0.91,0.91]] flags=0x77
+      mat rgba=60,255,0,255 tex=freightbody256 mask=null
+      mat rgba=255,0,175,255 tex=freightbody256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freight92window64 mask=null
+  atomic[5] frame=12 "door_rf_ok" geom=5 v=60 t=38 bbox(x,y,z)=[[-0.07,0],[-1,-0.01],[-0.91,0.91]] flags=0x77
+      mat rgba=60,255,0,255 tex=freightbody256 mask=null
+      mat rgba=255,0,175,255 tex=freightbody256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freight92window64 mask=null
+
+=== tram.dff  232183 bytes  sha256 17454a877abf0e34bb80f85f8f9667d3990497d41a3245de1308ee13332f2b71
+frames 27  atomics 10  geometries 10
+  frame[0] "tram" parent=-1 pos=0,0,0
+  frame[1] "chassis_dummy" parent=0 pos=0,0,0
+  frame[2] "exhaust" parent=0 pos=0.659,-3.947,-1.109
+  frame[3] "headlights" parent=0 pos=0.692,4.298,-0.268
+  frame[4] "ped_frontseat" parent=0 pos=0.463,3.36,-0.298
+  frame[5] "taillights" parent=0 pos=0.961,-4.275,-0.447
+  frame[6] "chassis" parent=1 pos=0,0,0
+  frame[7] "door_lf_dummy" parent=1 pos=-1.122,3.372,-0.291
+  frame[8] "door_rf_dummy" parent=1 pos=1.122,3.372,-0.291
+  frame[9] "bogie_front" parent=1 pos=0,2.5,-1.185
+  frame[10] "bogie_rear" parent=1 pos=0,-2.5,-1.185
+  frame[11] "chassis_vlo" parent=1 pos=0,0,0
+  frame[12] "wheel_lb2_dummy" parent=10 pos=-0.443,-0.44,-0.007
+  frame[13] "wheel_lb1_dummy" parent=10 pos=-0.443,0.462,-0.007
+  frame[14] "wheel_rb1_dummy" parent=10 pos=0.443,0.462,-0.007
+  frame[15] "wheel_rb2_dummy" parent=10 pos=0.443,-0.44,-0.007
+  frame[16] "wheel_lf1_dummy" parent=9 pos=-0.443,0.44,-0.007
+  frame[17] "wheel_rf1_dummy" parent=9 pos=0.443,0.44,-0.007
+  frame[18] "wheel_rf2_dummy" parent=9 pos=0.443,-0.462,-0.007
+  frame[19] "wheel_lf2_dummy" parent=9 pos=-0.443,-0.462,-0.007
+  frame[20] "wheel" parent=17 pos=0,0,0
+  frame[21] "door_rf_ok" parent=8 pos=-0.535,-0.041,-0.308
+  frame[22] "door_lf_ok" parent=7 pos=0.535,-0.041,-0.308
+  frame[23] "extra3" parent=6 pos=0,0,0
+  frame[24] "extra1" parent=6 pos=0,0,0
+  frame[25] "extra2" parent=6 pos=0,0,0
+  frame[26] "extra4" parent=6 pos=0,0,0
+  atomic[0] frame=6 "chassis" geom=0 v=3423 t=2280 bbox(x,y,z)=[[-1.29,1.29],[-4.33,4.33],[-1.32,1.91]] flags=0xf3
+      mat rgba=60,255,0,255 tex=tramtexpage mask=null
+      mat rgba=94,94,94,255 tex=tramtexpage mask=null
+      mat rgba=255,255,255,255 tex=vehiclelights128 mask=null
+      mat rgba=0,0,0,127 tex=null mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=tramtexpage mask=null
+      mat rgba=94,94,94,255 tex=tramtexpage mask=null
+      mat rgba=255,255,255,255 tex=tramwood mask=null
+      mat rgba=94,94,94,255 tex=tramwood mask=null
+      mat rgba=255,255,255,128 tex=vehiclegeneric256 mask=null
+  atomic[1] frame=23 "extra3" geom=1 v=8 t=4 bbox(x,y,z)=[[-1.19,1.19],[-1.41,0.91],[-1.64,-1.42]] flags=0xb3
+      mat rgba=255,255,255,255 tex=tram92signs128 mask=null
+  atomic[2] frame=24 "extra1" geom=2 v=8 t=4 bbox(x,y,z)=[[-1.19,1.19],[-1.41,0.91],[-1.64,-1.42]] flags=0xb3
+      mat rgba=255,255,255,255 tex=tram92signs128 mask=null
+  atomic[3] frame=25 "extra2" geom=3 v=8 t=4 bbox(x,y,z)=[[-1.19,1.19],[-1.41,0.91],[-1.64,-1.42]] flags=0xb3
+      mat rgba=255,255,255,255 tex=tram92signs128 mask=null
+  atomic[4] frame=26 "extra4" geom=4 v=8 t=4 bbox(x,y,z)=[[-1.19,1.19],[-1.41,0.91],[-1.64,-1.42]] flags=0xb3
+      mat rgba=255,255,255,255 tex=tram92signs128 mask=null
+  atomic[5] frame=22 "door_lf_ok" geom=5 v=3 t=1 bbox(x,y,z)=[[-0.04,0.04],[-0.14,0.14],[-0.05,0.05]] flags=0x37
+      mat rgba=255,255,255,255 tex=tramtexpage mask=null
+  atomic[6] frame=21 "door_rf_ok" geom=6 v=3 t=1 bbox(x,y,z)=[[-0.04,0.04],[-0.14,0.14],[-0.05,0.05]] flags=0x37
+      mat rgba=255,255,255,255 tex=tramtexpage mask=null
+  atomic[7] frame=9 "bogie_front" geom=7 v=500 t=312 bbox(x,y,z)=[[-0.62,0.62],[-0.82,0.82],[-0.23,0.23]] flags=0x77
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=94,94,94,255 tex=tramtexpage mask=null
+  atomic[8] frame=20 "wheel" geom=8 v=86 t=82 bbox(x,y,z)=[[-0.07,0.07],[-0.31,0.31],[-0.31,0.31]] flags=0x77
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=94,94,94,255 tex=tramtexpage mask=null
+  atomic[9] frame=11 "chassis_vlo" geom=9 v=194 t=88 bbox(x,y,z)=[[-1.23,1.23],[-4.33,4.33],[-1.1,1.91]] flags=0xf3
+      mat rgba=60,255,0,255 tex=tramtexpage mask=null
+      mat rgba=94,94,94,255 tex=tramtexpage mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=tramtexpage mask=null
+      mat rgba=255,255,255,255 tex=tramwood mask=null
+
+=== streak.dff  198529 bytes  sha256 b0b1dec8565bc67d8bfc71dc50eb1cbbee10f7ef2e8cf9c0aee2b2b396a715f5
+frames 23  atomics 6  geometries 6
+  frame[0] "streak" parent=-1 pos=0,0,0
+  frame[1] "chassis_dummy" parent=0 pos=0,0,0
+  frame[2] "exhaust" parent=0 pos=0,-0.075,2.056
+  frame[3] "headlights" parent=0 pos=1.175,8.05,-0.788
+  frame[4] "ped_frontseat" parent=0 pos=0.707,5.991,0.365
+  frame[5] "taillights" parent=0 pos=0.69,-8.14,-1.116
+  frame[6] "door_lf_dummy" parent=1 pos=-1.479,6.534,0.252
+  frame[7] "door_rf_dummy" parent=1 pos=1.479,6.534,0.252
+  frame[8] "chassis" parent=1 pos=0,0,-0.122
+  frame[9] "chassis_vlo" parent=1 pos=0,0.191,-0.161
+  frame[10] "bogie_front" parent=1 pos=-0.001,5.004,-1.656
+  frame[11] "bogie_rear" parent=1 pos=-0.001,-4.821,-1.656
+  frame[12] "wheel_rb2_dummy" parent=11 pos=0.893,-1.447,-0.268
+  frame[13] "wheel_lb2_dummy" parent=11 pos=-0.891,-1.447,-0.268
+  frame[14] "wheel_lb1_dummy" parent=11 pos=-0.891,1.445,-0.268
+  frame[15] "wheel_rb1_dummy" parent=11 pos=0.893,1.445,-0.268
+  frame[16] "wheel_rf2_dummy" parent=10 pos=0.893,-1.447,-0.268
+  frame[17] "wheel_lf2_dummy" parent=10 pos=-0.891,-1.447,-0.268
+  frame[18] "wheel_lf1_dummy" parent=10 pos=-0.891,1.445,-0.268
+  frame[19] "wheel_rf1_dummy" parent=10 pos=0.893,1.445,-0.268
+  frame[20] "wheel" parent=19 pos=0,0,0
+  frame[21] "door_rf_ok" parent=7 pos=0,0,0
+  frame[22] "door_lf_ok" parent=6 pos=0,0,0
+  atomic[0] frame=22 "door_lf_ok" geom=0 v=85 t=59 bbox(x,y,z)=[[0,0.21],[-0.93,0],[-1.17,1.24]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakbody256 mask=null
+      mat rgba=255,255,255,255 tex=streak128 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,128 tex=vehiclegeneric256 mask=null
+  atomic[1] frame=21 "door_rf_ok" geom=1 v=85 t=59 bbox(x,y,z)=[[-0.21,0],[-0.93,0],[-1.17,1.24]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakbody256 mask=null
+      mat rgba=255,255,255,255 tex=streak128 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,128 tex=vehiclegeneric256 mask=null
+  atomic[2] frame=8 "chassis" geom=2 v=2540 t=1792 bbox(x,y,z)=[[-1.66,1.66],[-8.56,8.56],[-2.21,2.21]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakbody256 mask=null
+      mat rgba=255,0,175,255 tex=streakbody256 mask=null
+      mat rgba=255,255,255,255 tex=streak128 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=20,20,20,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=streaklogoside128x256 mask=null
+      mat rgba=255,255,255,255 tex=streaklogofront128x256 mask=null
+      mat rgba=255,255,255,128 tex=vehiclegeneric256 mask=null
+  atomic[3] frame=9 "chassis_vlo" geom=3 v=178 t=96 bbox(x,y,z)=[[-8.37,8.37],[-2.12,2.12],[-1.67,1.65]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakbody256 mask=null
+      mat rgba=255,255,255,255 tex=streak128 mask=null
+      mat rgba=20,20,20,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=streaklogoside128x256 mask=null
+  atomic[4] frame=10 "bogie_front" geom=4 v=824 t=490 bbox(x,y,z)=[[-1.36,1.36],[-2.22,2.22],[-0.57,0.57]] flags=0x77
+      mat rgba=255,255,255,255 tex=streak128 mask=null
+      mat rgba=20,20,20,255 tex=null mask=null
+  atomic[5] frame=20 "wheel" geom=5 v=84 t=78 bbox(x,y,z)=[[-0.11,0.11],[-0.58,0.58],[-0.58,0.58]] flags=0x37
+      mat rgba=255,255,255,255 tex=streak128 mask=null
+
+=== freiflat.dff  115752 bytes  sha256 e903e052ad565ccfbb35d9cff6941909e338d85b54a46fab6404ec719f947ef5
+frames 26  atomics 4  geometries 4
+  frame[0] "freiflat" parent=-1 pos=0,0,0
+  frame[1] "chassis_dummy" parent=0 pos=0,0,0
+  frame[2] "exhaust" parent=0 pos=0.659,-7.83,-1.904
+  frame[3] "headlights" parent=0 pos=0.689,8.853,-0.895
+  frame[4] "taillights" parent=0 pos=0.69,-8.857,-0.89
+  frame[5] "wheel_lb_dummy" parent=0 pos=-0.8,-5.246,-1.92
+  frame[6] "wheel_lf_dummy" parent=0 pos=-0.8,5.247,-1.92
+  frame[7] "wheel_rb_dummy" parent=0 pos=0.8,-5.246,-1.92
+  frame[8] "wheel_rf_dummy" parent=0 pos=0.8,5.247,-1.92
+  frame[9] "chassis_vlo" parent=1 pos=0,0,0
+  frame[10] "bogie_front" parent=1 pos=0,5.247,-1.92
+  frame[11] "bogie_rear" parent=1 pos=0,-5.246,-1.92
+  frame[12] "chassis" parent=1 pos=0,0,0
+  frame[13] "wheel_lb1_dummy" parent=11 pos=-0.834,1.7,0
+  frame[14] "wheel_lb2_dummy" parent=11 pos=-0.834,0,0
+  frame[15] "wheel_lb3_dummy" parent=11 pos=-0.834,-1.7,0
+  frame[16] "wheel_rb1_dummy" parent=11 pos=0.834,1.7,0
+  frame[17] "wheel_rb2_dummy" parent=11 pos=0.834,0,0
+  frame[18] "wheel_rb3_dummy" parent=11 pos=0.834,-1.7,0
+  frame[19] "wheel_lf1_dummy" parent=10 pos=-0.834,1.7,0
+  frame[20] "wheel_lf2_dummy" parent=10 pos=-0.834,0,0
+  frame[21] "wheel_lf3_dummy" parent=10 pos=-0.834,-1.7,0
+  frame[22] "wheel_rf1_dummy" parent=10 pos=0.834,1.7,0
+  frame[23] "wheel_rf2_dummy" parent=10 pos=0.834,0,0
+  frame[24] "wheel_rf3_dummy" parent=10 pos=0.834,-1.7,0
+  frame[25] "wheel" parent=22 pos=0,0,0
+  atomic[0] frame=9 "chassis_vlo" geom=0 v=24 t=12 bbox(x,y,z)=[[-8.52,8.93],[-2.36,-1.05],[-1.54,1.54]] flags=0x37
+      mat rgba=255,255,255,255 tex=freiflat92floor128 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freiflat92texpage128 mask=null
+  atomic[1] frame=10 "bogie_front" geom=1 v=840 t=518 bbox(x,y,z)=[[-1.17,1.17],[-2.41,2.36],[-0.43,0.6]] flags=0x77
+      mat rgba=70,70,70,255 tex=freiflat92texpage128 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freiflat92texpage128 mask=null
+  atomic[2] frame=25 "wheel" geom=2 v=86 t=82 bbox(x,y,z)=[[-0.13,0.13],[-0.58,0.58],[-0.58,0.58]] flags=0x37
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freiflat92texpage128 mask=null
+  atomic[3] frame=12 "chassis" geom=3 v=1356 t=1099 bbox(x,y,z)=[[-1.59,1.59],[-9.07,9.08],[-2.52,-0.16]] flags=0x77
+      mat rgba=70,70,70,255 tex=freiflat92texpage128 mask=null
+      mat rgba=255,255,255,255 tex=freiflat92floor128 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclelights128 mask=null
+      mat rgba=0,0,0,127 tex=null mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=255,255,255,255 tex=freiflat92texpage128 mask=null
+
+=== streakc.dff  232127 bytes  sha256 84bb7cd0ee299cae0b36f61fba49361eec3d34f4ec7db2ae5c20c6d93004e984
+frames 22  atomics 6  geometries 6
+  frame[0] "streakc" parent=-1 pos=0,0,0
+  frame[1] "chassis_dummy" parent=0 pos=0,0,0
+  frame[2] "headlights" parent=0 pos=1.087,10.002,-1.314
+  frame[3] "ped_frontseat" parent=0 pos=0,1.962,-1.13
+  frame[4] "taillights" parent=0 pos=1.079,-10.032,-1.285
+  frame[5] "door_lf_dummy" parent=1 pos=-1.398,0.254,-0.868
+  frame[6] "door_rf_dummy" parent=1 pos=1.398,0.254,-0.868
+  frame[7] "chassis" parent=1 pos=0,0,0.032
+  frame[8] "chassis_vlo" parent=1 pos=0,0,-0.174
+  frame[9] "bogie_front" parent=1 pos=-0.001,6.766,-1.656
+  frame[10] "bogie_rear" parent=1 pos=-0.001,-7.026,-1.656
+  frame[11] "wheel_rb2_dummy" parent=10 pos=0.893,-1.447,-0.268
+  frame[12] "wheel_lb2_dummy" parent=10 pos=-0.891,-1.447,-0.268
+  frame[13] "wheel_lb1_dummy" parent=10 pos=-0.891,1.445,-0.268
+  frame[14] "wheel_rb1_dummy" parent=10 pos=0.893,1.445,-0.268
+  frame[15] "wheel_lf1_dummy" parent=9 pos=-0.891,1.442,-0.268
+  frame[16] "wheel_rf1_dummy" parent=9 pos=0.894,1.441,-0.268
+  frame[17] "wheel_lf2_dummy" parent=9 pos=-0.891,-1.451,-0.268
+  frame[18] "wheel_rf2_dummy" parent=9 pos=0.894,-1.451,-0.268
+  frame[19] "wheel" parent=16 pos=-0.004,0.004,0
+  frame[20] "door_rf_ok" parent=6 pos=0,0,0
+  frame[21] "door_lf_ok" parent=5 pos=0,0,0
+  atomic[0] frame=21 "door_lf_ok" geom=0 v=104 t=58 bbox(x,y,z)=[[-0.08,0.14],[-0.74,0],[-0.9,1.17]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakcbody128 mask=null
+      mat rgba=255,255,255,255 tex=streakc128x64 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+  atomic[1] frame=20 "door_rf_ok" geom=1 v=104 t=58 bbox(x,y,z)=[[-0.14,0.08],[-0.74,0],[-0.9,1.17]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakcbody128 mask=null
+      mat rgba=255,255,255,255 tex=streakc128x64 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+  atomic[2] frame=7 "chassis" geom=2 v=3161 t=1812 bbox(x,y,z)=[[-10.52,10.52],[-2.07,2.09],[-1.57,1.57]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakcbody128 mask=null
+      mat rgba=255,255,255,255 tex=streakc128x64 mask=null
+      mat rgba=7,7,7,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=streakclogoside128x256 mask=null
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+  atomic[3] frame=8 "chassis_vlo" geom=3 v=280 t=150 bbox(x,y,z)=[[-10.02,10.02],[-2.2,2.3],[-1.66,1.66]] flags=0xf3
+      mat rgba=60,255,0,255 tex=streakcbody128 mask=null
+      mat rgba=255,255,255,255 tex=streakc128x64 mask=null
+      mat rgba=7,7,7,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=streakclogoside128x256 mask=null
+  atomic[4] frame=9 "bogie_front" geom=4 v=824 t=490 bbox(x,y,z)=[[-1.36,1.36],[-2.22,2.22],[-0.57,0.57]] flags=0x37
+      mat rgba=255,255,255,255 tex=streakc128x64 mask=null
+  atomic[5] frame=19 "wheel" geom=5 v=84 t=78 bbox(x,y,z)=[[-0.11,0.11],[-0.58,0.58],[-0.58,0.58]] flags=0x37
+      mat rgba=255,255,255,255 tex=streakc128x64 mask=null
+
+=== freibox.dff  150465 bytes  sha256 1ed6666e6ed0762c0bc9e41475bca4a1828dc02d5dda5a97ba01ac7f9703f6b6
+frames 22  atomics 6  geometries 6
+  frame[0] "freibox" parent=-1 pos=0,0,0
+  frame[1] "chassis_dummy" parent=0 pos=0,0,0
+  frame[2] "exhaust" parent=0 pos=0.659,-7.83,-1.904
+  frame[3] "headlights" parent=0 pos=0.689,8.853,-0.895
+  frame[4] "taillights" parent=0 pos=0.69,-8.857,-0.89
+  frame[5] "chassis_vlo" parent=1 pos=0,0,0
+  frame[6] "chassis" parent=1 pos=0,0,0
+  frame[7] "door_lf_dummy" parent=1 pos=-1.619,-3.426,0.251
+  frame[8] "door_rf_dummy" parent=1 pos=1.619,-3.426,0.251
+  frame[9] "bogie_front" parent=1 pos=0,6.593,-1.92
+  frame[10] "bogie_rear" parent=1 pos=0,-6.593,-1.92
+  frame[11] "wheel_rb1_dummy" parent=10 pos=0.834,1.171,0
+  frame[12] "wheel_rb2_dummy" parent=10 pos=0.834,-1.17,0
+  frame[13] "wheel_lb2_dummy" parent=10 pos=-0.834,-1.17,0
+  frame[14] "wheel_lb1_dummy" parent=10 pos=-0.834,1.171,0
+  frame[15] "wheel_rf1_dummy" parent=9 pos=0.834,1.17,0
+  frame[16] "wheel_rf2_dummy" parent=9 pos=0.834,-1.171,0
+  frame[17] "wheel_lf1_dummy" parent=9 pos=-0.834,1.17,0
+  frame[18] "wheel_lf2_dummy" parent=9 pos=-0.834,-1.171,0
+  frame[19] "wheel" parent=15 pos=0,0,0
+  frame[20] "door_rf_ok" parent=8 pos=0,0,0
+  frame[21] "door_lf_ok" parent=7 pos=0,0,0
+  atomic[0] frame=5 "chassis_vlo" geom=0 v=28 t=14 bbox(x,y,z)=[[-8.86,8.86],[-2.03,2.17],[-1.54,1.54]] flags=0x77
+      mat rgba=0,0,0,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=freibox92texpage256 mask=null
+  atomic[1] frame=6 "chassis" geom=1 v=2280 t=1482 bbox(x,y,z)=[[-1.73,1.73],[-8.92,8.92],[-2.24,2.24]] flags=0x77
+      mat rgba=255,255,255,255 tex=vehiclegeneric256 mask=null
+      mat rgba=0,0,0,255 tex=null mask=null
+      mat rgba=0,0,0,140 tex=null mask=null
+      mat rgba=255,255,255,255 tex=freibox92texpage256 mask=null
+  atomic[2] frame=21 "door_lf_ok" geom=2 v=136 t=74 bbox(x,y,z)=[[-0.09,0.09],[-1.66,1.66],[-1.5,1.5]] flags=0x77
+      mat rgba=0,0,0,255 tex=null mask=null
+      mat rgba=0,0,0,140 tex=null mask=null
+      mat rgba=255,255,255,255 tex=freibox92texpage256 mask=null
+  atomic[3] frame=20 "door_rf_ok" geom=3 v=136 t=74 bbox(x,y,z)=[[-0.09,0.09],[-1.66,1.66],[-1.5,1.5]] flags=0x77
+      mat rgba=0,0,0,255 tex=null mask=null
+      mat rgba=0,0,0,140 tex=null mask=null
+      mat rgba=255,255,255,255 tex=freibox92texpage256 mask=null
+  atomic[4] frame=9 "bogie_front" geom=4 v=612 t=462 bbox(x,y,z)=[[-1.23,1.23],[-1.67,1.67],[-0.48,0.6]] flags=0x77
+      mat rgba=117,104,88,255 tex=null mask=null
+      mat rgba=0,0,0,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=freibox92texpage256 mask=null
+      mat rgba=70,70,70,255 tex=freibox92texpage256 mask=null
+  atomic[5] frame=19 "wheel" geom=5 v=112 t=92 bbox(x,y,z)=[[-0.13,0.13],[-0.58,0.58],[-0.58,0.58]] flags=0x77
+      mat rgba=0,0,0,255 tex=null mask=null
+      mat rgba=255,255,255,255 tex=freibox92texpage256 mask=null
+      mat rgba=70,70,70,255 tex=freibox92texpage256 mask=null

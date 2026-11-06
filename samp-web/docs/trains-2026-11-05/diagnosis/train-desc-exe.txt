@@ -1,0 +1,30 @@
+gta_sa.exe sha256 a559aa772fd136379155efa71f00c47aad34bbfeae6196b0fe1047d0645cbd26
+ms_vehicleDescs[6] (TRAIN) -> VA 0x8a7068
+ 0 door_lf_dummy      id= 1 flags=0x00000022 DAMAGEABLE|LEFT
+ 1 door_rf_dummy      id= 2 flags=0x00000042 DAMAGEABLE|RIGHT
+ 2 wheel_rf1_dummy    id= 3 flags=0x00010040 RIGHT|MAIN_WHEEL
+ 3 wheel_rf2_dummy    id= 4 flags=0x00000044 WHEEL|RIGHT
+ 4 wheel_rf3_dummy    id= 5 flags=0x00000044 WHEEL|RIGHT
+ 5 wheel_rb1_dummy    id= 6 flags=0x00000044 WHEEL|RIGHT
+ 6 wheel_rb2_dummy    id= 7 flags=0x00000044 WHEEL|RIGHT
+ 7 wheel_rb3_dummy    id= 8 flags=0x00000044 WHEEL|RIGHT
+ 8 wheel_lf1_dummy    id= 9 flags=0x00000024 WHEEL|LEFT
+ 9 wheel_lf2_dummy    id=10 flags=0x00000024 WHEEL|LEFT
+10 wheel_lf3_dummy    id=11 flags=0x00000024 WHEEL|LEFT
+11 wheel_lb1_dummy    id=12 flags=0x00000024 WHEEL|LEFT
+12 wheel_lb2_dummy    id=13 flags=0x00000024 WHEEL|LEFT
+13 wheel_lb3_dummy    id=14 flags=0x00000024 WHEEL|LEFT
+14 bogie_front        id=15 flags=0x00100000 TRAIN_FRONT_BOGIE
+15 bogie_rear         id=16 flags=0x00200000 TRAIN_REAR_BOGIE
+16 ped_frontseat      id= 4 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+17 ped_backseat       id= 5 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+18 headlights         id= 0 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+19 taillights         id= 1 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+20 headlights2        id= 2 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+21 taillights2        id= 3 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+22 exhaust            id= 6 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+23 engine             id= 7 flags=0x00000009 VEH_STRUCT_PART|DUMMY
+24 ped_left_entry     id= 9 flags=0x00000019 VEH_STRUCT_PART|DUMMY|DOOR
+25 ped_mid_entry      id=10 flags=0x00000019 VEH_STRUCT_PART|DUMMY|DOOR
+26 ped_right_entry    id=11 flags=0x00000019 VEH_STRUCT_PART|DUMMY|DOOR
+table raw bytes sha256 587712ac4aec22674bbe49d7e74fc5177a6386052a763823c8989a55599a3631 bytes 660

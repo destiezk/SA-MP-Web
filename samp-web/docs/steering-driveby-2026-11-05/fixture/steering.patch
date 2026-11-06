@@ -1,0 +1,69 @@
+--- derby-v6-before.pwn	2026-11-05 19:48:05
++++ derby-steering-proposed.pwn	2026-11-05 19:48:05
+@@ -54,6 +54,7 @@
+     gVcVehicle[MAX_PLAYERS] = {INVALID_VEHICLE_ID, ...},
+     bool:gVcActive[MAX_PLAYERS],
+     bool:gVcBlocked[MAX_PLAYERS],
++    bool:gSdActive[MAX_PLAYERS],
+     gPlayWall[MAX_PLAYERS] = {INVALID_OBJECT_ID, ...},
+     gPlayBlock[MAX_PLAYERS] = {INVALID_VEHICLE_ID, ...},
+     gPlayCar[MAX_PLAYERS] = {INVALID_VEHICLE_ID, ...},
+@@ -260,6 +261,7 @@
+     gDcFreezeGeneration[playerid]++;
+     gPmTrace[playerid] = 0;
+     gVoActive[playerid] = false;
++    gSdActive[playerid] = false;
+     ClearVehicleCombatProof(playerid);
+     ClearColdProof(playerid);
+     gColdProofActive[playerid] = false;
+@@ -732,7 +734,18 @@
+         if(vehicle != INVALID_VEHICLE_ID) { GetVehicleHealth(vehicle, health); GetVehiclePos(vehicle, x, y, z); }
+         GetPlayerHealth(playerid, playerHealth);
+         printf("[vccheck] player=%d tag=%s state=%d vehicle=%d health=%.5f playerHealth=%.5f pos=%.5f,%.5f,%.5f", playerid, cmdtext[9], _:GetPlayerState(playerid), vehicle, health, playerHealth, x, y, z);
++    }
++    // Steering/free-aim gate oracle (additive): /sdon makes OnPlayerWeaponShot print [sdshot] with the server view of the bullet.
++    else if(strcmp("/sdon", cmdtext, true) == 0)
++    {
++        gSdActive[playerid] = true;
++        printf("[sdon] player=%d", playerid);
+     }
++    else if(strcmp("/sdoff", cmdtext, true) == 0)
++    {
++        gSdActive[playerid] = false;
++        printf("[sdoff] player=%d", playerid);
++    }
+     else if(strcmp("/vcclear", cmdtext, true) == 0)
+     {
+         ClearVehicleCombatProof(playerid);
+@@ -3122,9 +3135,31 @@
+ public OnPlayerWeaponShot(playerid, WEAPON:weaponid, BULLET_HIT_TYPE:hittype, hitid, Float:fX, Float:fY, Float:fZ)
+ {
+     if(gVcActive[playerid]) printf("[vcshot] player=%d weapon=%d type=%d hit=%d offset=%.5f,%.5f,%.5f", playerid, _:weaponid, _:hittype, hitid, fX, fY, fZ);
++    if(gSdActive[playerid]) SteeringShotLog(playerid, _:weaponid, _:hittype, hitid, fX, fY, fZ);
+     return gVcBlocked[playerid] ? 0 : 1;
+ }
+ 
++// Server view of one shot for the steering/free-aim gate: last-shot vectors (origin/hit), the 203 camera front, keys incl. steering axis, car pose.
++SteeringShotLog(playerid, weapon, hittype, hitid, Float:offX, Float:offY, Float:offZ)
++{
++    new vehicle = GetPlayerVehicleID(playerid);
++    new Float:ox, Float:oy, Float:oz, Float:hx, Float:hy, Float:hz, Float:cfx, Float:cfy, Float:cfz, Float:cpx, Float:cpy, Float:cpz;
++    new Float:x, Float:y, Float:z, Float:qw, Float:qx, Float:qy, Float:qz, Float:vx, Float:vy, Float:vz;
++    new KEY:keys, updown, leftright;
++    GetPlayerLastShotVectors(playerid, ox, oy, oz, hx, hy, hz);
++    GetPlayerCameraFrontVector(playerid, cfx, cfy, cfz);
++    GetPlayerCameraPos(playerid, cpx, cpy, cpz);
++    GetPlayerKeys(playerid, keys, updown, leftright);
++    if(vehicle != 0 && vehicle != INVALID_VEHICLE_ID)
++    {
++        GetVehiclePos(vehicle, x, y, z);
++        GetVehicleRotationQuat(vehicle, qw, qx, qy, qz);
++        GetVehicleVelocity(vehicle, vx, vy, vz);
++    }
++    printf("[sdshot] player=%d weapon=%d type=%d hit=%d state=%d vehicle=%d seat=%d origin=%.5f,%.5f,%.5f hitpos=%.5f,%.5f,%.5f offset=%.5f,%.5f,%.5f camfront=%.5f,%.5f,%.5f campos=%.5f,%.5f,%.5f cammode=%d keys=%d ud=%d lr=%d car=%.5f,%.5f,%.5f quat=%.5f,%.5f,%.5f,%.5f velocity=%.5f,%.5f,%.5f", playerid, weapon, hittype, hitid, _:GetPlayerState(playerid), vehicle, GetPlayerVehicleSeat(playerid), ox, oy, oz, hx, hy, hz, offX, offY, offZ, cfx, cfy, cfz, cpx, cpy, cpz, _:GetPlayerCameraMode(playerid), _:keys, updown, leftright, x, y, z, qw, qx, qy, qz, vx, vy, vz);
++    return 1;
++}
++
+ ClearVehicleCombatProof(playerid)
+ {
+     if(gVcVehicle[playerid] != INVALID_VEHICLE_ID) DestroyVehicle(gVcVehicle[playerid]);

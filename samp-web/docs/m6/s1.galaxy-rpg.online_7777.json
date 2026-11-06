@@ -1,0 +1,20 @@
+{
+  "target": "s1.galaxy-rpg.online:7777",
+  "nick": "webprobe711",
+  "at": "2026-10-18T03:47:28.314Z",
+  "info": {
+    "passworded": false,
+    "players": 27,
+    "maxPlayers": 1000,
+    "hostname": "GalaxY I (0.3.7) [RUS/UA]",
+    "gamemode": "GalaxY-RPG (PC/Android)",
+    "language": "Русский",
+    "ping": 36
+  },
+  "rules": {
+    "error": "Error: query 'r' to s1.galaxy-rpg.online:7777 timed out"
+  },
+  "join": {
+    "error": "Error: unknown ID_AUTH_KEY challenge \"1AE07BEB6ABB1E2A\" (len 16)"
+  }
+}

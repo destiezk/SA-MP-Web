@@ -1,0 +1,39 @@
+--- omp-server/gamemodes/derby.pwn	2026-11-03 21:59:24
++++ samp-web/docs/train-track-2026-11-03/fixture-preparation/derby-train-proposed.pwn	2026-11-04 02:09:53
+@@ -2105,6 +2105,36 @@
+     }
+     // Tuning-visual fixture (docs/tuning-visual-2026-10-30): these three LEAVE the change on a server vehicle so an
+     // observer client can look at it. Target = the player's /vcsetup vehicle (gVcVehicle), else the derby car.
++    // Train initial-placement proof: one locomotive at midpoint of track0 nodes 0-1.
++    else if(strcmp("/trainsetup ", cmdtext, true, 12) == 0)
++    {
++        new model = strval(cmdtext[12]);
++        if(model != 537 && model != 538 && model != 449) return 1;
++        if(gVcVehicle[playerid] != INVALID_VEHICLE_ID) DestroyVehicle(gVcVehicle[playerid]);
++        RemovePlayerFromVehicle(playerid);
++        SetPlayerInterior(playerid, 0);
++        SetPlayerVirtualWorld(playerid, 0);
++        SetPlayerPos(playerid, 2545.0, 2285.0, 5.0);
++        SetPlayerFacingAngle(playerid, 270.0);
++        SetCameraBehindPlayer(playerid);
++        gVcVehicle[playerid] = CreateVehicle(model, 2557.25, 2285.125, 2.0625, 0.0, 1, 1, -1);
++        new Float:x, Float:y, Float:z, Float:a;
++        GetVehiclePos(gVcVehicle[playerid], x, y, z);
++        GetVehicleZAngle(gVcVehicle[playerid], a);
++        printf("[trainsetup] player=%d vehicle=%d model=%d pos=%.6f,%.6f,%.6f angle=%.3f", playerid, gVcVehicle[playerid], GetVehicleModel(gVcVehicle[playerid]), x, y, z, a);
++        return 1;
++    }
++    else if(strcmp("/trainwatch", cmdtext, true) == 0)
++    {
++        RemovePlayerFromVehicle(playerid);
++        SetPlayerInterior(playerid, 0);
++        SetPlayerVirtualWorld(playerid, 0);
++        SetPlayerPos(playerid, 2545.0, 2285.0, 5.0);
++        SetPlayerFacingAngle(playerid, 270.0);
++        SetCameraBehindPlayer(playerid);
++        printf("[trainwatch] player=%d", playerid);
++        return 1;
++    }
+     else if(strcmp("/vtunecar ", cmdtext, true, 10) == 0)
+     {
+         // /vtunecar <model> — replace the /vcsetup vehicle by <model> at the same spot (2443,-1655,12.9), unoccupied.

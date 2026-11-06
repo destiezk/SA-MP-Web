@@ -1,0 +1,245 @@
+
+GTA San Andreas/gta_sa.exe:	file format coff-i386
+
+Disassembly of section .text:
+
+00401000 <.text>:
+  6f55d0: 64 a1 00 00 00 00            	mov	eax, dword ptr fs:[0x0]
+  6f55d6: 6a ff                        	push	-0x1
+  6f55d8: 68 ab 8a 84 00               	push	0x848aab
+  6f55dd: 50                           	push	eax
+  6f55de: 8b 44 24 14                  	mov	eax, dword ptr [esp + 0x14]
+  6f55e2: 64 89 25 00 00 00 00         	mov	dword ptr fs:[0x0], esp
+  6f55e9: 8b 08                        	mov	ecx, dword ptr [eax]
+  6f55eb: 83 ec 24                     	sub	esp, 0x24
+  6f55ee: 85 c9                        	test	ecx, ecx
+  6f55f0: 55                           	push	ebp
+  6f55f1: 56                           	push	esi
+  6f55f2: 57                           	push	edi
+  6f55f3: 0f 85 e8 01 00 00            	jne	0x6f57e1 <.text+0x2f47e1>
+  6f55f9: 53                           	push	ebx
+  6f55fa: 68 30 b5 00 00               	push	0xb530
+  6f55ff: e8 91 bb 12 00               	call	0x821195 <.text+0x420195>
+  6f5604: 8b 4c 24 48                  	mov	ecx, dword ptr [esp + 0x48]
+  6f5608: 68 6c 9c 85 00               	push	0x859c6c
+  6f560d: 8b d8                        	mov	ebx, eax
+  6f560f: 68 30 b5 00 00               	push	0xb530
+  6f5614: 53                           	push	ebx
+  6f5615: 51                           	push	ecx
+  6f5616: e8 75 32 e4 ff               	call	0x538890 <.text+0x137890>
+  6f561b: 8a 0b                        	mov	cl, byte ptr [ebx]
+  6f561d: 83 c4 14                     	add	esp, 0x14
+  6f5620: 33 ed                        	xor	ebp, ebp
+  6f5622: 33 f6                        	xor	esi, esi
+  6f5624: 80 f9 0a                     	cmp	cl, 0xa
+  6f5627: 74 17                        	je	0x6f5640 <.text+0x2f4640>
+  6f5629: ba 70 16 b7 00               	mov	edx, 0xb71670
+  6f562e: 8b c3                        	mov	eax, ebx
+  6f5630: 2b d3                        	sub	edx, ebx
+  6f5632: 46                           	inc	esi
+  6f5633: 88 0c 02                     	mov	byte ptr [edx + eax], cl
+  6f5636: 8a 48 01                     	mov	cl, byte ptr [eax + 0x1]
+  6f5639: 45                           	inc	ebp
+  6f563a: 40                           	inc	eax
+  6f563b: 80 f9 0a                     	cmp	cl, 0xa
+  6f563e: 75 f2                        	jne	0x6f5632 <.text+0x2f4632>
+  6f5640: c6 86 70 16 b7 00 00         	mov	byte ptr [esi + 0xb71670], 0x0
+  6f5647: 45                           	inc	ebp
+  6f5648: bf 70 16 b7 00               	mov	edi, 0xb71670
+  6f564d: be 84 24 87 00               	mov	esi, 0x872484
+  6f5652: b9 0a 00 00 00               	mov	ecx, 0xa
+  6f5657: 33 d2                        	xor	edx, edx
+  6f5659: f3 a6                        	rep		cmpsb	byte ptr [esi], byte ptr es:[edi]
+  6f565b: 75 2b                        	jne	0x6f5688 <.text+0x2f4688>
+  6f565d: 8a 04 2b                     	mov	al, byte ptr [ebx + ebp]
+  6f5660: 33 c9                        	xor	ecx, ecx
+  6f5662: 3c 0a                        	cmp	al, 0xa
+  6f5664: 74 1a                        	je	0x6f5680 <.text+0x2f4680>
+  6f5666: eb 08                        	jmp	0x6f5670 <.text+0x2f4670>
+  6f5668: 8d a4 24 00 00 00 00         	lea	esp, [esp]
+  6f566f: 90                           	nop
+  6f5670: 88 81 70 16 b7 00            	mov	byte ptr [ecx + 0xb71670], al
+  6f5676: 8a 44 2b 01                  	mov	al, byte ptr [ebx + ebp + 0x1]
+  6f567a: 41                           	inc	ecx
+  6f567b: 45                           	inc	ebp
+  6f567c: 3c 0a                        	cmp	al, 0xa
+  6f567e: 75 f0                        	jne	0x6f5670 <.text+0x2f4670>
+  6f5680: c6 81 70 16 b7 00 00         	mov	byte ptr [ecx + 0xb71670], 0x0
+  6f5687: 45                           	inc	ebp
+  6f5688: 8b 74 24 4c                  	mov	esi, dword ptr [esp + 0x4c]
+  6f568c: 56                           	push	esi
+  6f568d: 68 08 95 85 00               	push	0x859508
+  6f5692: 68 70 16 b7 00               	push	0xb71670
+  6f5697: e8 11 ca 12 00               	call	0x8220ad <.text+0x4210ad>
+  6f569c: 8b 36                        	mov	esi, dword ptr [esi]
+  6f569e: 8d 04 b6                     	lea	eax, [esi + 4*esi]
+  6f56a1: d1 e0                        	shl	eax
+  6f56a3: 50                           	push	eax
+  6f56a4: e8 ec ba 12 00               	call	0x821195 <.text+0x420195>
+  6f56a9: 8b f8                        	mov	edi, eax
+  6f56ab: 83 c4 10                     	add	esp, 0x10
+  6f56ae: 89 7c 24 24                  	mov	dword ptr [esp + 0x24], edi
+  6f56b2: 33 c0                        	xor	eax, eax
+  6f56b4: 3b f8                        	cmp	edi, eax
+  6f56b6: 89 44 24 3c                  	mov	dword ptr [esp + 0x3c], eax
+  6f56ba: 74 10                        	je	0x6f56cc <.text+0x2f46cc>
+  6f56bc: 68 70 53 6f 00               	push	0x6f5370
+  6f56c1: 56                           	push	esi
+  6f56c2: 6a 0a                        	push	0xa
+  6f56c4: 57                           	push	edi
+  6f56c5: e8 96 e6 d0 ff               	call	0x403d60 <.text+0x2d60>
+  6f56ca: 8b c7                        	mov	eax, edi
+  6f56cc: 8b 7c 24 48                  	mov	edi, dword ptr [esp + 0x48]
+  6f56d0: 8b 4c 24 4c                  	mov	ecx, dword ptr [esp + 0x4c]
+  6f56d4: 89 07                        	mov	dword ptr [edi], eax
+  6f56d6: 8b 01                        	mov	eax, dword ptr [ecx]
+  6f56d8: 33 f6                        	xor	esi, esi
+  6f56da: 3b c6                        	cmp	eax, esi
+  6f56dc: 89 74 24 20                  	mov	dword ptr [esp + 0x20], esi
+  6f56e0: 0f 8e f1 00 00 00            	jle	0x6f57d7 <.text+0x2f47d7>
+  6f56e6: c7 44 24 1c f8 48 8d 00      	mov	dword ptr [esp + 0x1c], 0x8d48f8
+  6f56ee: 8b ff                        	mov	edi, edi
+  6f56f0: 8a 04 2b                     	mov	al, byte ptr [ebx + ebp]
+  6f56f3: 3c 0a                        	cmp	al, 0xa
+  6f56f5: 74 15                        	je	0x6f570c <.text+0x2f470c>
+  6f56f7: b9 70 16 b7 00               	mov	ecx, 0xb71670
+  6f56fc: 8d 64 24 00                  	lea	esp, [esp]
+  6f5700: 88 01                        	mov	byte ptr [ecx], al
+  6f5702: 8a 44 2b 01                  	mov	al, byte ptr [ebx + ebp + 0x1]
+  6f5706: 41                           	inc	ecx
+  6f5707: 45                           	inc	ebp
+  6f5708: 3c 0a                        	cmp	al, 0xa
+  6f570a: 75 f4                        	jne	0x6f5700 <.text+0x2f4700>
+  6f570c: 8d 54 24 24                  	lea	edx, [esp + 0x24]
+  6f5710: 52                           	push	edx
+  6f5711: 8d 44 24 1c                  	lea	eax, [esp + 0x1c]
+  6f5715: 50                           	push	eax
+  6f5716: 8d 4c 24 1c                  	lea	ecx, [esp + 0x1c]
+  6f571a: 51                           	push	ecx
+  6f571b: 8d 54 24 1c                  	lea	edx, [esp + 0x1c]
+  6f571f: 52                           	push	edx
+  6f5720: 68 78 24 87 00               	push	0x872478
+  6f5725: 68 70 16 b7 00               	push	0xb71670
+  6f572a: 45                           	inc	ebp
+  6f572b: e8 7d c9 12 00               	call	0x8220ad <.text+0x4210ad>
+  6f5730: d9 44 24 28                  	fld	dword ptr [esp + 0x28]
+  6f5734: d8 0d 00 90 85 00            	fmul	dword ptr [0x859000]
+  6f573a: 83 c4 18                     	add	esp, 0x18
+  6f573d: e8 fe c3 12 00               	call	0x821b40 <.text+0x420b40>
+  6f5742: 8b 0f                        	mov	ecx, dword ptr [edi]
+  6f5744: 66 89 04 0e                  	mov	word ptr [esi + ecx], ax
+  6f5748: d9 44 24 14                  	fld	dword ptr [esp + 0x14]
+  6f574c: d8 0d 00 90 85 00            	fmul	dword ptr [0x859000]
+  6f5752: e8 e9 c3 12 00               	call	0x821b40 <.text+0x420b40>
+  6f5757: 8b 17                        	mov	edx, dword ptr [edi]
+  6f5759: 66 89 44 16 02               	mov	word ptr [esi + edx + 0x2], ax
+  6f575e: d9 44 24 18                  	fld	dword ptr [esp + 0x18]
+  6f5762: d8 0d 00 90 85 00            	fmul	dword ptr [0x859000]
+  6f5768: e8 d3 c3 12 00               	call	0x821b40 <.text+0x420b40>
+  6f576d: 8b 0f                        	mov	ecx, dword ptr [edi]
+  6f576f: 66 89 44 0e 04               	mov	word ptr [esi + ecx + 0x4], ax
+  6f5774: 8b 44 24 54                  	mov	eax, dword ptr [esp + 0x54]
+  6f5778: 85 c0                        	test	eax, eax
+  6f577a: 75 41                        	jne	0x6f57bd <.text+0x2f47bd>
+  6f577c: 8b 44 24 24                  	mov	eax, dword ptr [esp + 0x24]
+  6f5780: 85 c0                        	test	eax, eax
+  6f5782: 74 39                        	je	0x6f57bd <.text+0x2f47bd>
+  6f5784: 8b 44 24 14                  	mov	eax, dword ptr [esp + 0x14]
+  6f5788: 8b 54 24 10                  	mov	edx, dword ptr [esp + 0x10]
+  6f578c: 8b 4c 24 18                  	mov	ecx, dword ptr [esp + 0x18]
+  6f5790: 89 44 24 2c                  	mov	dword ptr [esp + 0x2c], eax
+  6f5794: 8b 44 24 1c                  	mov	eax, dword ptr [esp + 0x1c]
+  6f5798: 89 54 24 28                  	mov	dword ptr [esp + 0x28], edx
+  6f579c: 89 4c 24 30                  	mov	dword ptr [esp + 0x30], ecx
+  6f57a0: 8b 4c 24 28                  	mov	ecx, dword ptr [esp + 0x28]
+  6f57a4: 8b d0                        	mov	edx, eax
+  6f57a6: 89 0a                        	mov	dword ptr [edx], ecx
+  6f57a8: 8b 4c 24 2c                  	mov	ecx, dword ptr [esp + 0x2c]
+  6f57ac: 89 4a 04                     	mov	dword ptr [edx + 0x4], ecx
+  6f57af: 8b 4c 24 30                  	mov	ecx, dword ptr [esp + 0x30]
+  6f57b3: 83 c0 0c                     	add	eax, 0xc
+  6f57b6: 89 4a 08                     	mov	dword ptr [edx + 0x8], ecx
+  6f57b9: 89 44 24 1c                  	mov	dword ptr [esp + 0x1c], eax
+  6f57bd: 8b 44 24 20                  	mov	eax, dword ptr [esp + 0x20]
+  6f57c1: 8b 54 24 4c                  	mov	edx, dword ptr [esp + 0x4c]
+  6f57c5: 8b 0a                        	mov	ecx, dword ptr [edx]
+  6f57c7: 40                           	inc	eax
+  6f57c8: 83 c6 0a                     	add	esi, 0xa
+  6f57cb: 3b c1                        	cmp	eax, ecx
+  6f57cd: 89 44 24 20                  	mov	dword ptr [esp + 0x20], eax
+  6f57d1: 0f 8c 19 ff ff ff            	jl	0x6f56f0 <.text+0x2f46f0>
+  6f57d7: 53                           	push	ebx
+  6f57d8: e8 d1 bb 12 00               	call	0x8213ae <.text+0x4203ae>
+  6f57dd: 83 c4 04                     	add	esp, 0x4
+  6f57e0: 5b                           	pop	ebx
+  6f57e1: 8b 44 24 48                  	mov	eax, dword ptr [esp + 0x48]
+  6f57e5: d9 05 50 8b 85 00            	fld	dword ptr [0x858b50]
+  6f57eb: 83 38 00                     	cmp	dword ptr [eax], 0x0
+  6f57ee: 0f 8e bc 00 00 00            	jle	0x6f58b0 <.text+0x2f48b0>
+  6f57f4: 8b 4c 24 44                  	mov	ecx, dword ptr [esp + 0x44]
+  6f57f8: 8b 31                        	mov	esi, dword ptr [ecx]
+  6f57fa: bd 01 00 00 00               	mov	ebp, 0x1
+  6f57ff: 33 ff                        	xor	edi, edi
+  6f5801: d9 05 3c 8b 85 00            	fld	dword ptr [0x858b3c]
+  6f5807: d8 c9                        	fmul	st, st(1)
+  6f5809: e8 32 c3 12 00               	call	0x821b40 <.text+0x420b40>
+  6f580e: 8b 54 24 44                  	mov	edx, dword ptr [esp + 0x44]
+  6f5812: 8b 4c 24 48                  	mov	ecx, dword ptr [esp + 0x48]
+  6f5816: 66 89 44 37 06               	mov	word ptr [edi + esi + 0x6], ax
+  6f581b: 8b 32                        	mov	esi, dword ptr [edx]
+  6f581d: 0f bf 44 37 02               	movsx	eax, word ptr [edi + esi + 0x2]
+  6f5822: 8b 09                        	mov	ecx, dword ptr [ecx]
+  6f5824: 89 44 24 20                  	mov	dword ptr [esp + 0x20], eax
+  6f5828: 8b c5                        	mov	eax, ebp
+  6f582a: 99                           	cdq
+  6f582b: db 44 24 20                  	fild	dword ptr [esp + 0x20]
+  6f582f: f7 f9                        	idiv	ecx
+  6f5831: d8 0d 48 8c 85 00            	fmul	dword ptr [0x858c48]
+  6f5837: 83 c7 0a                     	add	edi, 0xa
+  6f583a: 45                           	inc	ebp
+  6f583b: 8d 14 92                     	lea	edx, [edx + 4*edx]
+  6f583e: 8d 04 56                     	lea	eax, [esi + 2*edx]
+  6f5841: 0f bf 50 02                  	movsx	edx, word ptr [eax + 0x2]
+  6f5845: 0f bf 00                     	movsx	eax, word ptr [eax]
+  6f5848: 89 54 24 20                  	mov	dword ptr [esp + 0x20], edx
+  6f584c: 0f bf 54 37 f6               	movsx	edx, word ptr [edi + esi - 0xa]
+  6f5851: db 44 24 20                  	fild	dword ptr [esp + 0x20]
+  6f5855: 89 54 24 20                  	mov	dword ptr [esp + 0x20], edx
+  6f5859: d8 0d 48 8c 85 00            	fmul	dword ptr [0x858c48]
+  6f585f: 8d 55 ff                     	lea	edx, [ebp - 0x1]
+  6f5862: 3b d1                        	cmp	edx, ecx
+  6f5864: de e9                        	fsubp	st(1), st
+  6f5866: db 44 24 20                  	fild	dword ptr [esp + 0x20]
+  6f586a: 89 44 24 20                  	mov	dword ptr [esp + 0x20], eax
+  6f586e: d8 0d 48 8c 85 00            	fmul	dword ptr [0x858c48]
+  6f5874: db 44 24 20                  	fild	dword ptr [esp + 0x20]
+  6f5878: d8 0d 48 8c 85 00            	fmul	dword ptr [0x858c48]
+  6f587e: de e9                        	fsubp	st(1), st
+  6f5880: d9 c0                        	fld	st(0)
+  6f5882: d8 c9                        	fmul	st, st(1)
+  6f5884: d9 c2                        	fld	st(2)
+  6f5886: d8 cb                        	fmul	st, st(3)
+  6f5888: de c1                        	faddp	st(1), st
+  6f588a: d9 fa                        	fsqrt
+  6f588c: dd da                        	fstp	st(2)
+  6f588e: dd d8                        	fstp	st(0)
+  6f5890: de c1                        	faddp	st(1), st
+  6f5892: 0f 8c 69 ff ff ff            	jl	0x6f5801 <.text+0x2f4801>
+  6f5898: 8b 44 24 4c                  	mov	eax, dword ptr [esp + 0x4c]
+  6f589c: 5f                           	pop	edi
+  6f589d: d9 18                        	fstp	dword ptr [eax]
+  6f589f: 5e                           	pop	esi
+  6f58a0: 5d                           	pop	ebp
+  6f58a1: 8b 4c 24 24                  	mov	ecx, dword ptr [esp + 0x24]
+  6f58a5: 64 89 0d 00 00 00 00         	mov	dword ptr fs:[0x0], ecx
+  6f58ac: 83 c4 30                     	add	esp, 0x30
+  6f58af: c3                           	ret
+  6f58b0: 8b 4c 24 4c                  	mov	ecx, dword ptr [esp + 0x4c]
+  6f58b4: 5f                           	pop	edi
+  6f58b5: d9 19                        	fstp	dword ptr [ecx]
+  6f58b7: 8b 4c 24 2c                  	mov	ecx, dword ptr [esp + 0x2c]
+  6f58bb: 5e                           	pop	esi
+  6f58bc: 5d                           	pop	ebp
+  6f58bd: 64 89 0d 00 00 00 00         	mov	dword ptr fs:[0x0], ecx
+  6f58c4: 83 c4 30                     	add	esp, 0x30
+  6f58c7: c3                           	ret

@@ -1,0 +1,105 @@
+{
+  "exeSha256": "a559aa772fd136379155efa71f00c47aad34bbfeae6196b0fe1047d0645cbd26",
+  "ranges": [
+    {
+      "name": "FireInstantHit brass arms + 0x900-ms cadence throttle (0x740c8c-0x740cfc)",
+      "va": "0x740c8c-0x740cfc",
+      "bytes": 112,
+      "sha256": "6ef3ca4e4d793515c15ab8759147e8b8398f4fc26764a996cc0653be4a5f1ac2"
+    },
+    {
+      "name": "FireInstantHit CPointLights::AddLight call args (0x740cfc-0x740d6d)",
+      "va": "0x740cfc-0x740d6d",
+      "bytes": 113,
+      "sha256": "4f80d1119d242443d3d85478f16966a76a3401fee149074298689ff076217773"
+    },
+    {
+      "name": "FireInstantHit brass position + AddGunshell call (0x740dac-0x740e3a)",
+      "va": "0x740dac-0x740e3a",
+      "bytes": 142,
+      "sha256": "a38c56a2eeecb4fe8e073b45592301359019f1ffcdbaa3dd5e9d2ff96e57cfe3"
+    },
+    {
+      "name": "FireInstantHit type jump tables (0x741334-0x741359)",
+      "va": "0x741334-0x741359",
+      "bytes": 37,
+      "sha256": "f669609311af0e9af870cf7b7e7ed2c00bd162f32fc8ba80fb54a15ad2b2512f"
+    },
+    {
+      "name": "CWeapon::AddGunshell (0x73a3e0-0x73a530)",
+      "va": "0x73a3e0-0x73a530",
+      "bytes": 336,
+      "sha256": "743c948786ad8715b8ef84ca1507f20a574635382b989d397e322ef2b390775f"
+    }
+  ],
+  "floats": [
+    {
+      "va": "0x858624",
+      "what": "AddGunshell xy velocity multiplier",
+      "bytes": "0000803f",
+      "value": 1.0
+    },
+    {
+      "va": "0x858628",
+      "what": "AddGunshell squared camera gate",
+      "bytes": "0000c842",
+      "value": 100.0
+    },
+    {
+      "va": "0x858978",
+      "what": "FireInstantHit cadence scale (loopEnd-loopStart)*900",
+      "bytes": "00006144",
+      "value": 900.0
+    },
+    {
+      "va": "0x858c7c",
+      "what": "rand scale",
+      "bytes": "00010038",
+      "value": 3.0518509447574615e-05
+    },
+    {
+      "va": "0x859934",
+      "what": "rand factor 0.06",
+      "bytes": "8fc2753d",
+      "value": 0.05999999865889549
+    },
+    {
+      "va": "0x858ba4",
+      "what": "rand factor 20",
+      "bytes": "0000a041",
+      "value": 20.0
+    },
+    {
+      "va": "0x862d50",
+      "what": "launch Z base",
+      "bytes": "cccccc3e",
+      "value": 0.3999999761581421
+    }
+  ],
+  "typeToArm": {
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 1,
+    "26": 1,
+    "27": 1,
+    "28": 2,
+    "29": 2,
+    "30": 3,
+    "31": 3,
+    "32": 2,
+    "33": 4,
+    "34": 0,
+    "35": 4,
+    "36": 4,
+    "37": 4,
+    "38": 3
+  },
+  "armPointers": [
+    "0x740cda",
+    "0x740cec",
+    "0x740cc8",
+    "0x740c8c",
+    "0x740e3a"
+  ]
+}
