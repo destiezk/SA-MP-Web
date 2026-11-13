@@ -20,7 +20,7 @@
  *      owner's plane at the final sample (200 sync at flight speed, interpolation lag allowed).
  *   G  zero page errors; no /unavailable|failed to load|not implemented/ warnings; source hashes unchanged. The run ends with `/airfield 0`.
  * Run (exclusive lock, fresh output dir; the parent only; app 5173 / assets 3001 / bridge 8765 / omp-server on the new AMX; `--mute-audio` is set):
- *   cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-gate \
+ *   cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-gate \
  *     node docs/trailers-planes-2026-10-30/browser/verify-plane-browser.cjs
  * 2026-10-31 night II takeover (runs 68-80 all died pre-D, low and slow south of the field,
  * including a mid-air freeze: contacts 0, vi 0.0, vz 0.0 stable for 8+ samples with no input

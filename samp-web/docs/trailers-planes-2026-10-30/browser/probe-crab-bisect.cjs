@@ -6,7 +6,7 @@
  *    grip105     tail-wheel tyre friction 2 -> 10.5 (physics-world creation-time read)
  *    tailflip    tailY sign flip (negative y check)
  *    rollstabzero / liftzero / pitchzero / sideslipzero — single-term zeroings
- *  Run: cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env \
+ *  Run: cd "<repo>/samp-web" && caffeinate -dimsu env \
  *        ENGINE_PROOF_OUTPUT_DIR=/tmp/crab-<mode> BISECT_MODE=<mode> \
  *        node docs/trailers-planes-2026-10-30/browser/probe-crab-bisect.cjs */
 const path = require('node:path');

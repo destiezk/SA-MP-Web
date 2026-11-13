@@ -16,7 +16,7 @@ Output sections (written to plane-gear-geometry.txt next to this script):
 """
 import hashlib, os, struct
 
-WS = '/Users/roman/Downloads/SA webasm'
+WS = '.'
 GD = f'{WS}/GTA San Andreas'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plane-gear-geometry.txt')
 log = []

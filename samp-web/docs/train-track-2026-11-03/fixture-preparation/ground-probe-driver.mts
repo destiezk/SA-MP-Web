@@ -5,7 +5,7 @@ import { Vfs } from './packages/vfs/src/vfs.ts';
 import { GtaSaWorldAdapter } from './packages/game/src/adapters/gta-sa-world.adapter.ts';
 
 await RAPIER.init();
-const root = '/Users/roman/Downloads/SA webasm/opensa-main/static/games/original-extend-0.2.0';
+const root = 'opensa-main/static/games/original-extend-0.2.0';
 const fs = new Vfs();
 for (const z of readdirSync(root).filter((f) => f.endsWith('.zip'))) {
   fs.addChunk('models' as never, z, new Uint8Array(readFileSync(join(root, z))));

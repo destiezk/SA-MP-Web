@@ -49,7 +49,7 @@ The parent applies it with `docker restart omp-server` when no gate/agent is run
 ## Rollback
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm"
+cd "<repo>"
 cp samp-web/docs/trailers-planes-2026-10-30/fixture/before/derby.pwn omp-server/gamemodes/derby.pwn
 cp samp-web/docs/trailers-planes-2026-10-30/fixture/before/derby.amx omp-server/gamemodes/derby.amx
 shasum -a 256 omp-server/gamemodes/derby.pwn omp-server/gamemodes/derby.amx   # 48dc2dc0... / 76c4becc...

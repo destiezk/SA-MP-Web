@@ -2,7 +2,7 @@
  * reaction relay — the victim's outgoing localWire().animationId (send seam) and the attacker's
  * rig rows (receive side). Not a gate; prints to stdout. */
 const path = require('node:path');
-const root = path.resolve('/Users/roman/Downloads/SA webasm');
+const root = path.resolve(__dirname, '../..');
 const { chromium } = require(path.join(root, 'opensa-main/node_modules/playwright'));
 const click = async (page, name) => { const button = page.getByRole('button', { name, exact: true }); await button.waitFor({ timeout: 45000 }); await button.click(); };
 const wait = (page, fn, arg, timeout = 30000) => page.waitForFunction(fn, arg, { timeout, polling: 100 });

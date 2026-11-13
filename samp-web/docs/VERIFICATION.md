@@ -77,7 +77,7 @@ log; after completion copy the log and the pmset file into the output directory 
 Example (moving drive-by, manifest 23; attempt 37 was run in this form with manifest 22):
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm"
+cd "<repo>"
 D=samp-web/docs/moving-driveby-2026-11-03
 zsh /tmp/rungate.sh "$PWD/$D/attempt-38" \
   OPENSA_WORKSPACE_ROOT="$PWD" MOVING_DRIVEBY_APPROVAL="$PWD/$D/approval-reviewed-23.json" \
@@ -94,7 +94,7 @@ waiting for a response from `http://127.0.0.1:5173/` and `…:3001/games/origina
 | Variable | Meaning |
 |---|---|
 | `ENGINE_PROOF_OUTPUT_DIR` | output directory; absolute, usually **must not exist** |
-| `OPENSA_WORKSPACE_ROOT` | project root (default `/Users/roman/Downloads/SA webasm`) |
+| `OPENSA_WORKSPACE_ROOT` | project root (`<repo>`); always set it: the two frozen drive-by gates (`moving-driveby-2026-11-03`, `steering-driveby-2026-11-05`) still fall back to the original author machine path, because their sources are hash-pinned |
 | `OPENSA_PROOF_URL` / `OPENSA_URL` | application address (default `http://localhost:5173`; loopback only) |
 | `OPENSA_BROWSER_EXECUTABLE` | another Chromium instead of Brave |
 | `MOVING_DRIVEBY_APPROVAL`, `STEERING_DRIVEBY_APPROVAL` | the manifest from §2.2 |

@@ -5,8 +5,8 @@ Readiness state: [STATUS.md](STATUS.md); limitations: [LIMITATIONS.md](LIMITATIO
 [VERIFICATION.md](VERIFICATION.md). A short player guide: [README-PLAY.md](../../README-PLAY.md).
 
 **Release not accepted.** Everything below describes a local run from the source tree. There is no ready-made hosting or installer in
-the repository; the application and gateway addresses for a hosted version are provided by its operator. Commands and paths are given for this
-machine (`/Users/roman/Downloads/SA webasm`); elsewhere, replace the root.
+the repository; the application and gateway addresses for a hosted version are provided by its operator. Commands and paths are given relative to `<repo>`, the
+repository root (the directory that contains `opensa-main/` and `samp-web/`).
 
 ## 1. Requirements
 
@@ -44,15 +44,15 @@ Each service in its own terminal; do not start ones that are already running.
 docker start omp-server
 
 # 1. Game data (port 3001)
-cd "/Users/roman/Downloads/SA webasm/opensa-main"
+cd "<repo>/opensa-main"
 npm run serve:static
 
 # 2. Web app (port 5173)
-cd "/Users/roman/Downloads/SA webasm/opensa-main"
+cd "<repo>/opensa-main"
 npm run dev
 
 # 3. Gateway (127.0.0.1:8765)
-cd "/Users/roman/Downloads/SA webasm/samp-web"
+cd "<repo>/samp-web"
 npm run bridge
 ```
 
@@ -72,7 +72,7 @@ Preparing the archives (if `opensa-main/static/games/original-extend-0.2.0/` is 
 
 ### 3.1 The open.mp server in the `omp-server` container
 
-open.mp version 1.5.8.3079, the volume `/Users/roman/Downloads/SA webasm/omp-server` is mounted at `/opt/open.mp`; port 7777 UDP+TCP;
+open.mp version 1.5.8.3079, the volume `<repo>/omp-server` is mounted at `/opt/open.mp`; port 7777 UDP+TCP;
 RCON `dev123`. The full description, the query protocol and join details are in [SERVER.md](SERVER.md).
 
 - **Which gamemode.** The active `config.json` contains `"main_scripts": ["derby 1"]` - this is not `simpletdm`, as stated in
@@ -95,7 +95,7 @@ compile a copy under a temporary name, without installing and without a restart 
 [menu-roundtrip-2026-11-04](menu-roundtrip-2026-11-04/README.md) and [vehicle-lights-evidence-2026-11-05](vehicle-lights-evidence-2026-11-05/README.md)):
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm"
+cd "<repo>"
 cp <proposed>.pwn omp-server/gamemodes/<name>-temp.pwn
 docker exec omp-server sh -c 'cd /opt/open.mp && LD_LIBRARY_PATH=/opt/open.mp/qawno ./qawno/pawncc gamemodes/<name>-temp.pwn -i./qawno/include -ogamemodes/<name>-temp.amx'
 # check the return code and the log; save the SHA-256 of .pwn and .amx; delete the temporary files afterwards
@@ -111,7 +111,7 @@ Archived copies of v6 are in `menu-roundtrip-2026-11-04/fixture/derby-v6-before.
 `vehicle-lights-evidence-2026-11-05/fixture/derby-v6-before.{pwn,amx}` (in `steering-driveby-2026-11-05/fixture/` - only the `.pwn`).
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm"
+cd "<repo>"
 F=samp-web/docs/menu-roundtrip-2026-11-04/fixture
 cp $F/derby-v6-before.pwn omp-server/gamemodes/derby.pwn && cp $F/derby-v6-before.amx omp-server/gamemodes/derby.amx
 shasum -a 256 omp-server/gamemodes/derby.pwn omp-server/gamemodes/derby.amx   # must match the v6 SHA above
@@ -135,7 +135,7 @@ The production build needs no network for game data: the browser reads data from
 It has no **Run Extended SA** item - only **Run San Andreas [local only]**.
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm/opensa-main"
+cd "<repo>/opensa-main"
 npm run build:prod        # tsc -b && OPENSA_NO_VIEWERS=true OPENSA_DEBUGGER_HIDE=true vite build  -> dist/
 npm run preview           # vite preview; for a gate the port is set explicitly: node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4174 --strictPort
 ```
@@ -165,7 +165,7 @@ npm run preview           # vite preview; for a gate the port is set explicitly:
 ## 5. Gateway (bridge)
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm/samp-web"
+cd "<repo>/samp-web"
 npm run bridge            # tsx src/bridge/server.ts; env BRIDGE_* - gateway-config.ts
 ```
 

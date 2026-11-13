@@ -2,7 +2,7 @@
  *  amendment. Measures, at the LV airfield: the settled player origin z, the /trailerfree spawn z (the kinematic
  *  trailer copy never moves), the settled cab twin origin z (after entering and waiting), and the plane twin's rest z.
  *  Measurement only — records numbers, asserts almost nothing. One browser client.
- * Run: cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/heights-probe \
+ * Run: cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/heights-probe \
  *        node docs/trailers-planes-2026-10-30/browser/measure-airfield-heights.cjs */
 const path = require('node:path');
 const fs = require('node:fs');

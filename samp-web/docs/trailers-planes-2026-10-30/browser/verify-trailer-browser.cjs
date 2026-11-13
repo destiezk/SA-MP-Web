@@ -18,7 +18,7 @@
  *      moves < 1 m (owner view) and the observer's copy < 1 m.
  *   E  zero page errors, no /unavailable|failed to load|not implemented/ warnings (httpErrors recorded, favicon 404 ignored), source hashes unchanged.
  * Run (exclusive lock, fresh output dir; the parent only; app 5173 / assets 3001 / bridge 8765 / omp-server restarted on the new AMX; `--mute-audio` is set):
- *   cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/trailer-gate \
+ *   cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/trailer-gate \
  *     node docs/trailers-planes-2026-10-30/browser/verify-trailer-browser.cjs */
 const { start, planar, axesOf, BAD_CONSOLE, assert } = require('./gate-common.cjs');
 const UNHITCH_KEY = process.env.UNHITCH_KEY || 'KeyU';

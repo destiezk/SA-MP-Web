@@ -1,6 +1,6 @@
 /** One-client roll-trace probe: /airfield 476, enter, full throttle, sample x/y/yaw/speed/contacts at 2 Hz for 30 s.
  *  Answers: does the plane yaw off the centreline (client defect vs native straight roll) and what does it hit.
- * Run: cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/roll-trace \
+ * Run: cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/roll-trace \
  *        node docs/trailers-planes-2026-10-30/browser/probe-roll-trace.cjs */
 const path = require('node:path');
 const fs = require('node:fs');

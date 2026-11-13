@@ -9,25 +9,24 @@ limitations and release policy: [LIMITATIONS.md](LIMITATIONS.md); the gateway: [
 | Part | What it is | License |
 |---|---|---|
 | `opensa-main/` | the engine and web app (Vite SPA) | AGPL-3.0-only (`package.json`, `opensa-main/LICENSE`) |
-| `samp-web/` | the SA-MP network client, the gateway and the harnesses | none yet: no `LICENSE` file and no `license` field |
+| `samp-web/` | the SA-MP network client, the gateway and the harnesses | Apache-2.0 (`samp-web/LICENSE`, `license` field in `package.json`) |
 
 `opensa-main` imports `samp-web/src` as source through the `@samp-web` alias (`../samp-web/src` in `opensa-main/vite.config.ts` and
 `opensa-main/tsconfig.json`). The two directories therefore **must be siblings**, and a release of one without the other does not build.
 
-Because `samp-web` is linked into the AGPL-3.0 bundle, it has to be released under AGPL-3.0-compatible terms. Choosing the license
-(most simply AGPL-3.0 as well) is the owner's decision; add a `LICENSE` file and a `license` field to `samp-web/package.json` once it is made.
+`samp-web` is linked into the AGPL-3.0 bundle. Apache-2.0 is compatible with AGPL-3.0 in that direction: `samp-web` stays Apache-2.0 as source,
+and the combined work (the built web app) is distributed under the AGPL-3.0 terms of `opensa-main`. Each directory keeps its own `LICENSE`;
+there is deliberately no root `LICENSE`, the root [README.md](../../README.md) explains the split.
 
 ## 2. Recommended repository layout
 
 **One monorepo with two top-level directories** `opensa-main/` and `samp-web/`. This needs zero code changes and the alias stays valid.
 A later, optional step is moving `samp-web` into `opensa-main/packages/` as a workspace package; that is a separate refactor and is not required for a release.
 
-Root files to add:
-
-- `LICENSE` - the chosen license text.
-- `README.md` - a short overview that points at [samp-web/README.md](../README.md) and [README-PLAY.md](../../README-PLAY.md).
-- `.gitignore` - at least `node_modules`, `dist`, `opensa-main/static/games`, game archives and any GTA data.
-- CI - typecheck (`tsc` in both projects), unit tests (`npm test` in `samp-web`, vitest in `opensa-main`), and `npm run build:prod`.
+Root files (present): [README.md](../../README.md) (overview and license split), [README-PLAY.md](../../README-PLAY.md) (player guide) and
+`.gitignore` (`node_modules`, `dist`, `opensa-main/static`, game archives, GTA data, reference trees). There is no CI: the upstream workflow
+`opensa-main/.github/workflows/ci.yml` was removed because GitHub only reads `.github/` at the repository root; typecheck and tests are run locally
+(`tsc` in both projects, `npm test` in `samp-web`, vitest in `opensa-main`, `npm run build:prod`).
 
 ## 3. Deliverables
 
@@ -73,9 +72,6 @@ The open.mp test server fixture: the derby gamemode source and the server config
 | `node_modules`, build output (`dist/`) | build leftovers |
 | Evidence screenshots and logs in the `samp-web/docs` dossiers (several GB) | too large for a repository; keep only the harness scripts and READMEs documented as active ([README.md](README.md)), or publish the evidence separately as release assets |
 
-**Licensing flag for the owner.** The 512 `ID_AUTH_KEY` challenge/response pairs (`samp-web/src/client/auth-table.ts`, `samp-web/src/raknet/tables.ts`)
-were extracted from SA-MP's server library. Check their licensing before any public release.
-
 ## 5. How players use it
 
 1. Open the hosted page in a Chromium-based browser (Chrome, Edge). Stock Brave has no `showDirectoryPicker`: the client falls back to a plain folder chooser (the folder is not remembered).
@@ -87,11 +83,10 @@ The player-facing guide is [README-PLAY.md](../../README-PLAY.md). Firefox and S
 
 ## 6. Release checklist
 
-- [ ] License decision (both code bases) and repository layout decision.
+- [x] License decision (both code bases: `opensa-main` AGPL-3.0-only, `samp-web` Apache-2.0) and repository layout (one monorepo, two top-level directories).
 - [x] Gateway Dockerfile written and built (2026-11-06); `wss://` with token/origin/allowlist checked on loopback.
 - [ ] Remove or confirm disabled the dev-only features (the F2 debugger, `Run Extended SA`, dev query parameters in [RUNNING.md](RUNNING.md) §6).
 - [ ] `build:prod` smoke test in headed Brave.
 - [ ] Real folder-picker verification by the owner (a person at the native dialog; scripts in [release-harness-2026-11-05](release-harness-2026-11-05/README.md)).
 - [ ] Documented support matrix: Chromium-based browsers; Brave uses the `webkitdirectory` fallback (no remembered folder).
 - [ ] Versioning and a changelog.
-- [ ] Licensing check of the `ID_AUTH_KEY` tables (section 4).

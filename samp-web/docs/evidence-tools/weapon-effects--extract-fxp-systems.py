@@ -2,7 +2,7 @@
 """Read-only: summarise the effects.fxp systems the weapon effects use (first keyframe VALs per info block).
 Usage: python3 -I extract-fxp-systems.py > effects-fxp-systems.txt"""
 import hashlib, re
-P = "/Users/roman/Downloads/SA webasm/GTA San Andreas/models/effects.fxp"
+P = "GTA San Andreas/models/effects.fxp"
 raw = open(P, "rb").read()
 print("effects.fxp sha256", hashlib.sha256(raw).hexdigest())
 t = raw.decode("latin1").replace("\r", "")

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { parseFxp } from '../../../../opensa-main/packages/renderware/src/parsers/text/fxp.parser';
 import { LayerSim } from '../../../../opensa-main/packages/game/src/adapters/gta-sa-one-shot-fx-sim';
-const systems = parseFxp(readFileSync('/Users/roman/Downloads/SA webasm/GTA San Andreas/models/effects.fxp', 'utf8'));
+const systems = parseFxp(readFileSync('GTA San Andreas/models/effects.fxp', 'utf8'));
 let seed = 12345;
 const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 for (const name of ['explosion_small', 'explosion_medium', 'explosion_large', 'explosion_molotov', 'explosion_tiny', 'camflash']) {

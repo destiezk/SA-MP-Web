@@ -14,7 +14,7 @@ Sources: reading the code (`samp-web/src/**`, `opensa-main/packages/game/src/plu
 (the 2026-11-05 handoff and final recheck, now folded into [STATUS.md](STATUS.md) and [VERIFICATION.md](VERIFICATION.md) section 8). Where the sources disagree, this is noted in
 [section 11](#11-discrepancies-between-sources).
 
-Paths in backticks are relative to the workspace root `/Users/roman/Downloads/SA webasm` unless stated otherwise.
+Paths in backticks are relative to the repository root `<repo>` unless stated otherwise.
 
 ---
 

@@ -1,9 +1,9 @@
 import { closeSync, openSync, readSync } from 'node:fs';
-import { Box3, Mesh, Vector3 } from '/Users/roman/Downloads/SA webasm/opensa-main/node_modules/three/build/three.module.js';
-import { parseDff } from '/Users/roman/Downloads/SA webasm/opensa-main/packages/renderware/src';
-import { buildVehicle } from '/Users/roman/Downloads/SA webasm/opensa-main/packages/renderware/src/three/build-vehicle';
+import { Box3, Mesh, Vector3 } from '../../../../opensa-main/node_modules/three/build/three.module.js';
+import { parseDff } from '../../../../opensa-main/packages/renderware/src';
+import { buildVehicle } from '../../../../opensa-main/packages/renderware/src/three/build-vehicle';
 const model=process.argv[2];
-const fd = openSync('/Users/roman/Downloads/SA webasm/GTA San Andreas/models/gta3.img','r');
+const fd = openSync('GTA San Andreas/models/gta3.img','r');
 const h = Buffer.alloc(8); readSync(fd,h,0,8,0);
 const dir = Buffer.alloc(h.readUInt32LE(4)*32); readSync(fd,dir,0,dir.length,8);
 let buf: Buffer|undefined;

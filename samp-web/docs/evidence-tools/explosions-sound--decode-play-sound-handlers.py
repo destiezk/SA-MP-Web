@@ -14,7 +14,7 @@ The exe is HOODLUM-protected: some `push imm32` are replaced by a thunk (`jmp 0x
 sbb esi,[0x156491c]`); `thunk_value()` evaluates it from the file image (it yields 143 = GENRL WEAPONS bank).
 Usage: python3 -I decode-play-sound-handlers.py > play-sound-handlers.txt"""
 import re, struct, subprocess, sys
-EXE = "/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe"
+EXE = "GTA San Andreas/gta_sa.exe"
 LO, HI = 0x4ECCF0, 0x4EEA00
 text = subprocess.run(["objdump", "-d", "-M", "intel", f"--start-address={LO:#x}", f"--stop-address={HI:#x}", EXE],
                       capture_output=True, text=True, check=True).stdout

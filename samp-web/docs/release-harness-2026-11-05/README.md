@@ -35,7 +35,7 @@ Files: `common.cjs` (shared functions), `verify-real-folder-picker.cjs` (item 1)
 ## Preparation (coordinator)
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm/opensa-main"
+cd "<repo>/opensa-main"
 npm run build:prod                      # creates dist/ (after another agent's edits in use-asset-boot.ts/loaders!)
 node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4174 --strictPort   # separate terminal
 ```
@@ -44,13 +44,13 @@ After all runs, `dist/` was deleted in past sessions — the coordinator decides
 (`/Applications/Brave Browser.app`), Node, and for item 3 also: the `omp-server` container (docker), the bridge
 `cd samp-web && npm run bridge` (127.0.0.1:8765) and the **menu fixture** (below). The path to the GTA folder is `GTA_DIR`
 (absolute, explicit, no default; for this machine it is probably
-`/Users/roman/Downloads/SA webasm/GTA San Andreas`, but the scripts do not fill it in themselves).
+`<repo>/GTA San Andreas`, but the scripts do not fill it in themselves).
 
-## Run order (from the root `/Users/roman/Downloads/SA webasm`)
+## Run order (from the root `<repo>`)
 
 ```sh
 H=samp-web/docs/release-harness-2026-11-05
-P=/Users/roman/Downloads/opensa-release-profile      # persistent profile; outside the repository and outside GTA_DIR
+P=~/opensa-release-profile      # persistent profile; outside the repository and outside GTA_DIR
 export GTA_DIR="/absolute/path/to/GTA San Andreas"   # models/gta3.img must exist
 
 # 4. WebGL (the shortest, before the folder pick; its own temporary profile)
@@ -155,7 +155,7 @@ checked together with `fixture/compiled.json` and `compile.log`). Currently v6 i
 and rollback — as in `menu-roundtrip-2026-11-04/install-logs/` (performed by the coordinator; **changes the live server**):
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm"
+cd "<repo>"
 F=samp-web/docs/menu-roundtrip-2026-11-04/fixture
 cp $F/derby-menu-proposed.pwn omp-server/gamemodes/derby.pwn && cp $F/derby-menu-proposed.amx omp-server/gamemodes/derby.amx
 shasum -a 256 omp-server/gamemodes/derby.pwn omp-server/gamemodes/derby.amx && docker restart omp-server

@@ -33,7 +33,7 @@ session end the app behaves exactly as shipped, so `failed`'s timestamp is what 
 
 ```
 # preflight: docker omp-server up, vite :5173 up, shared bridge :8765 up (Gate 2 client), :8766 FREE, no /tmp/samp-overnight.lock
-cd "/Users/roman/Downloads/SA webasm" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/liveness-gate \
+cd "<repo>" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/liveness-gate \
   node samp-web/scripts/verify-liveness-browser.cjs
 # one gate only:   GATES=ice  or  GATES=freeze
 # quick smoke:     GATES=ice ICE_RUNS=1 ICE_OBSERVE_S=45   |   GATES=freeze FREEZE_SECONDS=20

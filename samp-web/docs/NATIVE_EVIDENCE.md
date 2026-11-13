@@ -332,7 +332,7 @@ Mostly file reads of the install, no VAs. Digests as stored in the source (the t
 | font1 slot sheet | `atlases/font1-slots.png` | `567e0555b33133dbacc77cc7aae57c1d97ac74ee9550bba4a0844b67c61608c8` | removed |
 | font2 alpha dump | `atlases/font2-alpha.png` | `5b13689ef0d5eacda773e74c73375d7a114fb9d94712cda0a4f20e1615962f40` | removed |
 | font2 slot sheet | `atlases/font2-slots.png` | `25954e373b5539c680d5239b8ec65d4718ae72ec5dc92a18cc26fdaa9bd927f7` | removed |
-| digit-bug probe | `tools/font-metrics-digit-probe.ts` | `db583935b67ab2420cdafb9e7511b7d2e7a7fa16f3a3f5e1f8cfeccfe4b37461` | probe printed `charAdvanceUnits` for `0 5 9 A $ !` in styles 0-3 |
+| digit-bug probe | `tools/font-metrics-digit-probe.ts` | `6399030740299239296ff1b6404c97ada4ed0aef4ce52def2000e64e4a8150d7` | probe printed `charAdvanceUnits` for `0 5 9 A $ !` in styles 0-3 |
 
 Layout read from the atlas pictures: slots 0x00-0x5F ASCII (slot 0 a bold `!` duplicate; 0x3F `_` and some font2 cells 0x03, 0x3B, 0x40, 0x5D-0x5F blank); 0x90-0xCF digits and a second Latin/Cyrillic set (sub-font digits 0x90-0x99, `A-Z` 0x9B-0xB4, Cyrillic 0xB5-0xCD, `.` at 0xCF in font1). Code-side numbers pinned in `font-metrics.test.ts`: `charAdvanceUnits('0', 2, true, 0)` 27 (table 0 slot 144), `'1'` 16, `'9'` 27, `'0', 3` 20, `'1', 3` 18, `'!', 3` 10.
 

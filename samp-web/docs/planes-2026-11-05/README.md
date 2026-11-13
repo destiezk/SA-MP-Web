@@ -74,7 +74,7 @@ Dependency to know: `accelInput` is the field `PlaneDynamicsSnapshot` marks `TEM
   (`gate-common.cjs`, reused by path, not modified; `--mute-audio` comes from it). Command:
 
 ```
-cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-prop-gate \
+cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-prop-gate \
   node docs/planes-2026-11-05/browser/verify-plane-prop-throttle.cjs
 ```
 
@@ -94,7 +94,7 @@ has no unit/browser coverage of the ceiling at all.
 | `opensa-main/packages/game/src/vehicle/local-aircraft-visual.system.ts` (edited; adjacent to the `aircraft*` glob, flagged to the caller) | `d5b1171ed9fff54ca1d1725c18959fc1bbafeedb78ab306dc1524ebd13637c01` |
 | `opensa-main/packages/game/src/vehicle/plane-ceiling-thrust.test.ts` (new) | `c5e8d10f7fe0c0c4d75e3b03c8ebd27e92f91162d75b0de21fb729e46a9b077f` |
 | `opensa-main/packages/game/src/vehicle/aircraft-local-prop-throttle.test.ts` (new) | `c36dba59da682d47ead9092b7a99b5d3235cd71d2919ba4d1657bd93d94a3181` |
-| `samp-web/docs/planes-2026-11-05/browser/verify-plane-prop-throttle.cjs` (new, `node --check` only) | `a0661af50ae9a8381105a7f988356be8b06730e45c2360dd03b059ed34baa4b4` |
+| `samp-web/docs/planes-2026-11-05/browser/verify-plane-prop-throttle.cjs` (new, `node --check` only) | `ef13b9a25392c837eb68a5f5d6ec9d8f0a06b51490e220380a0c4e2968e7ddea` |
 | `canvas-host.tsx` read only, SHA at read time | `f7b0e3f0a1dfd6fe8972ec4eaa5a4d4e5fb72eec7beee85eb2b6aff9fc9a5e66` |
 
 ## 7. Not verified

@@ -9,7 +9,7 @@
  *   live mush:       velocity creeping (idle thrust +0.1 m/s per tick) or falling (gravity -0.4 m/s per tick) —
  *                    NOT a freeze at all.
  * Run (exclusive lock, fresh output dir; app 5173 / assets 3001 / bridge 8765 / omp-server up):
- *   cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-freeze-probe \
+ *   cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-freeze-probe \
  *     node docs/trailers-planes-2026-10-30/browser/probe-freeze-bleed.cjs */
 const { start, planar, yawOf, axesOf, assert } = require('./gate-common.cjs');
 const MODEL = Number(process.env.PLANE_MODEL || 476);

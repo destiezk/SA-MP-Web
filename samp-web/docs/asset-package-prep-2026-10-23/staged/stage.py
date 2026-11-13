@@ -18,7 +18,7 @@ import sys
 import zlib
 from pathlib import Path
 
-ROOT = Path('/Users/roman/Downloads/SA webasm')
+ROOT = Path('.')
 SRC = ROOT / 'opensa-main/game-src/original-extend'
 IMG = SRC / 'models/gta3.img'
 MANIFEST = ROOT / 'opensa-main/static/games/original-extend-0.2.0/manifest.json'

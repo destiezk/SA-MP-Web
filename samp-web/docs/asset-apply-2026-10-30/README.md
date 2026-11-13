@@ -81,7 +81,7 @@ of the 29 goes missing.
 Everything is additive and content-hashed, so undo = restore the manifest and delete the three new zips:
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm/opensa-main/static/games/original-extend-0.2.0"
+cd "<repo>/opensa-main/static/games/original-extend-0.2.0"
 cp -p "../../../../samp-web/docs/asset-apply-2026-10-30/rollback/manifest.before.json" manifest.json
 rm models-8068e2a31355.zip models-f941a7195260.zip textures-b458922682fa.zip
 shasum -a 256 manifest.json   # must print a8331d238f6a48a9d412c573ed666f0bc0d686f165c045654ee617145d7c60e1

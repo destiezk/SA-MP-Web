@@ -33,7 +33,7 @@ Do not return to: the parachute, offline respawn, the PLANE FREEZE investigation
 
 ## Environment and fixture
 
-- Working folder: `/Users/roman/Downloads/SA webasm`. Do not create a git repository.
+- Working folder: the repository root `<repo>` (the directory that contains `opensa-main/` and `samp-web/`); it is a git repository.
 - Active fixture v6 (`omp-server/gamemodes/derby.*`, gamemode `derby`, not `simpletdm`):
   PWN SHA-256 `ccd0d426e46b0cdcf8946a10e2bdcdd6fe68b6d8d30f8b94b352d98b7324cf65`,
   AMX SHA-256 `39693c4bacaa12677648b3b0afd182b305092a4468822b4c7c2039d04ddbb927`.

@@ -11,10 +11,10 @@ import { Vfs } from '../../../../opensa-main/packages/vfs/src/vfs.ts';
 import { GtaSaWorldAdapter } from '../../../../opensa-main/packages/game/src/adapters/gta-sa-world.adapter.ts';
 
 // Dependencies are resolved from opensa-main (this folder has no node_modules).
-const requireFromGame = createRequire('/Users/roman/Downloads/SA webasm/opensa-main/package.json');
+const requireFromGame = createRequire(process.cwd() + '/opensa-main/package.json');
 const RAPIER = (await import(requireFromGame.resolve('@dimforge/rapier3d-compat'))).default;
 await RAPIER.init();
-const root = '/Users/roman/Downloads/SA webasm/opensa-main/static/games/original-extend-0.2.0';
+const root = 'opensa-main/static/games/original-extend-0.2.0';
 const fs = new Vfs();
 for (const z of readdirSync(root).filter((f) => f.endsWith('.zip'))) fs.addChunk('models' as never, z, new Uint8Array(readFileSync(join(root, z))));
 const adapter = new GtaSaWorldAdapter({ cellSize: 250, fs, extraIpl: ['truthsfarm'] } as never);

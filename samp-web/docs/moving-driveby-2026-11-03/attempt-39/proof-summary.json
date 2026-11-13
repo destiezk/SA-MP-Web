@@ -3,7 +3,7 @@
  "scope": "PREPARED short straight real W/release/coast, three-client fixed-side MP5 only; no sustained/full steering/freeaim acceptance.",
  "approved": {
   "ready": true,
-  "approvalPath": "/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/approval-reviewed-23.json",
+  "approvalPath": "<repo>/samp-web/docs/moving-driveby-2026-11-03/approval-reviewed-23.json",
   "files": 922
  },
  "commands": [
@@ -1029,7 +1029,7 @@
   }
  ],
  "failureAt": 1793960020062,
- "failure": "AssertionError [ERR_ASSERTION]: No long run or relocation in a short bounded coast gate\n    at assertCoast (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/moving-driveby-predicates.cjs:78:10)\n    at movingFire (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:855:18)\n    at async /Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:927:5",
+ "failure": "AssertionError [ERR_ASSERTION]: No long run or relocation in a short bounded coast gate\n    at assertCoast (<repo>/samp-web/docs/moving-driveby-2026-11-03/source/moving-driveby-predicates.cjs:78:10)\n    at movingFire (<repo>/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:855:18)\n    at async <repo>/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:927:5",
  "browserCloseRequestedAt": 1793960049555,
  "teardown": {
   "ownedPid": 5568,

@@ -1,3 +1,3 @@
 AssertionError [ERR_ASSERTION]: Placement search exhausted: no orientation candidate placed a strictly exposed victim with a collider-clear coast-window corridor inside the poll-timing band (candidates tried: 4/4; last failure: Actual obstacle/nonconvergent movement refuses the geometry search)
-    at movingFire (/Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:710:14)
-    at async /Users/roman/Downloads/SA webasm/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:927:51
+    at movingFire (<repo>/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:710:14)
+    at async <repo>/samp-web/docs/moving-driveby-2026-11-03/source/verify-moving-passenger-driveby-browser.cjs:927:51

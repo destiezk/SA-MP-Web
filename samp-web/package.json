@@ -1,6 +1,7 @@
 {
   "name": "samp-web",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "description": "SA-MP 0.3.7-R5 compatible browser client core: netcode codecs + RakNet transport (protocol-first, engine-agnostic)",
   "type": "module",
   "scripts": {

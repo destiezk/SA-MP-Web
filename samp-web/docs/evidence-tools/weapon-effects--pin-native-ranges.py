@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SHA-256 over raw gta_sa.exe bytes for the ranges dumped next to this file (read-only; nothing executed). raw = VA - 0x400C00 (.text)."""
 import hashlib, json
-EXE = "/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe"
+EXE = "GTA San Andreas/gta_sa.exe"
 data = open(EXE, "rb").read()
 RANGES = [
     ("CWeapon::DoWeaponEffect (flamethrower 0x25 / spraycan 0x29 / extinguisher 0x2A -> FX name, CreateFxSystem, Play, CopyParentMatrix)", 0x73E690, 0x73E7F0),

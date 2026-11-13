@@ -14,14 +14,14 @@ Mac, listening on **UDP 7777** (game + query) and **TCP 7777** (artwork HTTP).
 | Server password | none |
 | Gamemode | `simpletdm` (ships precompiled as `gamemodes/simpletdm.amx`) |
 | Container | `omp-server` (`--restart unless-stopped`, survives reboot/Docker restarts) |
-| Server home (volume) | `/Users/roman/Downloads/SA webasm/omp-server` |
+| Server home (volume) | `<repo>/omp-server` |
 | Image | `omp/run:ubuntu-22.04` (linux/amd64; server binary is 32-bit i386 running under QEMU emulation on Apple Silicon) |
 
 ---
 
 ## 1. Route chosen (and why)
 
-The repo at `/Users/roman/Downloads/SA webasm/open.mp-master` came from a ZIP
+The repo at `<repo>/open.mp-master` came from a ZIP
 download: **all git submodules are empty** (`lib/pawn`, `lib/RakNet`, `SDK`,
 `Shared/Network`, ... — see `.gitmodules`) and there is no `.git`, so a
 from-source build (docker `build.sh` route, or native per `BUILD.md` § macOS)
@@ -57,15 +57,15 @@ curl -sL -o open.mp-linux-x86.tar.gz \
 tar xzf open.mp-linux-x86.tar.gz          # -> Server/
 
 # 2) Persistent server home (outside /tmp so it survives reboots)
-mkdir -p "/Users/roman/Downloads/SA webasm/omp-server"
-cp -R /tmp/omp-release/Server/. "/Users/roman/Downloads/SA webasm/omp-server/"
+mkdir -p "<repo>/omp-server"
+cp -R /tmp/omp-release/Server/. "<repo>/omp-server/"
 
 # 3) Edit config.json (see §3) — python one-liner or any editor
 
 # 4) Build the run image from the repo's own docker/run_ubuntu-22.04 asset,
 #    plus a small entrypoint wrapper (console FIFO, see §5)
 mkdir -p /tmp/omp-run-context
-cp "/Users/roman/Downloads/SA webasm/open.mp-master/docker/run_ubuntu-22.04/Dockerfile" \
+cp "<repo>/open.mp-master/docker/run_ubuntu-22.04/Dockerfile" \
    /tmp/omp-run-context/Dockerfile        # then append COPY lines, see below
 cp -R /tmp/omp-release/Server /tmp/omp-run-context/open.mp
 #    (entrypoint-omp.sh = the wrapper shown in §5)
@@ -77,7 +77,7 @@ docker run -d \
   --restart unless-stopped \
   --platform linux/amd64 \
   --user 501:20 \
-  -v "/Users/roman/Downloads/SA webasm/omp-server":/opt/open.mp \
+  -v "<repo>/omp-server":/opt/open.mp \
   -p 7777:7777/udp \
   -p 7777:7777/tcp \
   omp/run:ubuntu-22.04
@@ -98,7 +98,7 @@ ENTRYPOINT ["/entrypoint-omp.sh"]
 
 ## 3. Configuration
 
-File: `/Users/roman/Downloads/SA webasm/omp-server/config.json`
+File: `<repo>/omp-server/config.json`
 (edits require `docker restart omp-server`). Differences from the shipped
 default:
 
@@ -145,7 +145,7 @@ docker rm -f omp-server                       # remove container (volume/config 
 - Persistence: `--restart unless-stopped` means Docker auto-starts the
   container whenever the Docker daemon starts (Docker Desktop launches at
   login by default). If Docker isn't running: `open -a Docker`.
-- Log files: host-side `/Users/roman/Downloads/SA webasm/omp-server/log.txt`
+- Log files: host-side `<repo>/omp-server/log.txt`
   (same content as `docker logs`, appended across restarts) and
   `docker logs omp-server` (current run).
 - Console access (server stdin FIFO):

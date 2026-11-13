@@ -2,7 +2,7 @@
 """Wave 3 pins (muzzle light + brass). Read-only. Run: python3 -I pin-wave3.py > ranges-wave3-2026-11-05.json
 raw offset = VA - 0x400C00 (.text); .rdata = VA - 0x858000 + 0x456800."""
 import hashlib, json, struct
-EXE = "/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe"
+EXE = "GTA San Andreas/gta_sa.exe"
 d = open(EXE, "rb").read()
 T = lambda va: va - 0x400C00
 R = lambda va: va - 0x858000 + 0x456800

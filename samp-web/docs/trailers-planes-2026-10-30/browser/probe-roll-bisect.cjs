@@ -1,6 +1,6 @@
 /** One-client roll bisect probe (2026-10-31): the divergent-yaw investigation's browser leg.
  *  /airfield 476, seat, set window.__PLANE_BISECT__ = BISECT_MODE, full throttle, sample 2 Hz x 25 s.
- *  Run: cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env \
+ *  Run: cd "<repo>/samp-web" && caffeinate -dimsu env \
  *        ENGINE_PROOF_OUTPUT_DIR=/tmp/roll-bisect-<mode> BISECT_MODE=<mode> \
  *        node docs/trailers-planes-2026-10-30/browser/probe-roll-bisect.cjs */
 const path = require('node:path');

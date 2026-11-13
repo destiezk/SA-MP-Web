@@ -28,6 +28,9 @@
 /open.mp-master/
 /revcdos-main/
 
+# --- Local experiment: contains a saved copy of a third-party site bundle, never published ----------------------
+/samp-prototype/
+
 # --- Local open.mp server: only the derby fixture source/binary and the config are kept ----------------------------
 /omp-server/*
 !/omp-server/config.json

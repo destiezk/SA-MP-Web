@@ -22,7 +22,7 @@
  *  Reuses: vite :5173, docker omp-server (:7777), the shared bridge :8765 (Gate 2 client only; never stopped or touched).
  *  Starts: ONE owned bridge on :8766 (its own process group, killed in teardown), ONE owned Brave (profile removed).
  *  Run (exclusive lock; fresh output dir; do NOT run beside another browser gate):
- *    cd "/Users/roman/Downloads/SA webasm" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/liveness-gate \
+ *    cd "<repo>" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/liveness-gate \
  *      node samp-web/scripts/verify-liveness-browser.cjs
  *  Knobs: GATES=ice,freeze (default both)  ICE_RUNS=3  ICE_OBSERVE_S=75  FREEZE_SECONDS=20,70,360
  *  Pure helpers are exported (require.main guard) and unit-tested:

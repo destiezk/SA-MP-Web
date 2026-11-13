@@ -13,7 +13,7 @@ Output sections (written to hitch-and-runway.txt next to this script):
 """
 import hashlib, os, re, struct, sys
 
-WS = '/Users/roman/Downloads/SA webasm'
+WS = '.'
 GD = f'{WS}/GTA San Andreas'
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hitch-and-runway.txt')
 log = []

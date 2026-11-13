@@ -1,5 +1,5 @@
 
-/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe:	file format coff-i386
+<repo>/GTA San Andreas/gta_sa.exe:	file format coff-i386
 
 Disassembly of section .text:
 

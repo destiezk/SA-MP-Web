@@ -25,16 +25,16 @@ Details: [running](samp-web/docs/RUNNING.md) · [limitations](samp-web/docs/LIMI
 
 ## Local run from source
 
-Each service in its own terminal; do not start ones that are already running. The `cd` and `docker` commands are given for this machine.
+Each service in its own terminal; do not start ones that are already running. `<repo>` is the repository root (the directory that contains `opensa-main/` and `samp-web/`).
 
 ```sh
 docker start omp-server                                   # optional: local open.mp server, 127.0.0.1:7777
 
-cd "/Users/roman/Downloads/SA webasm/opensa-main"
+cd "<repo>/opensa-main"
 npm run serve:static                                      # game data, port 3001
 npm run dev                                               # web app, port 5173
 
-cd "/Users/roman/Downloads/SA webasm/samp-web"
+cd "<repo>/samp-web"
 npm run bridge                                            # gateway, 127.0.0.1:8765
 ```
 

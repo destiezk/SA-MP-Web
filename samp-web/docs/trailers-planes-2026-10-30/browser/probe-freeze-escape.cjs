@@ -9,7 +9,7 @@
  *  4. /airfield 476 re-spawn (the gate's own reset machinery) -> re-seat -> take-off -> the guarded C climb to +70 m
  *     with the wedge detector wired into the governor — completes without wedging.
  * Run (exclusive lock, fresh output dir):
- *   cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-freeze-escape \
+ *   cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-freeze-escape \
  *     node docs/trailers-planes-2026-10-30/browser/probe-freeze-escape.cjs */
 const { start, planar, assert } = require('./gate-common.cjs');
 const MODEL = Number(process.env.PLANE_MODEL || 476);

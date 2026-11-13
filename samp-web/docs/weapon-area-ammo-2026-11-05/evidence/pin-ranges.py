@@ -2,7 +2,7 @@
 """Re-pin the raw byte ranges cited by ../README.md straight from gta_sa.exe (read-only, nothing executed).
 Run: python3 -I pin-ranges.py > ranges-2026-11-05.json.  raw offset = VA - 0x400C00 for .text; .rdata = VA - 0x858000 + 0x456800."""
 import hashlib, json, struct
-EXE = "/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe"
+EXE = "GTA San Andreas/gta_sa.exe"
 data = open(EXE, "rb").read()
 TEXT = lambda va: va - 0x400C00
 RDATA = lambda va: va - 0x858000 + 0x456800

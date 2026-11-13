@@ -5,7 +5,7 @@ freeroam/DM play in Chromium/Brave with the user's own GTA SA game files (three.
 No game assets are distributed. This package is the network layer (netcode, RakNet, bridge, session); the game
 engine lives in `../opensa-main/`.
 
-Player-facing launch guide (RU): [README-PLAY.md](../README-PLAY.md) (in Russian: launch and play, what is verified, what is not).
+Player-facing launch guide: [README-PLAY.md](../README-PLAY.md) (launch and play, what is verified, what is not).
 
 ## Status
 
@@ -17,7 +17,7 @@ comfortable multi-hour play on an arbitrary ordinary server is not confirmed. Pe
 ## Quick start
 
 Full instructions, services, ports, fixture hashes and checks: [docs/RUNNING.md](docs/RUNNING.md). In short, from the
-workspace `/Users/roman/Downloads/SA webasm`, one terminal each, starting only what is not already running:
+repository root (`<repo>`, the directory that contains `opensa-main/` and `samp-web/`), one terminal each, starting only what is not already running:
 
 ```sh
 docker start omp-server                                   # local open.mp fixture, UDP/TCP 7777

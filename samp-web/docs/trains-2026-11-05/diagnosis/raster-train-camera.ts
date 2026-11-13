@@ -1,8 +1,8 @@
 import { closeSync, openSync, readSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
-import { parseDff } from '/Users/roman/Downloads/SA webasm/opensa-main/packages/renderware/src';
+import { parseDff } from '../../../../opensa-main/packages/renderware/src';
 const [,, model, camY, camZ, lookZ, cull, out, yawDeg='0', fovDeg='70'] = process.argv;
-const fd = openSync('/Users/roman/Downloads/SA webasm/GTA San Andreas/models/gta3.img','r');
+const fd = openSync('GTA San Andreas/models/gta3.img','r');
 const h = Buffer.alloc(8); readSync(fd,h,0,8,0);
 const dir = Buffer.alloc(h.readUInt32LE(4)*32); readSync(fd,dir,0,dir.length,8);
 let buf: Buffer|undefined;

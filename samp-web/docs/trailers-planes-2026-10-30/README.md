@@ -190,8 +190,8 @@ None of these needs a change inside `flying-handling.ts`, `heli-flight-model.ts`
 * Requirements: the omp-server restarted on the new AMX (parent), the canvas-host / physics-world / EnterVehicleSystem wiring of sections 4 and 6, no other gate running. Both gates were syntax-checked with `node --check` only.
 
 ```sh
-cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/trailer-gate node docs/trailers-planes-2026-10-30/browser/verify-trailer-browser.cjs
-cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-gate PLANE_MODEL=476 node docs/trailers-planes-2026-10-30/browser/verify-plane-browser.cjs
+cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/trailer-gate node docs/trailers-planes-2026-10-30/browser/verify-trailer-browser.cjs
+cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-gate PLANE_MODEL=476 node docs/trailers-planes-2026-10-30/browser/verify-plane-browser.cjs
 ```
 
 ## 8. Gates run (2026-10-30, after the last code save)

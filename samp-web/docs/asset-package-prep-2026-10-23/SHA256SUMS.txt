@@ -1,6 +1,6 @@
 812ba61ad64f2014efde37e92146cf3bdd362d3b5c5f6caaf9a7e8648ac8b71d  ./README.md
 837b165edfdfb4c86b82b03943167d1d54e4c8bcb4a8782ac21e8afbbff4ded8  ./staged/summary.json
-a9091fcbe7803816a89a02690bce31732822cbbd197d3396fb74abd52d4b6d23  ./staged/stage.py
+fa3ff29c5b1b10241364fbf877d03d3b152663a641001facec3c2afc56c25f5e  ./staged/stage.py
 ec734225ddeab52f7f5f932e6509ffd865d1909b080187ee1e31421c3a9db715  ./staged/pkg-b-tuning/textures-c1e7ce37d32d.zip
 fb40067629773d2527b18f9c2c9ed12d2f4996c86af0c20791ecdf7067c58556  ./staged/pkg-b-tuning/inventory.json
 d1efdc5db734140ef7cdc8197d03d2b66e002a5957dba00b17cc6e88f026da7b  ./staged/pkg-b-tuning/manifest-addendum.json

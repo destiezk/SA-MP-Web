@@ -1,10 +1,10 @@
-[1106/104347.103558:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size org.chromium.crashpad.database.initialized on file /Users/roman/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
-[1106/104347.105294:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size com.googlecode.crashpad.initialized on file /Users/roman/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
-[1106/104347.105748:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:66] setxattr org.chromium.crashpad.database.initialized on file /Users/roman/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
+[1106/104347.103558:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size org.chromium.crashpad.database.initialized on file ~/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
+[1106/104347.105294:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size com.googlecode.crashpad.initialized on file ~/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
+[1106/104347.105748:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:66] setxattr org.chromium.crashpad.database.initialized on file ~/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
 [1106/104347.106808:ERROR:third_party/crashpad/crashpad/util/file/file_io.cc:103] ReadExactly: expected 8, observed 0
-[1106/104347.107242:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size org.chromium.crashpad.database.initialized on file /Users/roman/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
-[1106/104347.107382:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size com.googlecode.crashpad.initialized on file /Users/roman/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
-[1106/104347.107455:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:66] setxattr org.chromium.crashpad.database.initialized on file /Users/roman/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
+[1106/104347.107242:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size org.chromium.crashpad.database.initialized on file ~/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
+[1106/104347.107382:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:41] getxattr size com.googlecode.crashpad.initialized on file ~/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
+[1106/104347.107455:ERROR:third_party/crashpad/crashpad/util/mac/xattr.cc:66] setxattr org.chromium.crashpad.database.initialized on file ~/Library/Application Support/BraveSoftware/Brave-Browser/Crashpad: Operation not permitted (1)
 
 DevTools listening on ws://127.0.0.1:61954/devtools/browser/a0074ef9-e518-49f8-9790-a693da1968ab
 [81090:5189679:1106/104347.805725:ERROR:ui/display/mac/cv_display_link_mac.mm:188] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670

@@ -1,8 +1,8 @@
 #!/bin/zsh
 # Read-only: disassembly excerpts + data reads from the user's gta_sa.exe (objdump only, NEVER executed).
 # Output: exe-explosion-evidence.txt
-EXE="/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe"
-SAMP="/Users/roman/Downloads/SA webasm/GTA San Andreas/samp.dll"
+EXE="GTA San Andreas/gta_sa.exe"
+SAMP="GTA San Andreas/samp.dll"
 dis() { echo; echo "=== $1 [$2 .. $3] ==="; objdump -d -M intel --start-address=$2 --stop-address=$3 "$EXE" | tail -n +5 | cut -c1-110; }
 echo "gta_sa.exe  sha256 $(shasum -a 256 "$EXE" | cut -d' ' -f1)"
 echo "samp.dll    sha256 $(shasum -a 256 "$SAMP" | cut -d' ' -f1)  (code is virtualized in .poop0/1/2 — not disassembled)"
@@ -11,7 +11,7 @@ dis "CCamera::CamShake (0x50A9F0): ecx+0x5C = m_nCamShakeStart, ecx+0x12C = m_fC
 dis "per-frame shake application inside CCamera::Process (0x52C7CE..): force - dt_ms*0.00028 clamped [0,2], three random nibbles (n-7) * force * 0.1 added to [esi+0x9A4/0x9A8/0x9AC]" 0x52C7CE 0x52C8B6
 python3 -I - <<'PY'
 import struct
-f = open("/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe", 'rb').read()
+f = open("GTA San Andreas/gta_sa.exe", 'rb').read()
 def rd(va, n=4):  # .text file 0x400 <- VA 0x401000; .rdata file 0x456800 <- VA 0x858000
     off = 0x400 + va - 0x401000 if va < 0x858000 else 0x456800 + va - 0x858000
     return f[off:off + n]

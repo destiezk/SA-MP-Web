@@ -9,7 +9,7 @@ and StaticRef<T>(0xVA)). Run: python3 -I extract-evidence.py  (from any director
 """
 import hashlib, json, os, re, struct, subprocess, sys
 
-WS = '/Users/roman/Downloads/SA webasm'
+WS = '.'
 EXE = f'{WS}/GTA San Andreas/gta_sa.exe'
 GD = f'{WS}/GTA San Andreas'
 OUT = os.path.dirname(os.path.abspath(__file__))

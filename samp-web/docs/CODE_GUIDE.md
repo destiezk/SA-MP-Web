@@ -6,7 +6,7 @@ How the system is built as a whole — [ARCHITECTURE.md](ARCHITECTURE.md); per-f
 [STATUS.md](STATUS.md) (along with the next steps); rules for agent work
 and shared services — [HANDOFF.md](../HANDOFF.md).
 
-Paths in backticks are relative to the workspace root `/Users/roman/Downloads/SA webasm`.
+Paths in backticks are relative to the repository root `<repo>`.
 Markdown links are relative to this file.
 
 > This document was written only by reading code and documents: no tests, browser or services

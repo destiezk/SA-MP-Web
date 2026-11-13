@@ -3,8 +3,8 @@
 // <host>:7777 via the gateway on 127.0.0.1:8765, clicks SPAWN. Usage: node verify-production-roundtrip-scripted.cjs <screenshot dir> <host ip>.
 // Not an acceptance gate: no lock, no source-hash pinning, OS file cache is warm (not a cold-disk measurement).
 const http=require('http'),fs=require('fs'),path=require('path');
-const {chromium}=require('/Users/roman/Downloads/SA webasm/opensa-main/node_modules/playwright');
-const dist='/Users/roman/Downloads/SA webasm/opensa-main/dist',GTA='/Users/roman/Downloads/SA webasm/GTA San Andreas',SP=process.argv[2],HOST=process.argv[3];
+const {chromium}=require('../../../opensa-main/node_modules/playwright');
+const dist='opensa-main/dist',GTA='GTA San Andreas',SP=process.argv[2],HOST=process.argv[3];
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.ico':'image/x-icon','.ttf':'font/ttf','.webmanifest':'application/manifest+json'};
 const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);let f=path.join(dist,p==='/'?'index.html':p);if(!f.startsWith(dist)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(dist,'index.html');r.setHeader('Content-Type',types[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r);});
 const text=pg=>pg.evaluate(()=>document.body.innerText.replace(/\s+/g,' ').slice(0,500));

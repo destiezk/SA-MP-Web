@@ -4,7 +4,7 @@
 raw = VA - 0x400C00 (.text), VA - 0x858000 + 0x456800 (.rdata), VA - 0x8A4000 + 0x4A1C00 (.data).
 Names are matched exactly (case-sensitive, trailing NUL); a suffix match inside a longer string simply has no code xref."""
 import hashlib, re, struct, bisect, sys
-EXE = "/Users/roman/Downloads/SA webasm/GTA San Andreas/gta_sa.exe"
+EXE = "GTA San Andreas/gta_sa.exe"
 data = open(EXE, "rb").read()
 print("exe sha256", hashlib.sha256(data).hexdigest())
 NAMES = ["molotov_flame", "flamethrower", "extinguisher", "spraycan", "camflash", "teargas", "teargasAD", "gunflash", "gunsmoke",

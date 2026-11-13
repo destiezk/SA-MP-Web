@@ -5,7 +5,7 @@ system time (gta-reversed FxInfoEmRate::GetValue samples at the raw system time)
 rotspeed/wind, TIMEMODEPRT 1) are the particle age 0..1.
 Usage: python3 -I fxdump.py explosion_small explosion_medium ... > fxp-explosion-systems.txt"""
 import re,sys
-t=open('/Users/roman/Downloads/SA webasm/GTA San Andreas/models/effects.fxp').read().replace('\r','').split('\n')
+t=open('GTA San Andreas/models/effects.fxp').read().replace('\r','').split('\n')
 cur=None;prim=None;info=None;chan=None;pt=None
 out={}
 for ln in t:

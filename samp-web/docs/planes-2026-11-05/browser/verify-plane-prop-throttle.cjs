@@ -15,7 +15,7 @@
  *   D  W released, S held 4 s: accelInput < 0 sampled; the last propSpeed is below 0.14 and >= 0.08 under C's peak (native min 0.05).
  *   E  observer streams the plane (remote copy present, same model); zero page errors; no asset/driving warnings; source hashes unchanged.
  * Run (the parent only, exclusive lock, fresh output dir):
- *   cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-prop-gate \
+ *   cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/plane-prop-gate \
  *     node docs/planes-2026-11-05/browser/verify-plane-prop-throttle.cjs
  */
 const path = require('node:path');

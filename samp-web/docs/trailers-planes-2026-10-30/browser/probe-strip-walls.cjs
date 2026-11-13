@@ -1,7 +1,7 @@
 /** One-client walking probe of the /airfield strip: teleport, walk W (sprint Shift) up the centreline,
  *  sample the ped position at 4 Hz; where forward progress stops for >2 s = a wall. Also dumps the nearby
  *  server-object roots at the stop point. Evidence only — no assertions.
- * Run: cd "/Users/roman/Downloads/SA webasm/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/strip-probe \
+ * Run: cd "<repo>/samp-web" && caffeinate -dimsu env ENGINE_PROOF_OUTPUT_DIR=/tmp/strip-probe \
  *        node docs/trailers-planes-2026-10-30/browser/probe-strip-walls.cjs */
 const path = require('node:path');
 const fs = require('node:fs');

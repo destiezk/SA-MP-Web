@@ -1,5 +1,5 @@
 import json,sys,zipfile,hashlib,zlib
-D='/Users/roman/Downloads/SA webasm/'
+D=''
 OPENSA=D+'opensa-main/static/games/original-extend-0.2.0/'
 pkgdir=D+'samp-web/docs/asset-package-prep-2026-10-23/staged/'
 before=json.load(open(D+'samp-web/docs/asset-apply-2026-10-30/rollback/manifest.before.json'))
