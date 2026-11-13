@@ -40,22 +40,21 @@ npm run bridge                                            # gateway, 127.0.0.1:8
 
 1. Open `http://localhost:5173`, choose **Run Extended SA [local only]**, and wait for the game data to load.
 2. In the multiplayer panel: **Server address** (`IPv4:port`; a host name is not accepted) and **Nickname** (3-24 characters).
-3. In **Connection settings**: the transport and **Bridge URL** (default `ws://127.0.0.1:8765`). An HTTPS page needs `wss://`.
-4. **Connect**, then **SPAWN** if the server shows a spawn selection. For the local test server the address `127.0.0.1:7777`
+3. **Connect**, then **SPAWN** if the server shows a spawn selection. For the local test server the address `127.0.0.1:7777`
    is the address from the gateway's point of view. For a public server use its address and follow the operator's rules.
 
 **Production.** `npm run build:prod` and `npm run preview` in `opensa-main`; the menu keeps only **Run San Andreas [local only]**
-→ **Choose game folder**. The release build has the connection panel (Server address, Nickname, Connection settings, Connect, chat);
-enter the gateway address in **Connection settings → Bridge URL**. The F2 debugger is disabled entirely in release.
+→ **Choose game folder**. The release build has the connection panel (Server address, Nickname, Connect, chat).
+The gateway is configured by the operator at build time; the F2 debugger is disabled entirely in release.
 
 **Gateway: access and security.** A personal gateway (`npm run bridge`, `127.0.0.1:8765`) needs nothing enabled: it accepts
 any server (`127.0.0.1:7777`, LAN, public), with no token and no limits. Restrictions are needed only by the operator of a public
 gateway and are enabled through environment variables (`BRIDGE_ALLOW_TARGETS`, `BRIDGE_BLOCK_PRIVATE_TARGETS`, `BRIDGE_ALLOWED_ORIGINS`,
 `BRIDGE_ACCESS_TOKEN`, `BRIDGE_MAX_SESSIONS*`, `BRIDGE_TLS_CERT/KEY`, etc.): the full list and values are in
 [RUNNING.md](samp-web/docs/RUNNING.md) §5, details and Caddy/nginx configs in [BRIDGE.md](samp-web/docs/BRIDGE.md) §6. With a token, the operator
-gives you an address like `wss://gw.example.com/?token=...` (the Bridge URL field).
+configures the gateway URL in the web app build using `VITE_MP_BRIDGE_URL`. This value is public in the client bundle, so it cannot hold a private secret.
 
-If the connection fails, check the server address, the gateway and the Bridge URL; if loading hangs on the dev path, check `serve:static`.
+If the connection fails, check the server address and that the gateway is running; if loading hangs on the dev path, check `serve:static`.
 Do not change the system volume for diagnostics.
 
 ## What is verified and what is not

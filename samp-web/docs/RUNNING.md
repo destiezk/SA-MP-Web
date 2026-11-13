@@ -60,10 +60,9 @@ npm run bridge
    [game-config.tsx](../../opensa-main/apps/web/src/game-config.tsx)). Close the start hint if it covers the buttons.
 2. In the multiplayer panel: **Server address** (`IPv4:port`; the browser client does not accept a host name), **Nickname**
    (3-24 characters). For the local test server - `127.0.0.1:7777`; this is the address **from the gateway's point of view**.
-3. **Connection settings**: the transport (`websocket` or `webrtc`) and **Bridge URL** (default `ws://127.0.0.1:8765`).
-   Values are stored in `localStorage` (`mp.address`, `mp.bridgeUrl`, `mp.connectionType`, `mp.nickname`, `mp.textEncoding`).
-4. **Connect**, then **SPAWN** if the server shows a spawn selection. Return focus from the chat to the game before driving and shooting.
-5. HMR is disabled: source edits apply only by reloading the page. The `samp-web/src` sources are served by Vite
+3. **Connect**, then **SPAWN** if the server shows a spawn selection. The client uses the local gateway automatically;
+   server address and nickname are saved in `localStorage`. Return focus from the chat to the game before driving and shooting.
+4. HMR is disabled: source edits apply only by reloading the page. The `samp-web/src` sources are served by Vite
    directly (`@samp-web`), so a parallel edit during a session must not reload the page by itself.
 
 Preparing the archives (if `opensa-main/static/games/original-extend-0.2.0/` is missing): `npm run import:gta` in
@@ -141,7 +140,7 @@ npm run preview           # vite preview; for a gate the port is set explicitly:
 ```
 
 - `build:prod` removes the dev viewer pages and hides the F2 debugger entirely (F2 opens nothing, the F2 hint is not
-  shown). The multiplayer panel (Server address, Nickname, Connection settings, Connect, the chat line) is **shown** in release.
+  shown). The multiplayer panel (Server address, Nickname, Connect, the chat line) is **shown** in release.
   The build and `dist/`: after checks, `dist/` was deleted in past sessions - the coordinator decides.
 - Folder selection: **Run San Andreas [local only]** → **Choose game folder** → the native dialog
   `showDirectoryPicker({id:'opensa-game', mode:'read'})`. The handle is saved in IndexedDB (`opensa-loader` / `handles` /
@@ -150,10 +149,10 @@ npm run preview           # vite preview; for a gate the port is set explicitly:
 - The loader builds a catalog of **all** files in the chosen folder; an incomplete installation produces an explicit report (fatal: required
   files; warnings: skins, vehicles, weapons, radar, SAMP) rather than "the wrong models" -
   [local-loader-coverage](local-loader-coverage-2026-11-05/README.md).
-- The gateway address is not known in advance in production: enter it in **Connection settings → Bridge URL**. An HTTPS page needs
-  `wss://` (the value `ws://127.0.0.1:8765` is suitable only for a gateway on the same computer). The gateway token, if the operator
-  enabled it, is passed in the URL: `wss://gw.example.com/?token=...` (the client keeps the path and query and adds `target=` itself).
-- Build `.env`: `VITE_STATIC_URL` (default `http://localhost:3001`), `VITE_GA_ID`. For a real deployment the configuration
+- Configure the gateway at build time using `VITE_MP_BRIDGE_URL`; an HTTPS page needs `wss://`. The default
+  `ws://127.0.0.1:8765` is suitable only for a gateway on the player's computer. Values in the client bundle are public,
+  so do not embed a private gateway token. The client keeps the URL path and query and adds `target=` itself.
+- Build `.env`: `VITE_STATIC_URL` (default `http://localhost:3001`), `VITE_GA_ID`, `VITE_MP_BRIDGE_URL`. For a real deployment the configuration
   must be set by the operator ([release-chromium-2026-11-04](release-chromium-2026-11-04/README.md)). `build:prod` also
   builds `deploy/.htaccess` into `dist/`.
 - **Not verified:** real folder selection through an OS dialog, loading the world from it (time and size), connection and menu round trip
@@ -236,6 +235,7 @@ Build and run environment variables:
 | `OPENSA_DEBUGGER_HIDE=true` | build-time: defines `__DEBUGGER_HIDE__` - the F2 debugger and its hint are disabled, the connection panel remains. `build:prod` sets it itself. To check release behavior on the dev server: `OPENSA_DEBUGGER_HIDE=true npm run dev` (the [release-connect-ui](release-connect-ui-2026-11-05/README.md) gate rejects dev without the flag) |
 | `OPENSA_NO_VIEWERS=true` | build-time: the build includes only `index.html`, without viewer pages; together with the previous one it yields `isProdDeploy` |
 | `VITE_STATIC_URL` | where the client gets game archives in the fetch path (default `http://localhost:3001`) |
+| `VITE_MP_BRIDGE_URL` | gateway URL selected by the deployment (default `ws://127.0.0.1:8765`); public in the client bundle |
 | `VITE_GA_ID` | visitor analytics identifier; empty - analytics is not attached |
 | `PORT` | the `serve:static` port (default 3001) |
 
@@ -254,7 +254,7 @@ and helicopter W/S are thrust, A/D roll, arrows pitch, Q/E yaw, G is the airplan
 | Symptom | Cause and action |
 |---|---|
 | "Cannot connect" right after the machine reboots | no service is running: Vite, `serve:static`, the gateway, the container; bring them up per §3 (this happened on 2026-11-01) |
-| Connect fails silently, the page shows a generic failure | the gateway is not listening, wrong Bridge URL; an HTTPS page needs `wss://`; the browser does not show 401/403/429/503 (only a generic failure is visible), a 4403 close is visible in the code and reason |
+| Connect fails, the page shows a generic failure | check that the gateway is listening and the build uses the correct `VITE_MP_BRIDGE_URL`; an HTTPS page needs `wss://`. The browser does not expose HTTP 401/403/429/503 details to the page |
 | "Enter a server as IPv4:port…" | the client accepts only an IPv4 literal; resolve the host name beforehand |
 | The server at `127.0.0.1:7777` does not respond | `docker ps` (the `omp-server` container is Up), an INFO query from the host; is Docker Desktop running? (the daemon socket went missing; the container's exit code 137 was not established as the cause) |
 | After `docker restart` the ports do not respond | repeat stop and start with a pause and check with an INFO query (see §3.1) |

@@ -82,6 +82,14 @@ afterEach(() => {
 
 describe('MultiplayerPanel connection controls', () => {
   describe('negative cases', () => {
+    it('shows a simple message when the gateway cannot be reached', () => {
+      const data = fakeMp();
+      data.state.detail = 'bridge unreachable (websocket ws://example.test/?token=secret)';
+      const view = render(createElement(MultiplayerPanel, { mp: data.mp }));
+      expect(view.getByText('Connection unavailable. Please try again later.')).toBeDefined();
+      expect(view.queryByText(/token=secret/)).toBeNull();
+    });
+
     it('shows malformed address errors and never calls connect', async () => {
       const data = fakeMp();
       const view = render(createElement(MultiplayerPanel, { mp: data.mp }));
@@ -91,18 +99,6 @@ describe('MultiplayerPanel connection controls', () => {
       expect(view.getByRole('alert').textContent).toContain('IPv4');
       expect(data.connect).not.toHaveBeenCalled();
       await advance(60_000);
-      expect(data.connect).not.toHaveBeenCalled();
-    });
-
-    it('rejects unavailable RTC and keeps validation out of auto-retry', async () => {
-      vi.stubGlobal('RTCPeerConnection', undefined);
-      const data = fakeMp();
-      const view = render(createElement(MultiplayerPanel, { mp: data.mp }));
-      fireEvent.click(view.getByTestId('mp-connection-settings'));
-      fireEvent.change(view.getByTestId('mp-transport'), { target: { value: 'webrtc' } });
-      fireEvent.click(view.getByRole('button', { name: 'Connect' }));
-      await advance(60_000);
-      expect(view.getByRole('alert').textContent).toContain('unavailable');
       expect(data.connect).not.toHaveBeenCalled();
     });
 
@@ -196,40 +192,36 @@ describe('MultiplayerPanel connection controls', () => {
       expect(data.connect).toHaveBeenCalledTimes(2);
     });
 
-    it('starts with collapsed WS settings, persists RTC settings and forwards the configured bridge unchanged', async () => {
-      vi.stubGlobal('RTCPeerConnection', class {});
+    it('ignores a stale saved gateway and connects using the local default', async () => {
+      window.localStorage.setItem('mp.bridgeUrl', 'ws://94.23.145.137:7776');
+      window.localStorage.setItem('mp.connectionType', 'webrtc');
       const data = fakeMp();
       const view = render(createElement(MultiplayerPanel, { mp: data.mp }));
-      expect(view.queryByTestId('mp-transport')).toBeNull();
-      fireEvent.click(view.getByTestId('mp-connection-settings'));
-      expect((view.getByTestId('mp-transport') as HTMLSelectElement).value).toBe('websocket');
-      fireEvent.change(view.getByTestId('mp-transport'), { target: { value: 'webrtc' } });
-      fireEvent.change(view.getByTestId('mp-bridge-url'), { target: { value: 'ws://127.0.0.1:8765/relay?keep=1' } });
+      fireEvent.change(view.getByLabelText('Server address'), { target: { value: '94.23.145.137:7776' } });
       fireEvent.click(view.getByRole('button', { name: 'Connect' }));
       await flush();
-      expect(data.connect).toHaveBeenCalledExactlyOnceWith({
-        bridgeUrl: 'ws://127.0.0.1:8765/relay?keep=1',
-        classSelection: true,
-        connectionType: 'webrtc',
-        host: '127.0.0.1',
-        name: 'UiTester',
-        port: 7777,
-        textEncoding: 'auto',
-      });
-      expect(window.localStorage.getItem('mp.connectionType')).toBe('webrtc');
-      expect(window.localStorage.getItem('mp.bridgeUrl')).toContain('/relay?keep=1');
+      expect(data.connect).toHaveBeenCalledWith(
+        expect.objectContaining({
+          bridgeUrl: 'ws://127.0.0.1:8765/',
+          connectionType: 'websocket',
+          host: '94.23.145.137',
+          port: 7776,
+        }),
+      );
     });
 
-    it('defaults the text encoding to auto, persists a forced choice and forwards it', async () => {
+    it('uses the gateway configured by the deployment', async () => {
+      vi.stubEnv('VITE_MP_BRIDGE_URL', 'ws://gateway.example:8765/relay');
       const data = fakeMp();
       const view = render(createElement(MultiplayerPanel, { mp: data.mp }));
-      fireEvent.click(view.getByTestId('mp-connection-settings'));
-      expect((view.getByTestId('mp-text-encoding') as HTMLSelectElement).value).toBe('auto');
-      fireEvent.change(view.getByTestId('mp-text-encoding'), { target: { value: 'windows-1252' } });
       fireEvent.click(view.getByRole('button', { name: 'Connect' }));
       await flush();
-      expect(data.connect).toHaveBeenCalledWith(expect.objectContaining({ textEncoding: 'windows-1252' }));
-      expect(window.localStorage.getItem('mp.textEncoding')).toBe('windows-1252');
+      expect(data.connect).toHaveBeenCalledWith(
+        expect.objectContaining({
+          bridgeUrl: 'ws://gateway.example:8765/relay',
+        }),
+      );
+      vi.unstubAllEnvs();
     });
 
     it('keeps settings collapsed online and shows the active transport without adding inputs before chat', () => {
@@ -241,20 +233,6 @@ describe('MultiplayerPanel connection controls', () => {
       expect(view.queryByTestId('mp-connection-settings')).toBeNull();
       expect(view.getByText(/online · WebSocket/)).toBeDefined();
       expect(view.getByPlaceholderText('T to chat — Enter to send, Esc to cancel')).toBeDefined();
-    });
-
-    it('prevents transport and bridge keyboard events from reaching game window listeners', () => {
-      const data = fakeMp();
-      const onKey = vi.fn();
-      const view = render(createElement(MultiplayerPanel, { mp: data.mp }));
-      fireEvent.click(view.getByTestId('mp-connection-settings'));
-      window.addEventListener('keydown', onKey);
-      window.addEventListener('keyup', onKey);
-      fireEvent.keyDown(view.getByTestId('mp-transport'), { code: 'KeyW', key: 'w' });
-      fireEvent.keyUp(view.getByTestId('mp-bridge-url'), { code: 'Space', key: ' ' });
-      expect(onKey).not.toHaveBeenCalled();
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('keyup', onKey);
     });
   });
 });

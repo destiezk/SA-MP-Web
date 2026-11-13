@@ -236,16 +236,16 @@ not blocked.
 ### Telling the client (token, origin)
 
 The client keeps the gateway URL's path **and query** and adds `target=`/`signal=` itself
-(`samp-web/src/raknet/bridge-url.ts` `bridgeTransportUrl`; the Connection settings validator
+(`samp-web/src/raknet/bridge-url.ts` `bridgeTransportUrl`; the connection validator
 in `opensa-main/apps/web/src/ui/mp/connection-settings.ts` accepts any `ws://`/`wss://` URL
 without user:pass/fragment, and its test "passes … bridge path/query through intact" pins this).
-So the operator publishes, for example:
+The operator configures the client at build time, for example:
 
 ```
-Bridge URL (Connection settings):  wss://gw.example.com/?token=3f9c...e1
+VITE_MP_BRIDGE_URL=wss://gw.example.com/
 ```
 
-and the client connects to `wss://gw.example.com/?token=3f9c...e1&target=203.0.113.7:7777`.
+and the client connects to `wss://gw.example.com/?target=203.0.113.7:7777`.
 The browser sets `Origin` to the page's origin automatically — list exactly that origin in
 `BRIDGE_ALLOWED_ORIGINS`. Limits of this path (not changed in this slice):
 
@@ -253,9 +253,8 @@ The browser sets `Origin` to the page's origin automatically — list exactly th
   it; `Sec-WebSocket-Protocol` is for other clients (it must offer `samp-bridge` too, which the
   server selects; a client offering only the token protocol gets no subprotocol back and
   browsers abort).
-- A token in a URL the user types is **not a secret from that user** (it sits in
-  `localStorage` `mp.bridgeUrl`). It keeps out drive-by users who do not have the link; it is not
-  per-user authentication. Do not rely on it against a hostile public.
+- A token in `VITE_MP_BRIDGE_URL` is included in the public client bundle and is **not a secret**.
+  Do not rely on it as private or per-user authentication.
 - Origin is enforced for browsers only; any script can send any `Origin`. It stops *other
   websites* from using visitors' browsers to reach your gateway.
 - The UI's address field takes a literal IPv4 for the game server, so hostname rules mostly

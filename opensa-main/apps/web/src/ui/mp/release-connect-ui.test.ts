@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import type { MpConnectOptions, MpStatus } from '@opensa/game/plugins/mp/mp-connection';
 
-import { cleanup, fireEvent, render } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createElement } from 'react';
@@ -57,12 +57,7 @@ describe('release build connect UI (__DEBUGGER_HIDE__ = true)', () => {
     });
 
     it('keeps every connect-UI module free of the debugger-hide flag', () => {
-      for (const file of [
-        'mp/multiplayer-panel.tsx',
-        'mp/connection-settings-panel.tsx',
-        'mp/connection-settings.ts',
-        'mp/use-mp-connect.ts',
-      ]) {
+      for (const file of ['mp/multiplayer-panel.tsx', 'mp/connection-settings.ts', 'mp/use-mp-connect.ts']) {
         expect(source(file), file).not.toContain(DEBUGGER_FLAG);
       }
     });
@@ -79,33 +74,22 @@ describe('release build connect UI (__DEBUGGER_HIDE__ = true)', () => {
       expect(view.queryByRole('button', { name: 'Disconnect' })).toBeNull();
     });
 
-    it('keeps the advanced bridge/transport fields collapsed until Connection settings is opened', () => {
+    it('does not ask players to configure a gateway or transport', () => {
       vi.stubGlobal('__DEBUGGER_HIDE__', true);
       const view = render(createElement(MultiplayerPanel, { mp: fakeMp('closed') }));
       expect(view.queryByTestId('mp-bridge-url')).toBeNull();
       expect(view.queryByTestId('mp-transport')).toBeNull();
+      expect(view.queryByTestId('mp-connection-settings')).toBeNull();
     });
   });
 
   describe('positive cases', () => {
-    it('shows server address, nickname, Connect and Connection settings', () => {
+    it('shows server address, nickname and Connect', () => {
       vi.stubGlobal('__DEBUGGER_HIDE__', true);
       const view = render(createElement(MultiplayerPanel, { mp: fakeMp('closed') }));
       expect(view.getByLabelText('Server address')).toBeDefined();
       expect(view.getByLabelText('Nickname')).toBeDefined();
       expect(view.getByRole('button', { name: 'Connect' })).toBeDefined();
-      expect(view.getByTestId('mp-connection-settings')).toBeDefined();
-    });
-
-    it('lets the user enter a gateway address in Connection settings and hints that https needs wss://', () => {
-      vi.stubGlobal('__DEBUGGER_HIDE__', true);
-      const view = render(createElement(MultiplayerPanel, { mp: fakeMp('closed') }));
-      fireEvent.click(view.getByTestId('mp-connection-settings'));
-      const bridge = view.getByTestId('mp-bridge-url') as HTMLInputElement;
-      fireEvent.change(bridge, { target: { value: 'wss://gateway.example.net/bridge' } });
-      expect(bridge.value).toBe('wss://gateway.example.net/bridge');
-      expect(view.getByTestId('mp-transport')).toBeDefined();
-      expect(view.getByTestId('mp-bridge-hint').textContent).toContain('wss://');
     });
 
     it('shows the chat input and Disconnect once online', () => {
@@ -125,7 +109,6 @@ describe('dev build connect UI (__DEBUGGER_HIDE__ = false) is unchanged', () => 
       expect(view.getByLabelText('Server address')).toBeDefined();
       expect(view.getByLabelText('Nickname')).toBeDefined();
       expect(view.getByRole('button', { name: 'Connect' })).toBeDefined();
-      expect(view.getByTestId('mp-connection-settings')).toBeDefined();
     });
   });
 });

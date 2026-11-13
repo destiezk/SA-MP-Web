@@ -14,6 +14,16 @@ vehicles, physics and UI, and a TypeScript network stack (RakNet, SA-MP session 
 you choose. This is an unofficial, non-commercial interoperability project, not affiliated with Rockstar Games,
 Take-Two Interactive, SA-MP or open.mp.
 
+## In-game screenshots
+
+Playing on UIF Freeroam in the browser:
+
+![Players at Los Santos Beach](docs/screenshots/uif-beach.png)
+
+![Motorcycles at Los Santos Beach](docs/screenshots/uif-motorcycles.png)
+
+![Riding a motorcycle on UIF](docs/screenshots/uif-riding.png)
+
 ## How it works
 
 A browser cannot send UDP, so a small gateway sits between the page and the game server:
@@ -56,7 +66,7 @@ The commands below run from the repository root.
 (cd samp-web && npm run bridge)               # terminal 3, ws://127.0.0.1:8765
 ```
 
-Open `http://localhost:5173`, choose **Run Extended SA [local only]**, enter a server address (`IPv4:port`) and a nickname, and connect.
+Open `http://localhost:5173`, choose **Run Extended SA [local only]**, enter a server address (`IPv4:port`) and a nickname, and connect. The client uses the local gateway automatically.
 The production build (`npm run build:prod` in `opensa-main`) reads game data directly from the folder you pick, so a hosted copy needs no game files.
 Full instructions, ports, the test server and troubleshooting: [samp-web/docs/RUNNING.md](samp-web/docs/RUNNING.md); the player view:
 [README-PLAY.md](README-PLAY.md).
@@ -70,6 +80,8 @@ GTA copy for its real-asset fixtures). There is no CI in this repository.
 restricted (`BRIDGE_ALLOW_TARGETS`, `BRIDGE_BLOCK_PRIVATE_TARGETS`, `BRIDGE_ALLOWED_ORIGINS`, `BRIDGE_ACCESS_TOKEN`, rate and session
 limits, TLS). A container recipe is in [`samp-web/Dockerfile`](samp-web/Dockerfile). Variables and reverse-proxy examples:
 [samp-web/docs/BRIDGE.md](samp-web/docs/BRIDGE.md) and [RUNNING.md](samp-web/docs/RUNNING.md) section 5.
+
+For a hosted client, set `VITE_MP_BRIDGE_URL` to the gateway's `wss://` URL when building the web app. This value is public in the client bundle; do not embed a private secret in it.
 
 ## Documentation
 

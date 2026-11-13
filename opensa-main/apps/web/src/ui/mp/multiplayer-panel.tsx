@@ -6,10 +6,10 @@ import { ColoredText } from '../colored-text';
 import {
   type ConnectionSettings,
   DEFAULT_MP_ADDRESS,
+  DEFAULT_MP_BRIDGE,
   readConnectionSettings,
   saveConnectionSettings,
 } from './connection-settings';
-import { ConnectionSettingsPanel } from './connection-settings-panel';
 import { type ConnectionHandle, useMpConnect } from './use-mp-connect';
 import './multiplayer-panel.css';
 
@@ -211,7 +211,6 @@ interface ChatLine {
 export function MultiplayerPanel({ mp, paused }: { mp: MultiplayerHandle; paused?: boolean }): ReactElement {
   const [messages, setMessages] = useState<ChatLine[]>([]);
   const [settings, setSettings] = useState(initialSettings);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const { cancelRetries, connect, disconnect, error, pending, retrying, status } = useMpConnect(mp, settings);
   const connectBoxRef = useRef<HTMLDivElement>(null);
   const nextLineIdRef = useRef(0);
@@ -256,7 +255,9 @@ export function MultiplayerPanel({ mp, paused }: { mp: MultiplayerHandle; paused
   const statusLine =
     status.connection === 'online'
       ? `${status.session || 'connecting'} · ${status.players} online · ${settings.connectionType === 'webrtc' ? 'WebRTC' : 'WebSocket'}${status.detail === '' ? '' : ` · ${status.detail}`}`
-      : `${status.connection}${status.detail === '' ? '' : ` · ${status.detail}`}`;
+      : status.detail.startsWith('bridge unreachable')
+        ? 'Connection unavailable. Please try again later.'
+        : `${status.connection}${status.detail === '' ? '' : ` · ${status.detail}`}`;
 
   return (
     <div className="sa-mp-column">
@@ -311,20 +312,6 @@ export function MultiplayerPanel({ mp, paused }: { mp: MultiplayerHandle; paused
           </button>
         </div>
         <div style={statusStyle}>{statusLine}</div>
-        {!online && !connecting && (
-          <button
-            aria-expanded={settingsOpen}
-            className="sa-mp-settings-toggle"
-            data-testid="mp-connection-settings"
-            onClick={() => setSettingsOpen((open) => !open)}
-            type="button"
-          >
-            Connection settings {settingsOpen ? '▴' : '▾'}
-          </button>
-        )}
-        {!online && !connecting && settingsOpen && (
-          <ConnectionSettingsPanel settings={settings} update={updateSettings} />
-        )}
         {error !== '' && (
           <div className="sa-mp-error" data-testid="mp-connection-error" role="alert">
             {error}
@@ -483,11 +470,19 @@ function cssColor(color: number): string {
 
 function initialSettings(): ConnectionSettings {
   const nickname = `web${100 + Math.floor(Math.random() * 900)}`;
+  let saved: ConnectionSettings;
   try {
-    return readConnectionSettings(window.localStorage, nickname);
+    saved = readConnectionSettings(window.localStorage, nickname);
   } catch {
-    return readConnectionSettings({ getItem: () => null }, nickname);
+    saved = readConnectionSettings({ getItem: () => null }, nickname);
   }
+
+  return {
+    ...saved,
+    bridgeUrl: import.meta.env.VITE_MP_BRIDGE_URL?.trim() || DEFAULT_MP_BRIDGE,
+    connectionType: 'websocket',
+    textEncoding: 'auto',
+  };
 }
 
 /** Keep game keys (WASD/jump) out of the inputs: the Keyboard source listens on window, and React handlers run before the event bubbles that far. */
