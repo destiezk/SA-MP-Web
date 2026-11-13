@@ -18,11 +18,11 @@ Take-Two Interactive, SA-MP or open.mp.
 
 Playing on UIF Freeroam in the browser:
 
-![Players at Los Santos Beach](docs/screenshots/uif-beach.png)
+![Players at Los Santos Beach](docs/screenshots/uif-beach.jpg)
 
-![Motorcycles at Los Santos Beach](docs/screenshots/uif-motorcycles.png)
+![Motorcycles at Los Santos Beach](docs/screenshots/uif-motorcycles.jpg)
 
-![Riding a motorcycle on UIF](docs/screenshots/uif-riding.png)
+![Riding a motorcycle on UIF](docs/screenshots/uif-riding.jpg)
 
 ## How it works
 
