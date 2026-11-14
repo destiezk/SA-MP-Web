@@ -2,7 +2,7 @@ import type { MeshStandardMaterial } from 'three';
 
 import { existsSync, readFileSync } from 'node:fs';
 import { DoubleSide, FrontSide, Mesh, Texture } from 'three';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import type { RWClump, RWGeometry, RWMaterial } from '../parsers/binary/types';
 
@@ -134,11 +134,6 @@ describe('buildClump', () => {
   });
 });
 
-// Real regression case (plan 037): the gta3-pf.img re-export of the Casino Royale building stores
-// a normals block that is ~81% exact zeros (SA's prelit-only map pipeline never reads normals, so
-// the mod shipped garbage) — zero normals rendered the building black under our dynamic sun.
-const CASROYALE_DFF = 'tests/custom/proper-fixes-models/casroyale02_lvs.dff';
-
 /** Count of zero-length (or non-finite) normals in a packed xyz array. */
 function degenerateCount(normals: Float32Array): number {
   let count = 0;
@@ -152,30 +147,8 @@ function degenerateCount(normals: Float32Array): number {
   return count;
 }
 
-function parseCasroyale(): RWClump {
-  return parseDff(toArrayBuffer(new Uint8Array(readFileSync(CASROYALE_DFF))));
-}
-
-describe('stored-normal sanitization (casroyale zero-normals case)', () => {
-  describe('negative cases', () => {
-    it('the fixture ships zero-length stored normals (the broken input)', () => {
-      const clump = parseCasroyale();
-      const stored = clump.geometries[0].normals;
-      expect(stored).not.toBeNull();
-      expect(degenerateCount(stored as Float32Array)).toBeGreaterThan(0);
-    });
-  });
-
+describe('stored-normal sanitization', () => {
   describe('positive cases', () => {
-    it('builds the real model with no zero/non-finite normals left', () => {
-      const group = buildClump(parseCasroyale());
-      const meshes = group.children.filter((child): child is Mesh => (child as Mesh).isMesh);
-      expect(meshes.length).toBeGreaterThan(0);
-      for (const mesh of meshes) {
-        expect(degenerateCount(mesh.geometry.attributes.normal.array as Float32Array)).toBe(0);
-      }
-    });
-
     it('repairs synthetic NaN stored normals (finiteness guard)', () => {
       const normals = new Float32Array([NaN, NaN, NaN, 0, 0, 1, 0, 0, 1, 0, 0, 1]);
       const mesh = buildClump(clumpWith(geometry({ normals }))).children[0] as Mesh;
@@ -188,7 +161,10 @@ describe('stored-normal sanitization (casroyale zero-normals case)', () => {
 const WASHER_DFF = 'tests/original/dff/building/washer.dff';
 
 describe.skipIf(!existsSync(WASHER_DFF))('day/night vertex colours (real washer.dff)', () => {
-  const clump = parseDff(toArrayBuffer(new Uint8Array(readFileSync(WASHER_DFF))));
+  let clump: ReturnType<typeof parseDff>;
+  beforeAll(() => {
+    clump = parseDff(toArrayBuffer(new Uint8Array(readFileSync(WASHER_DFF))));
+  });
 
   describe('positive cases', () => {
     it('the fixture ships both prelit and night vertex colours (the input)', () => {

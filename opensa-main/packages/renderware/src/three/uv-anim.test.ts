@@ -1,12 +1,8 @@
-import { readFileSync } from 'node:fs';
 import { MeshBasicMaterial, Vector4 } from 'three';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { RWUvAnimation } from '../parsers/binary/types';
 
-import { parseDff } from '../parsers/binary/dff';
-import { toArrayBuffer } from '../test-utils';
-import { buildClumpParts } from './build-clump';
 import {
   applyWorldUvAnim,
   getUvAnimUniform,
@@ -14,8 +10,6 @@ import {
   resetUvAnimations,
   updateUvAnimations,
 } from './uv-anim';
-
-const SIGN_DFF = 'tests/custom/dff/uv-anim/visagesign04.dff';
 
 /** uv params order: (rotation, scaleX, scaleY, skew, translateX, translateY). */
 function scrollAnim(
@@ -126,20 +120,6 @@ describe('uv-anim registry', () => {
       const anchor = shader.vertexShader.indexOf('#include <uv_vertex>');
       const inject = shader.vertexShader.indexOf('vMapUv = vMapUv');
       expect(inject).toBeGreaterThan(anchor); // applied AFTER the stock map UV transform
-    });
-  });
-});
-
-describe('buildClumpParts + visagesign04 (real asset)', () => {
-  describe('positive cases', () => {
-    it('registers the dict and applies the uvAnim variant to plugin-carrying materials', () => {
-      const clump = parseDff(toArrayBuffer(new Uint8Array(readFileSync(SIGN_DFF))));
-      const parts = buildClumpParts(clump);
-      expect(getUvAnimUniform('DolSign')).toBeDefined();
-      const animated = parts.filter((part) => part.material.customProgramCacheKey().includes('|uvAnim'));
-      expect(animated.length).toBeGreaterThanOrEqual(2);
-      const still = parts.filter((part) => !part.material.customProgramCacheKey().includes('|uvAnim'));
-      expect(still.length).toBeGreaterThan(0); // the sign's frame/posts stay static
     });
   });
 });

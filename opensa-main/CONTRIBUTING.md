@@ -9,7 +9,6 @@ non-commercial fan project** — contributions are welcome.
 - **Bugs / ideas** — open an [issue](https://github.com/AlexSergey/opensa/issues) (a repro, screenshot, or
   world coordinates help a lot).
 - **Code / docs** — open a pull request (see the workflow below).
-- **Write-ups** — dev notes are welcome in [`/blog`](./blog).
 
 ## Development setup
 
@@ -67,4 +66,4 @@ license. See [LICENSE](./LICENSE).
 
 **Do not contribute game assets.** No Rockstar/Take-Two content (models, textures, maps, audio) or any
 copyrighted assets you don't have the right to share — PRs add **code and docs only**; everyone supplies
-their own game files. See the [Legal & takedowns](./README.md#legal--takedowns) note.
+their own game files. See the [license section](./README.md#license).

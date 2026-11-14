@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { parseDff } from '../parsers/binary/dff';
@@ -19,7 +19,7 @@ function pump(): ReturnType<typeof buildAnimatedClump> {
   return buildAnimatedClump(parseDff(load(PUMP_DFF)), 'nt_noddonkbase', parseIfp(load(PUMP_IFP)));
 }
 
-describe('buildAnimatedClump', () => {
+describe.skipIf(!(existsSync(PUMP_DFF) && existsSync(PUMP_IFP)))('buildAnimatedClump', () => {
   describe('negative cases', () => {
     it('returns a null clip when the IFP package has no animation named after the model', () => {
       const built = buildAnimatedClump(parseDff(load(PUMP_DFF)), 'nt_noddonkbase', []);

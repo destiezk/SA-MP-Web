@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { parseObjectDat } from './object-dat.parser';
@@ -30,18 +30,21 @@ describe('parseObjectDat', () => {
       expect(entry?.colDamageEffect).toBe(20);
     });
 
-    it('reads real object.dat: bins keep change_model effect; indestructible props carry huge mass', () => {
-      const entries = parseObjectDat(readFileSync(REAL, 'utf8'));
-      expect(entries.size).toBeGreaterThan(500);
+    it.skipIf(!existsSync(REAL))(
+      'reads real object.dat: bins keep change_model effect; indestructible props carry huge mass',
+      () => {
+        const entries = parseObjectDat(readFileSync(REAL, 'utf8'));
+        expect(entries.size).toBeGreaterThan(500);
 
-      // Shipped breakable props are authored with effect 0/1 (not 200) — the break gate is the
-      // RW Breakable mesh, not this id; the multiplier still tunes how hard a hit they need.
-      const bin = entries.get('binnt14_la');
-      expect(bin?.colDamageEffect).toBe(1);
-      expect(bin?.colDamageMultiplier).toBeGreaterThan(0);
+        // Shipped breakable props are authored with effect 0/1 (not 200) — the break gate is the
+        // RW Breakable mesh, not this id; the multiplier still tunes how hard a hit they need.
+        const bin = entries.get('binnt14_la');
+        expect(bin?.colDamageEffect).toBe(1);
+        expect(bin?.colDamageMultiplier).toBeGreaterThan(0);
 
-      // Cutscene/fixed props are tuned indestructible via a huge mass.
-      expect(entries.get('tar_gun1')?.mass).toBeGreaterThan(50000);
-    });
+        // Cutscene/fixed props are tuned indestructible via a huge mass.
+        expect(entries.get('tar_gun1')?.mass).toBeGreaterThan(50000);
+      },
+    );
   });
 });

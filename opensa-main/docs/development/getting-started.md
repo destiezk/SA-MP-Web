@@ -105,9 +105,7 @@ npm run test:fixtures   # extracts/copies the needed files from game-src/non-mod
 npm test                # now the unit tests have their fixtures
 ```
 
-Custom (non-Rockstar) fixtures live in `tests/custom/` and are committed — no setup needed. A few fixtures
-that can't be reproduced from a stock copy are also committed (see `scripts/test-fixtures.ts`). Re-run
-`npm run test:fixtures` whenever you add a fixture to the manifest.
+Custom model fixtures are not included. Re-run `npm run test:fixtures` when adding a stock fixture to the manifest.
 
 ## 6. Viewer fixtures (for the standalone viewers + their e2e)
 

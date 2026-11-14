@@ -76,10 +76,8 @@ tools/map-optimizer/*.jpg
 tools/lod-generator/out/
 tools/vehicle-optimizer/out/
 
-# Real GTA SA test fixtures (Rockstar assets — not redistributed): regenerated locally from a stock
-# copy at game-src/non-modified via `npm run test:fixtures`. Committed fixtures (mods + curated /
-# version-pinned test models) live in tests/custom/, which stays tracked.
-/tests/original/
+# Locally supplied test assets are not distributed.
+/tests/
 
 # Nx cache
 .nx/

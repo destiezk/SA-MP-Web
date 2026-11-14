@@ -98,13 +98,13 @@ Regenerates the real-asset test fixtures (`tests/original/`) — Rockstar assets
 redistributed**. Reads from a **clean, UNMODIFIED GTA San Andreas** copy at **`game-src/non-modified/`**:
 copies loose data/text files, extracts entries from `models/*.img`, builds `img/admiral.img`, and generates
 `models/effects` particle data + a stock `data/timecyc_24h.dat` (plain `convertTo24h`, no mod overlay).
-Committed fixtures (mods + curated/version-pinned test models) live in `tests/custom/` and are untouched.
+Custom model fixtures are not included in the repository.
 
-**Running the test suite requires this first** (CI has no game-src, so unit tests + e2e are disabled there):
+**To include tests that need real game assets**, prepare the fixtures first:
 
 ```sh
 npm run test:fixtures   # populate tests/original/ from game-src/non-modified
-npm test                # then run the unit tests
+npm test                # without the fixtures, those tests are skipped
 ```
 
 Extend the `MANIFEST` in `scripts/test-fixtures.ts` when a test needs a new real-asset fixture.

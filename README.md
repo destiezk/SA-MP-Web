@@ -71,8 +71,8 @@ The production build (`npm run build:prod` in `opensa-main`) reads game data dir
 Full instructions, ports, the test server and troubleshooting: [samp-web/docs/RUNNING.md](samp-web/docs/RUNNING.md); the player view:
 [README-PLAY.md](README-PLAY.md).
 
-Checks: `npm run typecheck` and `npm test` in `samp-web`; `npm run lint` and `npm test` in `opensa-main` (the latter needs a local
-GTA copy for its real-asset fixtures). There is no CI in this repository.
+Checks: `npm run typecheck` and `npm test` in `samp-web`; `npm run lint` and `npm test` in `opensa-main`. Tests that require real
+assets skip without locally prepared fixtures from your own GTA copy. There is no CI in this repository.
 
 ## Running the gateway for other people
 
@@ -108,5 +108,4 @@ build output and `node_modules`. `.gitignore` enforces this. In the docs, `<repo
 - `samp-web/`: **Apache-2.0**.
 - The combined work (the built web application, which bundles `samp-web/src`) is distributed under the AGPL-3.0 terms of `opensa-main`;
   if you run a modified version as a network service, offer its source to your users.
-- Game data, names and trademarks belong to their owners and are not covered by any license here. Rights holders: see the takedown
-  contact in [`opensa-main/README.md`](opensa-main/README.md#legal--takedowns).
+- Game data, names and trademarks belong to their owners and are not covered by any license here.

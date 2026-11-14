@@ -1,6 +1,6 @@
 import type * as Renderware from '@opensa/renderware';
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { type InstancedMesh, Matrix4, type Object3D, Vector3 } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -76,7 +76,16 @@ function instancedMeshes(meshes: Object3D[]): InstancedMesh[] {
   return out;
 }
 
-describe('GtaSaWorldAdapter integration', () => {
+describe.skipIf(
+  ![
+    'tests/original/dff/anim-clump/counxref.ifp',
+    'tests/original/character/bmypol1.dff',
+    'tests/original/character/bmypol1.txd',
+    'tests/original/data/timecyc.dat',
+    'tests/original/txd/junk.txd',
+    'tests/original/dff/building/washer.dff',
+  ].every(existsSync),
+)('GtaSaWorldAdapter integration', () => {
   describe('positive cases', () => {
     it('builds a real cell end-to-end (washer.dff → instanced mesh at the placed position)', async () => {
       const adapter = new GtaSaWorldAdapter(cfg());

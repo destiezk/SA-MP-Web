@@ -648,100 +648,6 @@ describe.skipIf(!existsSync(SQUALO))('buildVehicle (real stock squalo.dff — cy
 });
 
 // Real per-corner vehicles (mod re-exports): each wheel is its own atomic, not a shared instanced wheel.
-const PETRO_4 = 'tests/custom/dff/vehicle/petro-4wheels.dff';
-const PETRO_6 = 'tests/custom/dff/vehicle/petro-6wheels.dff';
-
-describe.skipIf(!existsSync(PETRO_4))('buildVehicle (real per-corner petro-4wheels.dff)', () => {
-  let vehicle: ReturnType<typeof buildVehicle>;
-  beforeAll(() => {
-    vehicle = buildVehicle(parseDff(toArrayBuffer(readFileSync(PETRO_4))), new Map(), OPTIONS);
-  });
-
-  describe('positive cases', () => {
-    it('builds the four per-corner wheels (front pair steers)', () => {
-      expect(vehicle.wheels).toHaveLength(4);
-      expect(vehicle.wheels.filter((w) => w.front)).toHaveLength(2);
-      expect(vehicle.wheels.every((w) => w.radius > 0)).toBe(true);
-    });
-
-    it('mirrors the left (driver-side) wheels so they face outward', () => {
-      expect(Math.abs(wheelMesh(vehicle, 'wheel_lf').rotation.z)).toBeCloseTo(Math.PI);
-      expect(wheelMesh(vehicle, 'wheel_rf').rotation.z).toBeCloseTo(0);
-    });
-  });
-});
-
-describe.skipIf(!existsSync(PETRO_6))('buildVehicle (real 3-axle petro-6wheels.dff)', () => {
-  let vehicle: ReturnType<typeof buildVehicle>;
-  beforeAll(() => {
-    vehicle = buildVehicle(parseDff(toArrayBuffer(readFileSync(PETRO_6))), new Map(), OPTIONS);
-  });
-
-  describe('negative cases', () => {
-    it('ignores the stray bare wheel atomic (exactly six wheels, none rendered as a body mesh)', () => {
-      expect(vehicle.wheels).toHaveLength(6);
-      expect(vehicle.root.children.map((c) => c.name)).not.toContain('wheel');
-    });
-  });
-
-  describe('positive cases', () => {
-    it('builds all six per-corner wheels (only the front axle steers)', () => {
-      expect(vehicle.wheels.filter((w) => w.front)).toHaveLength(2);
-      expect(vehicle.wheels.every((w) => w.radius > 0)).toBe(true);
-    });
-  });
-});
-
-const COMET = 'tests/custom/dff/vehicle/comet.dff';
-
-describe.skipIf(!existsSync(COMET))('buildVehicle (real comet.dff — lone wheel_rf atomic, no shared wheel)', () => {
-  let vehicle: ReturnType<typeof buildVehicle>;
-  beforeAll(() => {
-    vehicle = buildVehicle(parseDff(toArrayBuffer(readFileSync(COMET))), new Map(), OPTIONS);
-  });
-
-  describe('negative cases', () => {
-    it('does not render only the single passenger-side corner (the regression)', () => {
-      expect(vehicle.wheels.length).toBeGreaterThan(1);
-    });
-
-    it('does not expose the wheel atomic as a damageable part', () => {
-      expect(vehicle.parts.some((p) => p.name.startsWith('wheel'))).toBe(false);
-    });
-  });
-
-  describe('positive cases', () => {
-    it('instances the lone wheel at all four dummies (front pair steers)', () => {
-      expect(vehicle.wheels).toHaveLength(4);
-      expect(vehicle.wheels.filter((w) => w.front)).toHaveLength(2);
-      expect(vehicle.wheels.every((w) => w.radius > 0)).toBe(true);
-    });
-  });
-});
-
-const CHEETAH = 'tests/custom/locked-models/cheetah.dff';
-
-describe.skipIf(!existsSync(CHEETAH))('buildVehicle (f_wheel container convention — cheetah.dff)', () => {
-  let vehicle: ReturnType<typeof buildVehicle>;
-  beforeAll(() => {
-    vehicle = buildVehicle(parseDff(toArrayBuffer(readFileSync(CHEETAH))), new Map(), OPTIONS);
-  });
-
-  describe('negative cases', () => {
-    it('does not render the wheel sub-model (stock84/stock87) as a single body mesh', () => {
-      expect(vehicle.root.children.some((c) => c.name.startsWith('stock8'))).toBe(false);
-    });
-  });
-
-  describe('positive cases', () => {
-    it('instances the f_wheel_1111 sub-model at all four dummies (front pair steers)', () => {
-      expect(vehicle.wheels).toHaveLength(4);
-      expect(vehicle.wheels.filter((w) => w.front)).toHaveLength(2);
-      expect(vehicle.wheels.every((w) => w.radius > 0)).toBe(true);
-    });
-  });
-});
-
 describe('native bike wheels', () => {
   describe('negative cases', () => {
     it('does not invent missing front or rear wheels', () => {
@@ -810,7 +716,8 @@ function trainClump(options: { rear?: boolean; wheel?: boolean } = {}): RWClump 
   ];
   if (options.rear === false) frames.splice(2, 1);
   const atomics = [{ frameIndex: 1, geometryIndex: 0 }];
-  if (options.wheel !== false) atomics.push({ frameIndex: frames.findIndex((f) => f.name === 'wheel'), geometryIndex: 1 });
+  if (options.wheel !== false)
+    atomics.push({ frameIndex: frames.findIndex((f) => f.name === 'wheel'), geometryIndex: 1 });
 
   return { atomics, frames, geometries: [bodyGeometry, wheelGeometry] };
 }
@@ -824,7 +731,9 @@ describe('buildVehicle (train running gear, CVehicleModelInfo train table)', () 
     });
 
     it('adds no rear bogie when the DFF has no bogie_rear frame, and no wheels without the main wheel atomic', () => {
-      const names = buildVehicle(trainClump({ rear: false, wheel: false }), new Map(), OPTIONS).root.children.map((c) => c.name);
+      const names = buildVehicle(trainClump({ rear: false, wheel: false }), new Map(), OPTIONS).root.children.map(
+        (c) => c.name,
+      );
       expect(names).not.toContain('bogie_rear');
       expect(names.some((name) => name.endsWith('_wheel'))).toBe(false);
     });
@@ -841,7 +750,9 @@ describe('buildVehicle (train running gear, CVehicleModelInfo train table)', () 
       expect(rear.position.toArray()).toEqual([0, -5, -2]);
       const wheel = root.children.find((child) => child.name === 'wheel_lb3_dummy_wheel')!;
       expect(wheel.position.toArray()).toEqual([-1, -6, -2]); // dummy (-1,-1,0) under bogie_rear (0,-5,-2)
-      expect(root.children.find((child) => child.name === 'wheel_rf1_dummy_wheel')!.position.toArray()).toEqual([1, 6, -2]);
+      expect(root.children.find((child) => child.name === 'wheel_rf1_dummy_wheel')!.position.toArray()).toEqual([
+        1, 6, -2,
+      ]);
     });
   });
 });

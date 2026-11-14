@@ -8,7 +8,7 @@ import { convertTo24h, parseTimecyc, stringifyTimecyc } from '@opensa/renderware
  *
  *   npm run test:fixtures
  *
- * Custom, non-Rockstar fixtures live in `tests/custom/` and ARE committed — this script never touches them.
+ * Custom model fixtures are not distributed with this repository.
  *
  * Each fixture declares how it is produced:
  *   - copy:    copied verbatim from `game-src/<game>/<from>`
@@ -18,8 +18,7 @@ import { convertTo24h, parseTimecyc, stringifyTimecyc } from '@opensa/renderware
  * Extend MANIFEST when a test needs a new real-asset fixture.
  *
  * `data/timecyc_24h.dat` is generated here (the stock 24h expansion of timecyc.dat, no mod overlay).
- * Curated / version-pinned test models that can't be reproduced from a stock copy live committed under
- * `tests/custom/proper-fixes-models/` instead.
+ * Curated / version-pinned test models that cannot be reproduced from a stock copy are not included.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

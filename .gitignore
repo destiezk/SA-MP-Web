@@ -10,7 +10,7 @@
 # Built / extracted game archives and the originals they are built from (opensa-main/.gitignore also lists these)
 /opensa-main/static/
 /opensa-main/game-src/
-/opensa-main/tests/original/
+/opensa-main/tests/
 # Game-derived extracts that appear inside docs dossiers
 /samp-web/docs/**/*.dff
 /samp-web/docs/**/*.txd

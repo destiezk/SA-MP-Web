@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import { parseFxp, sampleFxTrack } from './fxp.parser';
 
@@ -47,7 +47,10 @@ describe('parseFxp', () => {
   });
 
   describe.skipIf(!fxpExists)('positive cases (real effects.fxp)', () => {
-    const systems = parseFxp(readFileSync(FXP_PATH, 'utf8'));
+    let systems: ReturnType<typeof parseFxp>;
+    beforeAll(() => {
+      systems = parseFxp(readFileSync(FXP_PATH, 'utf8'));
+    });
 
     it('parses the systems, all named', () => {
       expect(systems.size).toBeGreaterThanOrEqual(16);

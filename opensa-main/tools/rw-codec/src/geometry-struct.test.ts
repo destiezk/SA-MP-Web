@@ -1,10 +1,7 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import type { GeometryStruct } from './geometry-struct';
 
-import { readRw } from './chunk';
-import { collectGeometryStructs } from './dff';
 import { decodeGeometryStruct, encodeGeometryStruct } from './geometry-struct';
 
 const PRELIT_FLAG = 0x0008;
@@ -36,16 +33,6 @@ describe('Geometry Struct codec', () => {
       const struct = sampleStruct(true);
       const decoded = decodeGeometryStruct(encodeGeometryStruct(struct));
       expect(decoded).toEqual(struct);
-    });
-
-    it('round-trips real fixture Structs byte-for-byte', () => {
-      const bytes = new Uint8Array(readFileSync('tests/custom/character/gostown-bmypol1.dff'));
-      const structs = collectGeometryStructs(readRw(bytes).chunks);
-      expect(structs.length).toBeGreaterThan(0);
-      for (const struct of structs) {
-        const data = struct.data!;
-        expect(Buffer.from(encodeGeometryStruct(decodeGeometryStruct(data))).equals(Buffer.from(data))).toBe(true);
-      }
     });
   });
 });

@@ -1,5 +1,5 @@
 import { HOURS, parseTimecyc, TIME_WEATHERS } from '@opensa/renderware/parsers/text/timecyc.parser';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { TimecycManager } from './timecyc-manager';
@@ -14,7 +14,7 @@ describe('TimecycManager', () => {
     });
   });
 
-  describe('positive cases', () => {
+  describe.skipIf(!existsSync(VANILLA) || !existsSync(DAY24))('positive cases', () => {
     it('converts a vanilla base to 24h before merging (output is 24h)', async () => {
       const manager = new TimecycManager();
       await manager.setBase(VANILLA);

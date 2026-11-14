@@ -1,9 +1,8 @@
 # Test coverage
 
-> **Before running any tests, run `npm run test:fixtures`** (mandatory). The real-asset fixtures under
-> `tests/original/` are Rockstar assets — gitignored and regenerated locally from a clean, **unmodified**
-> GTA San Andreas copy at **`game-src/non-modified/`**. Without this step, fixture-backed tests fail
-> (hard readers) or skip (guarded readers). CI runs no tests for this reason. See
+> Tests that require real assets are skipped when their fixtures are absent. To run them, use `npm run test:fixtures`.
+> The real-asset fixtures under `tests/original/` are gitignored and regenerated locally from a clean, **unmodified**
+> GTA San Andreas copy at **`game-src/non-modified/`**. See
 > [scripts.md → test-fixtures.ts](./scripts.md#test-fixturests).
 
 Run: `npm run test:coverage` (Vitest + v8). Scope (from `vitest.config.ts`): `apps/web/**` + `packages/**` `.ts` logic; **excluded**

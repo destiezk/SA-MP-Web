@@ -62,7 +62,7 @@ production build (`vite build` / `build:prod`) and kept only under `npm run dev`
 filter is the pure `selectGameIds(config, isDev)` (`apps/web/src/game-config.select.ts`), with `isDev =
 process.env.NODE_ENV !== 'production'`. Today **gostown** (a `fetch` demo that would distribute mod content
 from the CDN) is `devOnly`, so a deployed site offers only **San Andreas** (local, bring-your-own-files) — see
-[Legal & takedowns](../../README.md#legal--takedowns). The dev-only game's config strings still sit inert in
+[license section](../../README.md#license). The dev-only game's config strings still sit inert in
 the bundle (the catalogue is indexed by id), but it is never listed, selectable, or fetched; just as
 importantly, **its built chunks (`static/games/gostown-*`) must not be uploaded** to the prod CDN.
 

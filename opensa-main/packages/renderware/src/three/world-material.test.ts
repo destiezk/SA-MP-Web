@@ -1,6 +1,6 @@
 import type { MeshBasicMaterial } from 'three';
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { DoubleSide, FrontSide, Texture } from 'three';
 import { describe, expect, it } from 'vitest';
 
@@ -177,22 +177,25 @@ describe('buildWorldMaterial', () => {
       expect(shader.fragmentShader).toContain('diffuseColor.a *= vColor.a'); // cone alpha → blended alpha
     });
 
-    it('detects + alpha-blends the real SF stadium floodbeam DFF', () => {
-      // Real model (SF stadium floodlights) — its lamp material uses the `white` placeholder texture with the
-      // beam cone baked into the prelit vertex alpha. See tests/dff/floodbeams/ws_floodbeams.dff.
-      const clump = parseDff(
-        toArrayBuffer(new Uint8Array(readFileSync('tests/original/dff/floodbeams/ws_floodbeams.dff'))),
-      );
-      const geom = clump.geometries[0];
-      const beamMaterial = geom.materials.find((m) => isVertexAlphaBeam(m, geom));
-      if (!beamMaterial) {
-        throw new Error('expected a vertex-alpha beam material in ws_floodbeams.dff');
-      }
-      const built = buildWorldMaterial(beamMaterial, geom);
-      expect(built.transparent).toBe(true);
-      expect(built.alphaTest).toBe(0);
-      expect(built.depthWrite).toBe(false);
-      expect(built.side).toBe(DoubleSide);
-    });
+    it.skipIf(!existsSync('tests/original/dff/floodbeams/ws_floodbeams.dff'))(
+      'detects + alpha-blends the real SF stadium floodbeam DFF',
+      () => {
+        // Real model (SF stadium floodlights) — its lamp material uses the `white` placeholder texture with the
+        // beam cone baked into the prelit vertex alpha. See tests/dff/floodbeams/ws_floodbeams.dff.
+        const clump = parseDff(
+          toArrayBuffer(new Uint8Array(readFileSync('tests/original/dff/floodbeams/ws_floodbeams.dff'))),
+        );
+        const geom = clump.geometries[0];
+        const beamMaterial = geom.materials.find((m) => isVertexAlphaBeam(m, geom));
+        if (!beamMaterial) {
+          throw new Error('expected a vertex-alpha beam material in ws_floodbeams.dff');
+        }
+        const built = buildWorldMaterial(beamMaterial, geom);
+        expect(built.transparent).toBe(true);
+        expect(built.alphaTest).toBe(0);
+        expect(built.depthWrite).toBe(false);
+        expect(built.side).toBe(DoubleSide);
+      },
+    );
   });
 });

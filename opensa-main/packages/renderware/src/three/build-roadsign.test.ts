@@ -1,14 +1,9 @@
-import { readFileSync } from 'node:fs';
 import { Texture } from 'three';
 import { describe, expect, it } from 'vitest';
 
 import type { RWRoadsign } from '../parsers/binary/types';
 
-import { parseDff } from '../parsers/binary/dff';
-import { toArrayBuffer } from '../test-utils';
 import { buildRoadsignParts, roadsignGlyphIndex } from './build-roadsign';
-
-const SIGN_DFF = 'tests/custom/proper-fixes-models/vegasnroad19.dff';
 
 function sign(partial: Partial<RWRoadsign> = {}): RWRoadsign {
   return {
@@ -93,37 +88,6 @@ describe('buildRoadsignParts', () => {
       expect(parts).toHaveLength(2); // two white signs merged + one red
       const red = parts.find((part) => part.material.color.getHex() === 0xb01010);
       expect(red).toBeDefined();
-    });
-  });
-});
-
-describe('roadsign world-space placement (real asset)', () => {
-  describe('positive cases', () => {
-    it('keeps the quads at the entry world coordinates — never offset by the instance placement', () => {
-      // The 2dfx roadsign entries are baked in WORLD space (the Vegas junction at ~(1785..1809,
-      // 1933..1937)), while the host road chunk is placed at (1797, 1943) — adding the placement
-      // would throw the text off the map, which is exactly the bug this guards against.
-      const clump = parseDff(toArrayBuffer(new Uint8Array(readFileSync(SIGN_DFF))));
-      const roadsigns = clump.geometries.flatMap((geometry) => geometry.roadsigns ?? []);
-      const parts = buildRoadsignParts(roadsigns, new Texture());
-      expect(parts.length).toBeGreaterThan(0);
-      for (const part of parts) {
-        const position = part.geometry.getAttribute('position');
-        for (let i = 0; i < position.count; i += 1) {
-          expect(position.getX(i)).toBeGreaterThan(1780);
-          expect(position.getX(i)).toBeLessThan(1815);
-          expect(position.getY(i)).toBeGreaterThan(1925);
-          expect(position.getY(i)).toBeLessThan(1945);
-        }
-      }
-    });
-
-    it('parses + builds the four Vegas plates into glyph quads', () => {
-      const clump = parseDff(toArrayBuffer(new Uint8Array(readFileSync(SIGN_DFF))));
-      const roadsigns = clump.geometries.flatMap((geometry) => geometry.roadsigns ?? []);
-      const parts = buildRoadsignParts(roadsigns, new Texture());
-      const quadCorners = parts.reduce((sum, part) => sum + part.geometry.getAttribute('position').count, 0);
-      expect(quadCorners).toBeGreaterThan(4 * 20); // 4 plates × a sentence of glyphs each
     });
   });
 });

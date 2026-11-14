@@ -2,7 +2,7 @@ import { parseDffCollision } from '@opensa/renderware/parsers/binary/col';
 import { parseDff } from '@opensa/renderware/parsers/binary/dff';
 import { toArrayBuffer } from '@opensa/renderware/test-utils';
 import { decodeGeometryStruct, encodeGeometryStruct, type GeometryStruct } from '@opensa/rw-codec/geometry-struct';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -183,7 +183,7 @@ describe('scaleGeometryStruct', () => {
   });
 });
 
-describe('scaleDff (real infernus fixture)', () => {
+describe.skipIf(!existsSync(INFERNUS))('scaleDff (real infernus fixture)', () => {
   describe('negative cases', () => {
     it('is a geometry identity at factor 1', () => {
       const src = loadInfernus();

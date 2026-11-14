@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { BoxGeometry, Group, InstancedMesh, Matrix4, MeshBasicMaterial } from 'three';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -48,23 +48,26 @@ function placeBin(parent: Group, position: [number, number, number]): BreakableI
   return nearestBreakable(position, 0.1)!;
 }
 
-describe('breakableFromGeometry (render-mesh fallback for atomic-less smash props)', () => {
-  it('maps a render geometry to a shatter mesh (counts, lowercased texture)', () => {
-    const geometry = parseDff(toArrayBuffer(new Uint8Array(readFileSync(BIN_DFF)))).geometries[0];
-    const shatter = breakableFromGeometry(geometry);
+describe.skipIf(!existsSync(BIN_DFF))(
+  'breakableFromGeometry (render-mesh fallback for atomic-less smash props)',
+  () => {
+    it('maps a render geometry to a shatter mesh (counts, lowercased texture)', () => {
+      const geometry = parseDff(toArrayBuffer(new Uint8Array(readFileSync(BIN_DFF)))).geometries[0];
+      const shatter = breakableFromGeometry(geometry);
 
-    expect(shatter.triangleMaterials).toHaveLength(geometry.triangles.length);
-    expect(shatter.triangles).toHaveLength(geometry.triangles.length * 3);
-    expect(shatter.positions).toBe(geometry.positions); // shared, not copied
-    expect(shatter.materials).toHaveLength(geometry.materials.length);
-    for (const material of shatter.materials) {
-      expect(material.texture).toBe(material.texture.toLowerCase());
-      expect(material.ambient).toEqual([1, 1, 1]); // prelit carries the shading
-    }
-  });
-});
+      expect(shatter.triangleMaterials).toHaveLength(geometry.triangles.length);
+      expect(shatter.triangles).toHaveLength(geometry.triangles.length * 3);
+      expect(shatter.positions).toBe(geometry.positions); // shared, not copied
+      expect(shatter.materials).toHaveLength(geometry.materials.length);
+      for (const material of shatter.materials) {
+        expect(material.texture).toBe(material.texture.toLowerCase());
+        expect(material.ambient).toEqual([1, 1, 1]); // prelit carries the shading
+      }
+    });
+  },
+);
 
-describe('breakable registry', () => {
+describe.skipIf(!existsSync(BIN_DFF))('breakable registry', () => {
   beforeEach(() => {
     resetBreakables();
     resetDebris();

@@ -8,7 +8,7 @@ import {
   RGBA_S3TC_DXT3_Format,
   SRGBColorSpace,
 } from 'three';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import type { RWTexture, RWTextureDictionary } from '../parsers/binary/types';
 
@@ -90,7 +90,10 @@ describe('buildTextureMap', () => {
 const JUNK_TXD = 'tests/original/txd/junk.txd';
 
 describe.skipIf(!existsSync(JUNK_TXD))('buildTextureMap (real junk.txd)', () => {
-  const dict = parseTxd(toArrayBuffer(new Uint8Array(readFileSync(JUNK_TXD))));
+  let dict: ReturnType<typeof parseTxd>;
+  beforeAll(() => {
+    dict = parseTxd(toArrayBuffer(new Uint8Array(readFileSync(JUNK_TXD))));
+  });
 
   describe('positive cases', () => {
     it('builds DXT1 CompressedTextures keyed by lowercased name, sRGB and opaque', () => {

@@ -1,5 +1,7 @@
 # 052 — HAnim-based skeleton bone mapping (skinned peds)
 
+> Historical plan: the custom model fixtures mentioned below are no longer distributed in this repository.
+
 ## Context
 
 `build-skinned-clump.ts` builds a character `Skeleton` from a skinned DFF. The skin's per-vertex

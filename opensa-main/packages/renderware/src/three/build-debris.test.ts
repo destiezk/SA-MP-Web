@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { Group, Matrix4, type ShaderMaterial } from 'three';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -43,7 +43,7 @@ describe('debris', () => {
       expect(debrisTimeUniform.value).toBe(123);
     });
 
-    it('despawns a break after its lifetime (mesh detached + disposed)', () => {
+    it.skipIf(!existsSync(BIN_DFF))('despawns a break after its lifetime (mesh detached + disposed)', () => {
       const parent = new Group();
       const mesh = spawnDebris(parent, binBreakable(), PLACEMENT, IMPACT);
       expect(mesh.parent).toBe(parent);
@@ -53,7 +53,7 @@ describe('debris', () => {
       expect(mesh.parent).toBeNull();
     });
 
-    it('expires the oldest break beyond the simultaneous budget', () => {
+    it.skipIf(!existsSync(BIN_DFF))('expires the oldest break beyond the simultaneous budget', () => {
       const parent = new Group();
       const first = spawnDebris(parent, binBreakable(), PLACEMENT, IMPACT);
       for (let i = 0; i < 8; i += 1) {
@@ -64,7 +64,7 @@ describe('debris', () => {
     });
   });
 
-  describe('positive cases (real binnt08_la shatter mesh)', () => {
+  describe.skipIf(!existsSync(BIN_DFF))('positive cases (real binnt08_la shatter mesh)', () => {
     it('builds per-triangle shards with flight attributes in world space', () => {
       const mesh = buildDebrisMesh(binBreakable(), PLACEMENT, IMPACT);
 

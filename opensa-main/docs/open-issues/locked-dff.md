@@ -1,5 +1,7 @@
 # "Locked" (anti-rip protected) DFF models
 
+> Fixture references below describe historical tests; the model and texture files are no longer distributed in this repository.
+
 > **✅ SOLVED (2026-06-19; Variant D added 2026-06-24).** All four lock variants are handled; `cheetah.dff` /
 > `yosemite.dff` / `walton.dff` parse fully — geometry, frames, atomics **and** the embedded COL — and
 > gostown's `lodveg.txd` (TXD wrapper lock, variant C) recovers its textures. Kept here (not deleted) as a

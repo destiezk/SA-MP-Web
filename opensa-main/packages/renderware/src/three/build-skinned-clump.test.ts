@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { SkinnedMesh } from 'three';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 import type { RWClump, RWFrame, RWGeometry } from '../parsers/binary/types';
 
@@ -127,29 +127,6 @@ describe('buildSkinnedClump (root bone anchored to skin bind)', () => {
   });
 });
 
-// A real custom mod ped (gostown's BMYPOL1) whose `Root` FRAME is authored at +2.16 on X while its skin bind
-// puts the root at the origin. The IFP root translation track is dropped (locomotion stays in-place), so the
-// frame offset would otherwise shove the whole body off the entity pivot. `anchorRootBone` snaps it back.
-const GOSTOWN_BMYPOL1_DFF = 'tests/custom/character/gostown-bmypol1.dff';
-
-describe('buildSkinnedClump (real gostown BMYPOL1.dff — offset root frame)', () => {
-  const parsed = parseDff(toArrayBuffer(new Uint8Array(readFileSync(GOSTOWN_BMYPOL1_DFF))));
-
-  describe('positive cases', () => {
-    it('the model authors its Root frame with a large offset (the fact the fix guards)', () => {
-      expect(parsed.frames[1].name.trim()).toBe('Root');
-      expect(parsed.frames[1].position[0]).toBeGreaterThan(2);
-    });
-
-    it('anchors the skeleton root to the skin bind (origin), not the offset frame position', () => {
-      const { skeleton } = buildSkinnedClump(parsed)!;
-      expect(skeleton.bones[0].name).toBe('Root');
-      const { x, y, z } = skeleton.bones[0].position;
-      expect([x, y, z].map((n) => +n.toFixed(2))).toEqual([0, 0, 0]);
-    });
-  });
-});
-
 // Plan 052: the skin's bone indices follow the HAnim hierarchy, which need NOT match the frame order
 // (true for standard SA peds, e.g. army). Frames here are stored A, C, B but the hierarchy is A, B, C.
 function hanimClump(): RWClump {
@@ -194,7 +171,10 @@ describe('buildSkinnedClump (skin inverse bind matrices)', () => {
 const BMYPOL1_DFF = 'tests/original/character/bmypol1.dff';
 
 describe.skipIf(!existsSync(BMYPOL1_DFF))('buildSkinnedClump (real bmypol1.dff)', () => {
-  const parsed = parseDff(toArrayBuffer(new Uint8Array(readFileSync(BMYPOL1_DFF))));
+  let parsed: ReturnType<typeof parseDff>;
+  beforeAll(() => {
+    parsed = parseDff(toArrayBuffer(new Uint8Array(readFileSync(BMYPOL1_DFF))));
+  });
 
   describe('positive cases', () => {
     it('builds a SkinnedMesh whose skeleton matches the DFF skin bone count', () => {
@@ -216,40 +196,16 @@ describe.skipIf(!existsSync(BMYPOL1_DFF))('buildSkinnedClump (real bmypol1.dff)'
   });
 });
 
-// A real mod whose skeleton root is RENAMED: Shrek's root bone is `MrAndres5555`, not the stock
-// `Root`/`Normal`. Animation retargeting matches the IFP root track by name, so a renamed root dropped
-// that track → the body kept its bind facing (spawned back-to-car, animations reversed). The fix passes
-// `skeleton.bones[0].name` to the AnimationController; this guards the model fact it relies on.
-const SHREK_DFF = 'tests/custom/character/Shrek.dff';
-
-describe('buildSkinnedClump (real Shrek.dff — renamed skeleton root)', () => {
-  const parsed = parseDff(toArrayBuffer(new Uint8Array(readFileSync(SHREK_DFF))));
-
-  describe('positive cases', () => {
-    it('builds a full 32-bone skeleton whose root is renamed (no stock Root/Normal bone)', () => {
-      const { bonesByName, skeleton } = buildSkinnedClump(parsed)!;
-      expect(skeleton.bones).toHaveLength(32);
-      expect(skeleton.bones[0].name).toBe('MrAndres5555');
-      expect(bonesByName.has('Root')).toBe(false);
-      expect(bonesByName.has('Normal')).toBe(false);
-    });
-
-    it('still names the standard SA biped bones below the renamed root', () => {
-      const { bonesByName } = buildSkinnedClump(parsed)!;
-      for (const bone of ['Pelvis', 'Spine', 'Spine1', 'Head']) {
-        expect(bonesByName.has(bone)).toBe(true);
-      }
-    });
-  });
-});
-
 // A stock SA ped (army, from gta3.img via `npm run test:fixtures`): its skeleton FRAMES are in a
 // different order than the HAnim hierarchy (R Thigh/L Thigh precede Spine), so the old positional
 // `frame i+1` mapping bound vertices to the wrong bones (plan 052 regression guard).
 const ARMY_DFF = 'tests/original/character/army.dff';
 
 describe.skipIf(!existsSync(ARMY_DFF))('buildSkinnedClump (real army.dff — HAnim ≠ frame order)', () => {
-  const parsed = parseDff(toArrayBuffer(new Uint8Array(readFileSync(ARMY_DFF))));
+  let parsed: ReturnType<typeof parseDff>;
+  beforeAll(() => {
+    parsed = parseDff(toArrayBuffer(new Uint8Array(readFileSync(ARMY_DFF))));
+  });
 
   describe('positive cases', () => {
     it('orders skin bones by the HAnim hierarchy, not the frame order', () => {

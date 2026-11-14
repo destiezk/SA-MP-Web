@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { chunk, concat, f32, f32a, fixedString, i32, toArrayBuffer, u8, u16, u32 } from '../../test-utils';
-import { parseDffCollision } from './col';
 import { GeometryFlag, MatFxEffect, RwSection } from './constants';
 import { parseDff } from './dff';
 
@@ -409,72 +408,5 @@ describe.skipIf(!admiralExists)('parseDff (real vehicle admiral.dff) reflection 
     expect(reflective.every((m) => (m.effects!.envMap!.texture?.length ?? 0) > 0)).toBe(true);
     expect(materials.some((m) => m.effects?.specular?.texture === 'vehiclespecdot64')).toBe(true);
     expect(materials.some((m) => m.effects?.reflection)).toBe(true);
-  });
-});
-
-// Anti-rip lock Variant B (see docs/open-issues/locked-dff.md): cheetah.dff's clump Struct size is bloated
-// to 0x0100000C so a boundary-respecting walk sees only the Struct. forEachClumpChild recovers via the
-// canonical 12-byte struct payload. Committed custom fixture (a modified/locked mod model).
-const LOCKED_DFF = 'tests/custom/locked-models/cheetah.dff';
-
-describe('parseDff (locked DFF — inflated clump-struct size)', () => {
-  const buffer = toArrayBuffer(new Uint8Array(readFileSync(LOCKED_DFF)));
-
-  describe('positive cases', () => {
-    it('recovers the model hidden behind the bogus struct size', () => {
-      const clump = parseDff(buffer);
-      expect(clump.atomics).toHaveLength(57);
-      expect(clump.frames.length).toBeGreaterThan(0);
-      expect(clump.geometries.length).toBeGreaterThan(0);
-    });
-
-    it('recovers the embedded COL the lock hid in the clump Extension', () => {
-      expect(parseDffCollision(buffer)).not.toBeNull();
-    });
-  });
-});
-
-// Anti-rip "inflated size" lock (see docs/open-issues/locked-dff.md): yosemite.dff declares 31 atomics /
-// 31 geometries but each item's size is bloated to swallow its siblings (+ 0x0 padding), so a boundary
-// walk finds only 8 / 16 and atomics index missing geometries. The count-based RW-style recovery restores
-// the full set. Committed custom fixture (a locked mod model). The game renders it whole (it reads by count).
-const INFLATED_DFF = 'tests/custom/locked-models/yosemite.dff';
-
-describe('parseDff (locked DFF — inflated atomic/geometry sizes)', () => {
-  const clump = parseDff(toArrayBuffer(new Uint8Array(readFileSync(INFLATED_DFF))));
-
-  describe('positive cases', () => {
-    it('recovers every atomic and geometry the inflated sizes hid', () => {
-      expect(clump.atomics).toHaveLength(31);
-      expect(clump.geometries).toHaveLength(31);
-    });
-
-    it('leaves no atomic pointing past the geometry list (all indices resolve)', () => {
-      expect(clump.atomics.every((a) => a.geometryIndex < clump.geometries.length)).toBe(true);
-    });
-  });
-});
-
-// Anti-rip lock Variant D (see docs/open-issues/locked-dff.md): walton.dff bloats *every* container size —
-// the clump Struct (640 MB, Variant B), the FrameList (1.2 GB, overruns EOF) and the GeometryList (swallows
-// the trailing Atomics). Struct payload counts + leaf/child sizes stay honest, so forEachClumpChild recovers
-// each container's real end from its honest children. Committed custom fixture (a locked mod model).
-const OVERLOCKED_DFF = 'tests/custom/locked-models/walton.dff';
-
-describe('parseDff (locked DFF — every container size bloated)', () => {
-  const buffer = toArrayBuffer(new Uint8Array(readFileSync(OVERLOCKED_DFF)));
-
-  describe('positive cases', () => {
-    it('recovers frames, geometries and atomics past the bloated container sizes', () => {
-      const clump = parseDff(buffer);
-      expect(clump.frames).toHaveLength(77);
-      expect(clump.geometries).toHaveLength(43);
-      expect(clump.atomics).toHaveLength(43);
-      expect(clump.atomics.every((a) => a.geometryIndex < clump.geometries.length)).toBe(true);
-    });
-
-    it('recovers the embedded COL the lock hid in the clump Extension', () => {
-      expect(parseDffCollision(buffer)).not.toBeNull();
-    });
   });
 });

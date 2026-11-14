@@ -273,9 +273,8 @@ and helicopter W/S are thrust, A/D roll, arrows pitch, Q/E yaw, G is the airplan
 | samp-web | `npm run typecheck` (`tsc --noEmit`), `npm test` (`tsx --test src/**/*.test.ts`) |
 | opensa-main | `npx tsc -b`, `npm test` (`vitest run`), `npm run build:prod` |
 
-Known background: in opensa-main 4 `gta-sa-world.adapter.integration` tests give ENOENT (no fixture), and in an extended run of
-`packages apps` another 54 ENOENT on `tests/original/*` (renderware); these are not regressions. Unit tests by themselves do not
-prove game behavior - see [VERIFICATION.md](VERIFICATION.md).
+Historical runs reported ENOENT failures when `tests/original/*` was absent. Fixture-backed tests now skip when their
+required local files are unavailable. Unit tests by themselves do not prove game behavior - see [VERIFICATION.md](VERIFICATION.md).
 
 ## 9. Sources
 
